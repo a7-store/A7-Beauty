@@ -1,465 +1,704 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A7 Beauty - Premium Accessories</title>
-  <meta name="description" content="A7 Beauty offers premium cosmetics, skin care accessories, and elegant beauty tools.">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <link rel="stylesheet" href="css/style.css?v=1.2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@300;400;600;700;800&family=Outfit:wght@400;700;900&display=swap"
-    rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <title>FASEL | فاصل — Streetwear مصري بطريقتنا</title>
+  <meta name="description" content="اكتشف فاصل، براند Streetwear مصري معاصر. ملابس مصممة للفصل عن العادي بقطن مصري 100%.">
   
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-</head>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#cbfb45',
+            darkBg: '#0a0a0c',
+            surface: '#0f0f15',
+            cardBg: '#121219',
+            borderDark: '#1f1f2d'
+          }
+        }
+      }
+    }
+  </script>
 
-<body>
-  
-  <!-- Background Animation -->
-  <div class="bg-animation">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="sparkles" id="sparkles-container"></div>
-  </div>
-
-  <!-- Navigation -->
-  <nav>
-    <a href="#home" class="brand-logo">A7 BEAUTY</a>
-    <ul class="nav-links">
-      <li><a href="#home" data-i18n="nav_home">Home</a></li>
-      <li><a href="#collection" data-i18n="nav_collection">Collection</a></li>
-      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <button id="lang-switch" onclick="toggleLanguage()" class="lang-btn-simple">English</button>
-      <button id="cart-toggle-btn" onclick="toggleCartDrawer()" class="cart-btn-simple" aria-label="Shopping Cart">
-        <i data-lucide="shopping-bag" style="width: 18px; height: 18px; vertical-align: middle;"></i>
-        <span class="cart-badge" id="cart-badge-count">0</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <section id="home" class="hero-section">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <div class="slogan-glow"></div>
-      <h1 class="hero-title" data-i18n="hero_title_main">لمسة سحرية لتألق لا ينطفئ</h1>
-      <p class="hero-subtitle" data-i18n="hero_desc">A7 Beauty تقدم أرقى منتجات التجميل وإكسسوارات العناية بالبشرة لتبرزي جمالك الطبيعي.</p>
-      <div class="hero-btns">
-        <a href="#collection" class="btn" data-i18n="hero_explore">Explore Collection</a>
-        <a href="#contact" class="btn btn-outline" data-i18n="hero_contact">Contact Us</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Brand Identity Section (Subtle Profile) -->
-  <div class="brand-profile">
-    <div class="profile-compact">
-      <img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=200&auto=format&fit=crop" alt="A7 Beauty Logo" class="profile-img-small">
-      <div class="profile-text">
-        <h2 class="profile-name">A7 BEAUTY <i data-lucide="check-circle" class="verified-icon"></i></h2>
-        <div class="profile-meta">
-          <span><i data-lucide="map-pin"></i> بردين الزقازيق الشرقية</span>
-          <span><i data-lucide="shopping-bag"></i> Shopping & Retail</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Features Section -->
-  <section class="features">
-    <div class="features-container">
-      <div class="feature-card">
-        <i data-lucide="shield-check"></i>
-        <h3 data-i18n="feat_quality">Premium Quality</h3>
-        <p data-i18n="feat_quality_desc">خامات قطنية 100% عالية الجودة.</p>
-      </div>
-      <div class="feature-card">
-        <i data-lucide="truck"></i>
-        <h3 data-i18n="feat_shipping">Fast Delivery</h3>
-        <p data-i18n="feat_shipping_desc">توصيل سريع لجميع المحافظات.</p>
-      </div>
-      <div class="feature-card">
-        <i data-lucide="refresh-cw"></i>
-        <h3 data-i18n="feat_exchange">Easy Exchange</h3>
-        <p data-i18n="feat_exchange_desc">سياسة استبدال مرنة وسهلة.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Search and Categories -->
-  <section class="catalog-controls">
-    <div class="search-container">
-      <i data-lucide="search"></i>
-      <input type="text" id="productSearch" placeholder="ابحث عن منتج..." data-i18n="[placeholder]search_placeholder" onkeyup="searchProducts()">
-    </div>
-
-    <div class="category-bar">
-      <button class="cat-btn active" onclick="filterCategory('all', this)" data-i18n="cat_all">الكل</button>
-      <button class="cat-btn" onclick="filterCategory('skincare', this)" data-i18n="cat_skincare">العناية بالبشرة</button>
-      <button class="cat-btn" onclick="filterCategory('makeup', this)" data-i18n="cat_makeup">مكياج</button>
-      <button class="cat-btn" onclick="filterCategory('hair', this)" data-i18n="cat_hair">إكسسوارات شعر</button>
-      <button class="cat-btn" onclick="filterCategory('tools', this)" data-i18n="cat_tools">أدوات تجميل</button>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-
-  <section id="collection" class="collection">
-    <h2 data-i18n="collection_title">Latest Collection</h2>
-    <div id="loading-spinner" data-i18n="loading_products" style="text-align:center; padding:50px; color:#aaa; font-family:'Outfit', sans-serif;">
-      Loading products...
-    </div>
-    <div class="collection-grid" id="collection-grid">
-      <!-- Products will be loaded dynamically via Firebase -->
-    </div>
-  </section>
-
-
-
-
-  <!-- Contact/Booking Section -->
-  <section id="contact" class="contact">
-    <h2 data-i18n="contact_title">Get in Touch</h2>
-    <p data-i18n="contact_subtitle" style="margin-bottom: 2rem; color: var(--gray-color);">Reach out for inquiries.</p>
-
-    <div class="contact-direct">
-      <a href="https://wa.me/201063267221" target="_blank" class="contact-link wa">
-        <img src="https://img.icons8.com/color/48/whatsapp--v1.png" alt="WhatsApp"
-          style="width:24px; height:24px; margin-right:8px;">
-        <span data-i18n="contact_whatsapp">Contact on WhatsApp</span>
-      </a>
-      <a href="https://ig.me/m/ahmed_t_eldashy" target="_blank" class="contact-link ig">
-        <img src="https://img.icons8.com/color/48/instagram-new--v1.png" alt="Instagram"
-          style="width:24px; height:24px; margin-right:8px;">
-        <span data-i18n="contact_instagram">Contact on Instagram</span>
-      </a>
-      <a href="https://m.me/medo.elmarakby.2025" target="_blank" class="contact-link fb">
-        <img src="https://img.icons8.com/color/48/facebook-new.png" alt="Facebook"
-          style="width:24px; height:24px; margin-right:8px;">
-        <span data-i18n="contact_facebook">Contact on Facebook</span>
-      </a>
-      <a href="https://www.tiktok.com/@hos4561?_r=1&_t=ZS-95L60zJAX5E" target="_blank" class="contact-link tt">
-        <img src="https://img.icons8.com/color/48/tiktok.png" alt="TikTok"
-          style="width:24px; height:24px; margin-right:8px;">
-        <span data-i18n="contact_tiktok">Contact on TikTok</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <h3 data-i18n="footer_brand">A7 Beauty</h3>
-        <p data-i18n="footer_desc">A7 Modern Beauty & Premium Accessories.</p>
-      </div>
-      <div class="footer-links">
-        <h4 data-i18n="footer_quick_links">Quick Links</h4>
-        <ul>
-          <li><a href="#home" data-i18n="nav_home">Home</a></li>
-          <li><a href="#collection" data-i18n="nav_collection">Collection</a></li>
-          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-social">
-        <h4 data-i18n="footer_follow">Follow Us</h4>
-        <div class="socials">
-          <a href="https://ig.me/m/ahmed_t_eldashy" target="_blank" class="ig"><i data-lucide="instagram"></i></a>
-          <a href="https://m.me/medo.elmarakby.2025" target="_blank" class="fb"><i data-lucide="facebook"></i></a>
-          <a href="https://www.tiktok.com/@hos4561?_r=1&_t=ZS-95L60zJAX5E" target="_blank" class="tt"><i
-              data-lucide="tiktok"></i></a>
-          <a href="https://wa.me/201063267221" target="_blank" class="wa"><i data-lucide="message-circle"></i></a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p><span data-i18n="footer_copy">&copy; 2026 A7 Beauty. All rights reserved.</span> <a href="admin.html" data-i18n="admin_panel" style="color: inherit; text-decoration: none; opacity: 0.5; margin-right: 10px; font-size: 0.8rem;">Admin Panel</a></p>
-      <a href="#home" class="back-to-top"><i data-lucide="arrow-up"></i> <span data-i18n="back_to_top">Back to Top</span></a>
-    </div>
-  </footer>
-
-  <!-- Cart Drawer -->
-  <div id="cartDrawer" class="cart-drawer">
-    <div class="cart-drawer-overlay" onclick="toggleCartDrawer()"></div>
-    <div class="cart-drawer-content">
-      <div class="cart-drawer-header">
-        <h3 data-i18n="cart_title">سلة المشتريات</h3>
-        <button class="close-drawer-btn" onclick="toggleCartDrawer()">&times;</button>
-      </div>
-      <div class="cart-drawer-items" id="cart-drawer-items">
-        <!-- Dynamic Items -->
-      </div>
-      <div class="cart-drawer-footer">
-        <div class="cart-total-section">
-          <span data-i18n="total_label">الإجمالي:</span>
-          <span id="cart-drawer-total">LE 0.00</span>
-        </div>
-        <button class="btn checkout-btn" onclick="goToCheckout()" data-i18n="go_to_checkout">إتمام الطلب</button>
-        <button class="btn btn-outline continue-btn" onclick="toggleCartDrawer()" data-i18n="continue_shopping">متابعة التسوق</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Product Modal -->
-  <div id="productModal" class="modal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeModal()">&times;</span>
-
-      <div class="modal-grid">
-        <div class="modal-gallery">
-          <img id="modalMainImg" src="" alt="Main Product View">
-          <div id="thumbGallery" class="thumb-gallery"></div>
-        </div>
-
-        <div class="modal-info">
-          <h2 id="modalTitle"></h2>
-          <p id="modalPrice" class="price"></p>
-
-          <div class="selection-section">
-            <p class="section-label" data-i18n="modal_color">Select Color:</p>
-            <div id="colorOptions" class="color-options"></div>
-          </div>
-
-          <div class="selection-control">
-            <p class="section-label" data-i18n="modal_size">Select Size:</p>
-            <div id="sizeOptions" class="size-icons"></div>
-          </div>
-
-          <div class="selection-control">
-            <p class="section-label" data-i18n="modal_qty">Quantity:</p>
-            <div class="qty-selector">
-              <button onclick="changeQty(-1)"><i data-lucide="minus"></i></button>
-              <input type="number" id="modalQty" value="1" min="1" readonly>
-              <button onclick="changeQty(1)"><i data-lucide="plus"></i></button>
-            </div>
-          </div>
-
-
-
-          <button class="btn buy-now-btn" onclick="addToCartFromModal()" data-i18n="add_to_cart">Add to Cart</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <!-- Strict Fixed Proportional Styles -->
   <style>
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 10000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.9);
-      overflow-y: auto;
-      backdrop-filter: blur(5px);
-    }
+    *, ::before, ::after { box-sizing: border-box; }
+    body { background-color: #0a0a0c; color: #f2f2f5; font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; margin: 0; }
+    
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #09090c; }
+    ::-webkit-scrollbar-thumb { background: #232332; border-radius: 3px; }
+    
+    img { max-width: 100%; display: block; }
 
-    .modal-content {
-      background: #0a0a0a;
-      color: white;
-      margin: 5% auto;
-      padding: 40px;
-      width: 90%;
-      max-width: 900px;
-      border: 1px solid #222;
-      border-radius: 15px;
+    /* Header Logo Sizing */
+    .header-logo-img {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      border: 1px solid rgba(203, 251, 69, 0.4);
+    }
+    
+    /* Hero Frame Constraints */
+    .hero-container {
       position: relative;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    }
-
-    .modal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-
-    @media (max-width: 768px) {
-      .modal-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .modal-content {
-        margin: 20px auto;
-        padding: 20px;
-      }
-    }
-
-    .close-btn {
-      position: absolute;
-      right: 25px;
-      top: 15px;
-      font-size: 32px;
-      cursor: pointer;
-      opacity: 0.7;
-      transition: 0.3s;
-    }
-
-    .close-btn:hover {
-      opacity: 1;
-      transform: rotate(90deg);
-    }
-
-    #modalMainImg {
-      width: 100%;
-      aspect-ratio: 3/4;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid #333;
-    }
-
-    .thumb-gallery {
-      display: flex;
-      gap: 12px;
-      margin-top: 15px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .thumb-img {
-      width: 70px;
-      height: 70px;
-      object-fit: cover;
-      border-radius: 8px;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: 0.3s;
-      opacity: 0.6;
-    }
-
-    .thumb-img:hover,
-    .thumb-img.active {
-      border-color: white;
-      opacity: 1;
-    }
-
-    .modal-info {
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    #modalTitle {
-      font-family: 'Outfit', sans-serif;
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-      letter-spacing: -0.5px;
-    }
-
-    .price {
-      font-size: 1.5rem;
-      color: #888;
-      margin-bottom: 30px;
-      font-weight: 600;
-    }
-
-    .section-label {
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #666;
-      margin-bottom: 15px;
-      display: block;
-    }
-
-    .selection-section,
-    .selection-control {
-      margin-bottom: 30px;
-    }
-
-    .color-options {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .color-circle {
-      width: 35px;
-      height: 35px;
-      border-radius: 50%;
-      cursor: pointer;
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-    }
-
-    .color-circle:hover {
-      transform: scale(1.15);
-    }
-
-    .color-circle.active {
-      border-color: white;
-      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-    }
-
-    .size-icons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .size-btn {
-      min-width: 50px;
-      height: 50px;
-      border: 1px solid #333;
-      background: #111;
-      color: white;
-      cursor: pointer;
-      transition: 0.3s;
-      font-weight: 600;
-      border-radius: 8px;
+      height: 65vh;
+      max-height: 520px;
+      min-height: 380px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid #1f1f2d;
+      background-color: #07070a;
     }
-
-    .size-btn:hover {
-      border-color: #666;
+    
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: top center !important;
+      opacity: 0.45;
+      filter: contrast(1.15);
     }
-
-    .size-btn.active {
-      background: white;
-      color: black;
-      border-color: white;
-    }
-
-    .buy-now-btn {
+    
+    /* Product Card Image Caps */
+    .product-img-box {
       width: 100%;
-      padding: 18px;
-      background: white;
-      color: black;
-      border: none;
-      border-radius: 12px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.4s;
-      margin-top: 10px;
+      height: 220px;
+      max-height: 240px;
+      overflow: hidden;
+      position: relative;
+      background-color: #14141a;
     }
-
-    .buy-now-btn:hover {
-      transform: translateY(-3px);
-      background: #f0f0f0;
-      box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+    
+    .product-img-box img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: top center !important;
     }
+    
+    /* Grid Layout */
+    .product-grid-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    
+    @media (min-width: 640px) {
+      .product-grid-layout {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .product-grid-layout {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+    
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .animate-ticker { display: flex; width: max-content; animation: ticker 25s linear infinite; }
   </style>
+</head>
+<body class="min-h-screen bg-[#0a0a0c] text-white flex flex-col antialiased">
 
-  <script src="js/script.js?v=1.2"></script>
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#14141a] py-1.5 px-4 text-center text-xs tracking-wider text-[#a1a1aa] uppercase font-mono border-b border-[#1f1f27] flex items-center justify-center gap-3">
+    <span>🔥 شحن مجاني للطلبات أكثر من 2500 جنيه</span>
+    <span class="hidden sm:inline text-[#3f3f46]">|</span>
+    <span class="hidden sm:inline font-bold text-[#cbfb45]">الدفع عند الاستلام 🇪🇬</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0a0a0c]/95 backdrop-blur-md border-b border-[#1f1f27]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Navigation -->
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-300">
+        <button onclick="switchView('home')" class="hover:text-white transition-colors py-2 font-bold text-[#cbfb45]">الرئيسية</button>
+        <button onclick="switchView('shop')" class="hover:text-white transition-colors py-2">المتجر</button>
+        <button onclick="filterCategory('hoodies')" class="hover:text-white transition-colors py-2 hidden sm:inline-block">هوديز</button>
+        <button onclick="filterCategory('tees')" class="hover:text-white transition-colors py-2 hidden sm:inline-block">تيشيرتات</button>
+      </nav>
+
+      <!-- Center Logo Icon + Brand Name -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('home')">
+        <img src="img/fasel_logo.jpg" alt="FASEL Logo" class="header-logo-img" />
+        <div class="text-right">
+          <span class="font-black text-lg sm:text-xl tracking-tighter text-white block uppercase leading-none">FASEL</span>
+          <span class="text-[9px] tracking-widest text-[#cbfb45] font-serif font-bold uppercase block mt-0.5">فاصل</span>
+        </div>
+      </div>
+
+      <!-- Cart Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCartDrawer()" class="relative p-2 text-zinc-300 hover:text-white flex items-center gap-2 bg-[#14141d] px-3 py-1.5 rounded-full border border-[#272738]">
+          <svg class="w-4 h-4 text-[#cbfb45]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span class="text-xs font-bold font-mono">السلة</span>
+          <span id="cartBadge" class="w-4 h-4 bg-[#cbfb45] text-black text-[10px] font-black rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWS CONTAINER -->
+  <main class="flex-1">
+
+    <!-- 1. HOME VIEW -->
+    <div id="view-home" class="space-y-12 pb-16">
+      
+      <!-- HERO SECTION -->
+      <section class="hero-container px-4">
+        <img src="img/hero_young_model.jpg" alt="FASEL Young Egyptian Model" class="hero-bg-img" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/60 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c]/90 via-transparent to-[#0a0a0c]/90"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center space-y-4 pt-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181824]/90 border border-[#313144] text-[#cbfb45] text-[11px] font-mono tracking-wider uppercase">
+            <img src="img/fasel_logo.jpg" alt="Logo" class="w-4 h-4 rounded-full" />
+            <span>WINTER 2026 DROP // CAIRO OVERSIZED</span>
+          </div>
+
+          <div class="space-y-1">
+            <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight uppercase leading-none">
+              فاصل عن العادي.
+            </h1>
+            <p class="text-lg sm:text-2xl font-bold text-zinc-300 font-serif pt-1">
+              Streetwear مصري بطريقتنا.
+            </p>
+          </div>
+
+          <p class="max-w-md mx-auto text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            براند ملابس مصري معاصر بتصاميم أوفرسايز خيالية وخامات قطنية ثقيلة 100%.
+          </p>
+
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <button onclick="switchView('shop')" class="px-6 py-3 bg-[#cbfb45] text-black font-black text-xs tracking-wider uppercase rounded hover:bg-[#b5e634] transition-all shadow-lg">
+              تسوق الآن ←
+            </button>
+            <button onclick="switchView('shop')" class="px-6 py-3 bg-[#14141c] border border-[#2b2b3b] text-white font-bold text-xs tracking-wider uppercase rounded hover:bg-[#1f1f2c]">
+              اكتشف المجموعة
+            </button>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center justify-center gap-4 text-[11px] text-zinc-400 font-mono">
+            <span>• قطن مصري 100%</span>
+            <span>• الدفع عند الاستلام</span>
+            <span>• توصيل لـ 27 محافظة</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TICKER MARQUEE -->
+      <div class="bg-[#121218] border-y border-[#1f1f2c] py-2.5 overflow-hidden">
+        <div class="animate-ticker text-[11px] font-mono font-bold tracking-widest text-[#cbfb45] uppercase flex items-center gap-6">
+          <span>FASEL STREETWEAR</span><span>•</span><span>فاصل عن العادي</span><span>•</span><span>100% EGYPTIAN COTTON</span><span>•</span><span>CAIRO OVERSIZED FIT</span><span>•</span><span>توصيل لجميع المحافظات</span><span>•</span>
+          <span>FASEL STREETWEAR</span><span>•</span><span>فاصل عن العادي</span><span>•</span><span>100% EGYPTIAN COTTON</span><span>•</span><span>CAIRO OVERSIZED FIT</span><span>•</span><span>توصيل لجميع المحافظات</span><span>•</span>
+        </div>
+      </div>
+
+      <!-- CATALOG PRODUCTS GRID -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex justify-between items-end border-b border-[#1c1c28] pb-3">
+          <div>
+            <span class="text-[11px] font-mono text-[#cbfb45] uppercase tracking-widest">DROP 01 // OVERSIZED</span>
+            <h2 class="text-xl sm:text-3xl font-black text-white uppercase tracking-tight mt-0.5">الأكثر مبيعاً</h2>
+          </div>
+          <button onclick="switchView('shop')" class="text-xs font-bold text-[#cbfb45] hover:underline">عرض الكل ←</button>
+        </div>
+
+        <div id="homeProductGrid" class="product-grid-layout">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- BRAND STORY -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-[#0f0f15] border border-[#1f1f2d] rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center">
+          <div class="p-6 sm:p-10 space-y-4">
+            <span class="text-[11px] font-mono text-[#cbfb45] uppercase tracking-widest">عن البراند // OUR STORY</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight leading-tight">
+              فاصل عن العادي.<br />
+              <span class="text-zinc-400 font-serif">قصتنا في الشارع المصري.</span>
+            </h2>
+            <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+              تأسست <strong>فاصل (FASEL)</strong> برؤية تقديم مظهر الشارع المعاصر بروح مصرية حقيقية بعيداً عن التقليد. نعتمد على قطن مصري غريز لإنتاج خامات ثقيلة (Heavyweight) تمنحك الثقة والراحة.
+            </p>
+          </div>
+          <div class="h-64 sm:h-80 bg-[#14141d] relative overflow-hidden">
+            <img src="img/hero_young_model.jpg" alt="FASEL Model" class="w-full h-full object-cover object-top filter contrast-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f0f15] via-transparent to-transparent md:bg-gradient-to-r md:from-[#0f0f15]"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. SHOP VIEW -->
+    <div id="view-shop" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="space-y-1 pb-4 border-b border-[#1c1c28]">
+        <span class="text-xs font-mono text-[#cbfb45]">FASEL STORE</span>
+        <h1 class="text-2xl sm:text-4xl font-black text-white uppercase">جميع المنتجات</h1>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ابحث عن هودي، تيشيرت، كارجو..." class="bg-[#121219] border border-[#242433] text-white text-xs rounded-lg px-4 py-2.5 sm:w-80 focus:outline-none focus:border-[#cbfb45]" />
+        
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button onclick="filterCategory('all')" class="cat-btn active px-3 py-1.5 text-xs font-bold rounded bg-[#cbfb45] text-black">الكل</button>
+          <button onclick="filterCategory('hoodies')" class="cat-btn px-3 py-1.5 text-xs font-bold rounded bg-[#121219] text-zinc-300 border border-[#222230]">هوديز</button>
+          <button onclick="filterCategory('tees')" class="cat-btn px-3 py-1.5 text-xs font-bold rounded bg-[#121219] text-zinc-300 border border-[#222230]">تيشيرتات</button>
+          <button onclick="filterCategory('pants')" class="cat-btn px-3 py-1.5 text-xs font-bold rounded bg-[#121219] text-zinc-300 border border-[#222230]">بناطيل كارجو</button>
+          <button onclick="filterCategory('sweatshirts')" class="cat-btn px-3 py-1.5 text-xs font-bold rounded bg-[#121219] text-zinc-300 border border-[#222230]">سويت شيرت</button>
+        </div>
+      </div>
+
+      <div id="shopProductGrid" class="product-grid-layout">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- 3. CHECKOUT VIEW -->
+    <div id="view-checkout" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="space-y-1 pb-4 border-b border-[#1c1c28]">
+        <span class="text-xs font-mono text-[#cbfb45]">GUEST CHECKOUT</span>
+        <h1 class="text-2xl sm:text-3xl font-black text-white uppercase">إتمام الطلب (الدفع عند الاستلام)</h1>
+      </div>
+
+      <form onsubmit="handleCheckoutSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 bg-[#0f0f15] border border-[#1f1f2d] rounded-xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white mb-2">بيانات الشخصية والتوصيل</h3>
+          
+          <div>
+            <label class="block text-[11px] font-mono text-zinc-300 mb-1">الاسم بالكامل *</label>
+            <input type="text" id="custName" required placeholder="مثال: أحمد محمد علي" class="w-full bg-[#14141d] border border-[#29293b] text-white text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#cbfb45]" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono text-zinc-300 mb-1">رقم الهاتف (مصري) *</label>
+            <input type="tel" id="custPhone" required placeholder="010XXXXXXXX" class="w-full bg-[#14141d] border border-[#29293b] text-white text-xs font-mono rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#cbfb45]" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono text-zinc-300 mb-1">المحافظة *</label>
+            <select id="custGov" onchange="updateGovShipping()" class="w-full bg-[#14141d] border border-[#29293b] text-white text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#cbfb45]">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono text-zinc-300 mb-1">المدينة / المنطقة *</label>
+            <input type="text" id="custCity" required placeholder="مثال: المعادي / مدينة نصر" class="w-full bg-[#14141d] border border-[#29293b] text-white text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#cbfb45]" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono text-zinc-300 mb-1">العنوان بالتفصيل *</label>
+            <textarea id="custAddress" required rows="2" placeholder="اسم الشارع، رقم العمارة، رقم الشقة" class="w-full bg-[#14141d] border border-[#29293b] text-white text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#cbfb45]"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <div class="p-3 bg-[#14141e] border border-[#cbfb45] rounded-lg flex items-center justify-between">
+              <div>
+                <strong class="text-xs text-white block">الدفع عند الاستلام (COD)</strong>
+                <span class="text-[10px] text-zinc-400">ادفع كاش للمندوب عند استلام الشحنة</span>
+              </div>
+              <span class="text-[10px] bg-[#cbfb45] text-black font-bold px-2 py-0.5 rounded font-mono">كاش</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-[#cbfb45] text-black font-black text-sm py-3 rounded-lg hover:bg-[#b5e634] transition-all mt-2">
+            تأكيد الطلب الآن (كاش)
+          </button>
+        </div>
+
+        <!-- Summary -->
+        <div class="md:col-span-5 bg-[#0f0f15] border border-[#1f1f2d] rounded-xl p-5 space-y-3 h-fit sticky top-20">
+          <h3 class="font-bold text-white text-sm border-b border-[#1c1c28] pb-2">ملخص الطلب</h3>
+          <div id="checkoutSummaryItems" class="space-y-2 max-h-48 overflow-y-auto text-xs pr-1">
+            <!-- JS populated -->
+          </div>
+          <div class="space-y-1.5 text-xs pt-3 border-t border-[#1c1c28]">
+            <div class="flex justify-between text-zinc-400">
+              <span>المجموع الفرعي:</span>
+              <span id="checkoutSubtotal" class="font-mono text-white font-bold">0 ج.م</span>
+            </div>
+            <div class="flex justify-between text-zinc-400">
+              <span>مصاريف الشحن:</span>
+              <span id="checkoutShipping" class="font-mono text-white">0 ج.م</span>
+            </div>
+            <div class="flex justify-between text-base font-black text-[#cbfb45] pt-2 border-t border-[#1c1c28]">
+              <span>الإجمالي الكلي:</span>
+              <span id="checkoutTotal" class="font-mono">0 ج.م</span>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- 4. ORDER SUCCESS VIEW -->
+    <div id="view-success" class="hidden max-w-xl mx-auto px-4 py-12 text-center space-y-5">
+      <div class="w-16 h-16 bg-emerald-500/20 text-[#cbfb45] rounded-full flex items-center justify-center mx-auto text-3xl border border-emerald-500/40">✓</div>
+      <h1 class="text-3xl font-black text-white">طلبك وصل بنجاح! 🔥</h1>
+      <p class="text-zinc-400 text-xs">رقم المتابعة: <strong id="successOrderNum" class="text-[#cbfb45] font-mono text-base">FSL-00000</strong></p>
+      
+      <div id="successOrderBox" class="bg-[#0f0f15] border border-[#1f1f2d] rounded-xl p-5 text-start space-y-2 text-xs text-zinc-300">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+        <a id="whatsappLink" href="#" target="_blank" class="px-5 py-3 bg-emerald-500 text-black font-bold text-xs rounded-lg hover:bg-emerald-400">
+          📱 متابعة الطلب عبر الواتساب
+        </a>
+        <button onclick="switchView('home')" class="px-5 py-3 bg-[#14141d] border border-[#2b2b3c] text-white font-bold text-xs rounded-lg">
+          العودة للرئيسية
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CART DRAWER MODAL -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="absolute inset-y-0 right-0 max-w-full flex">
+      <div class="w-screen max-w-sm bg-[#0a0a0e] border-l border-[#1f1f2c] text-white flex flex-col p-5 shadow-2xl">
+        <div class="flex items-center justify-between pb-3 border-b border-[#1c1c28]">
+          <h3 class="font-bold text-sm">حقيبة التسوق</h3>
+          <button onclick="toggleCartDrawer()" class="p-1 text-zinc-400 hover:text-white">✕</button>
+        </div>
+
+        <div id="cartItemsList" class="flex-1 overflow-y-auto py-3 space-y-2.5">
+          <!-- Cart items by JS -->
+        </div>
+
+        <div class="pt-3 border-t border-[#1c1c28] space-y-2.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-400">المجموع الفرعي:</span>
+            <span id="cartSubtotal" class="font-mono font-bold text-[#cbfb45]">0 ج.م</span>
+          </div>
+          <button onclick="goToCheckout()" class="w-full py-3 bg-[#cbfb45] text-black font-black text-xs rounded hover:bg-[#b5e634]">
+            متابعة الشراء (الدفع عند الاستلام)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#050507] border-t border-[#1a1a24] py-6 text-center text-xs text-zinc-500 space-y-1.5 mt-auto">
+    <div class="flex items-center justify-center gap-2">
+      <img src="img/fasel_logo.jpg" alt="Logo" class="w-4 h-4 rounded-full" />
+      <span class="text-white font-bold">FASEL | فاصل عن العادي © 2026</span>
+    </div>
+    <p class="text-[11px]">مصمم ومصنوع بفخر في مصر 🇪🇬 • توصيل لجميع المحافظات الـ 27</p>
+  </footer>
+
+  <!-- APPLICATION LOGIC JS -->
+  <script>
+    const GOVERNORATES = [
+      { id: 'cairo', nameAr: 'القاهرة', fee: 55 },
+      { id: 'giza', nameAr: 'الجيزة', fee: 55 },
+      { id: 'alexandria', nameAr: 'الإسكندرية', fee: 65 },
+      { id: 'qalyubia', nameAr: 'القليوبية', fee: 60 },
+      { id: 'sharqia', nameAr: 'الشرقية', fee: 70 },
+      { id: 'dakahlia', nameAr: 'الدقهلية', fee: 70 },
+      { id: 'gharbia', nameAr: 'الغربية', fee: 70 },
+      { id: 'monufia', nameAr: 'المنوفية', fee: 70 },
+      { id: 'beheira', nameAr: 'البحيرة', fee: 70 },
+      { id: 'ismailia', nameAr: 'الإسماعيلية', fee: 75 },
+      { id: 'suez', nameAr: 'السويس', fee: 75 },
+      { id: 'port_said', nameAr: 'بورسعيد', fee: 75 },
+      { id: 'fayoum', nameAr: 'الفيوم', fee: 80 },
+      { id: 'beni_suef', nameAr: 'بني سويف', fee: 80 },
+      { id: 'minya', nameAr: 'المنيا', fee: 85 },
+      { id: 'assiut', nameAr: 'أسيوط', fee: 85 },
+      { id: 'sohag', nameAr: 'سوهاج', fee: 90 },
+      { id: 'qena', nameAr: 'قنا', fee: 90 },
+      { id: 'luxor', nameAr: 'الأقصر', fee: 95 },
+      { id: 'aswan', nameAr: 'أسوان', fee: 95 },
+      { id: 'red_sea', nameAr: 'البحر الأحمر (الغردقة)', fee: 110 },
+      { id: 'south_sinai', nameAr: 'جنوب سيناء (شرم الشيخ)', fee: 120 },
+      { id: 'matrouh', nameAr: 'مطروح (الساحل)', fee: 100 }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'fasel-cairo-hoodie-01',
+        nameAr: 'هودي كايرو أوفرسايز ثقيل - فاصل',
+        price: 1450,
+        originalPrice: 1750,
+        category: 'hoodies',
+        categoryAr: 'هوديز',
+        isNewArrival: true,
+        image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80',
+        description: 'هودي أوفرسايز قطن مصري 100% ميلتون ثقيل (450 GSM).'
+      },
+      {
+        id: 'fasel-district-tee-02',
+        nameAr: 'تيشيرت ديستريكت 01 أوفرسايز ثقيل',
+        price: 690,
+        originalPrice: 850,
+        category: 'tees',
+        categoryAr: 'تيشيرتات',
+        isNewArrival: true,
+        image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80',
+        description: 'تيشيرت أوفرسايز قطن مصري ممشط 260 GSM.'
+      },
+      {
+        id: 'fasel-tactical-cargo-03',
+        nameAr: 'بنطلون كارجو تاكتيكال أسود - فاصل',
+        price: 1250,
+        originalPrice: 1500,
+        category: 'pants',
+        categoryAr: 'بناطيل',
+        isNewArrival: false,
+        image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80',
+        description: 'بنطلون كارجو تاكتيكال بأكثر من 6 جيوب.'
+      },
+      {
+        id: 'fasel-noise-zipup-04',
+        nameAr: 'سويت شيرت نويز بسوستة - فاصل',
+        price: 1550,
+        originalPrice: 1850,
+        category: 'sweatshirts',
+        categoryAr: 'سويت شيرت',
+        isNewArrival: true,
+        image: 'https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=600&q=80',
+        description: 'جاكيت بسوستة معدنية بطانة ثقيلة 480 GSM.'
+      }
+    ];
+
+    let cart = [];
+    let currentCategory = 'all';
+
+    function init() {
+      renderProducts();
+      populateGovernorates();
+    }
+
+    function switchView(viewName) {
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-shop').classList.add('hidden');
+      document.getElementById('view-checkout').classList.add('hidden');
+      document.getElementById('view-success').classList.add('hidden');
+
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function renderProducts() {
+      const homeGrid = document.getElementById('homeProductGrid');
+      const shopGrid = document.getElementById('shopProductGrid');
+
+      let filtered = PRODUCTS;
+      if (currentCategory !== 'all') {
+        filtered = PRODUCTS.filter(p => p.category === currentCategory);
+      }
+
+      const html = filtered.map(p => `
+        <div class="bg-[#0e0e12] border border-[#1c1c24] rounded-lg overflow-hidden flex flex-col group">
+          <div class="product-img-box">
+            <img src="${p.image}" alt="${p.nameAr}" />
+            ${p.isNewArrival ? '<span class="absolute top-2 right-2 bg-[#cbfb45] text-black font-black text-[9px] px-1.5 py-0.5 rounded shadow">وصل جديد</span>' : ''}
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[9px] font-mono text-zinc-500 block">${p.categoryAr}</span>
+              <h3 class="text-xs font-bold text-white hover:text-[#cbfb45] cursor-pointer line-clamp-1 mt-0.5">${p.nameAr}</h3>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-[#1a1a24] mt-2">
+              <span class="font-mono text-xs font-black text-[#cbfb45]">${p.price} ج.م</span>
+              <button onclick="addToCart('${p.id}')" class="px-2.5 py-1 bg-[#cbfb45] text-black font-bold text-[11px] rounded hover:bg-[#b5e634] transition-colors">
+                + للسلة
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      if (homeGrid) homeGrid.innerHTML = html;
+      if (shopGrid) shopGrid.innerHTML = html;
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('bg-[#cbfb45]', 'text-black');
+        btn.classList.add('bg-[#121219]', 'text-zinc-300');
+      });
+      renderProducts();
+      switchView('shop');
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const shopGrid = document.getElementById('shopProductGrid');
+      const filtered = PRODUCTS.filter(p => p.nameAr.toLowerCase().includes(q) || p.categoryAr.toLowerCase().includes(q));
+      shopGrid.innerHTML = filtered.map(p => `
+        <div class="bg-[#0e0e12] border border-[#1c1c24] rounded-lg overflow-hidden flex flex-col p-3">
+          <div class="product-img-box mb-2">
+            <img src="${p.image}" />
+          </div>
+          <h3 class="text-xs font-bold text-white line-clamp-1">${p.nameAr}</h3>
+          <div class="flex justify-between items-center mt-2 pt-1 border-t border-[#1a1a24]">
+            <span class="font-mono text-xs font-bold text-[#cbfb45]">${p.price} ج.م</span>
+            <button onclick="addToCart('${p.id}')" class="px-2.5 py-1 bg-[#cbfb45] text-black text-[11px] font-bold rounded">+ للسلة</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.product.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ product, quantity: 1, size: 'L' });
+      }
+
+      updateCartUI();
+      toggleCartDrawer(true);
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const list = document.getElementById('cartItemsList');
+      const subtotalEl = document.getElementById('cartSubtotal');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+
+      badge.textContent = totalItems;
+      subtotalEl.textContent = subtotal + ' ج.م';
+
+      if (cart.length === 0) {
+        list.innerHTML = '<div class="text-center py-8 text-zinc-500 text-xs">السلة فارغة حالياً</div>';
+      } else {
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-2.5 p-2 bg-[#111117] border border-[#1e1e2b] rounded items-center">
+            <img src="${item.product.image}" class="w-12 h-14 object-cover rounded bg-[#181822]" />
+            <div class="flex-1">
+              <h4 class="text-[11px] font-bold text-white line-clamp-1">${item.product.nameAr}</h4>
+              <span class="text-[10px] font-mono text-zinc-400">المقاس: ${item.size} × ${item.quantity}</span>
+              <div class="text-xs font-mono font-bold text-[#cbfb45] mt-0.5">${item.product.price * item.quantity} ج.م</div>
+            </div>
+            <button onclick="removeFromCart(${idx})" class="text-red-400 text-xs px-1">✕</button>
+          </div>
+        `).join('');
+      }
+
+      updateCheckoutSummary();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function toggleCartDrawer(forceOpen = false) {
+      const drawer = document.getElementById('cartDrawer');
+      if (forceOpen) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    function goToCheckout() {
+      toggleCartDrawer(false);
+      switchView('checkout');
+    }
+
+    function populateGovernorates() {
+      const select = document.getElementById('custGov');
+      if (!select) return;
+      select.innerHTML = GOVERNORATES.map(g => `<option value="${g.id}">${g.nameAr} (${g.fee} ج.م شحن)</option>`).join('');
+    }
+
+    function updateGovShipping() {
+      updateCheckoutSummary();
+    }
+
+    function updateCheckoutSummary() {
+      const summaryItems = document.getElementById('checkoutSummaryItems');
+      const subtotalEl = document.getElementById('checkoutSubtotal');
+      const shippingEl = document.getElementById('checkoutShipping');
+      const totalEl = document.getElementById('checkoutTotal');
+
+      if (!summaryItems) return;
+
+      const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      const govSelect = document.getElementById('custGov');
+      const selectedGovId = govSelect ? govSelect.value : 'cairo';
+      const gov = GOVERNORATES.find(g => g.id === selectedGovId) || GOVERNORATES[0];
+      const shipping = subtotal >= 2500 ? 0 : gov.fee;
+      const grandTotal = subtotal + shipping;
+
+      subtotalEl.textContent = subtotal + ' ج.م';
+      shippingEl.textContent = shipping === 0 ? 'مجاني' : shipping + ' ج.م';
+      totalEl.textContent = grandTotal + ' ج.م';
+
+      summaryItems.innerHTML = cart.map(item => `
+        <div class="flex justify-between text-xs py-1 border-b border-[#1c1c28]">
+          <span class="text-white font-bold">${item.product.nameAr} × ${item.quantity}</span>
+          <span class="font-mono text-zinc-400">${item.product.price * item.quantity} ج.م</span>
+        </div>
+      `).join('');
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert('حقيبة التسوق فارغة!');
+        return;
+      }
+
+      const orderNum = 'FSL-' + Math.floor(10000 + Math.random() * 90000);
+      const name = document.getElementById('custName').value;
+      const phone = document.getElementById('custPhone').value;
+      const govId = document.getElementById('custGov').value;
+      const gov = GOVERNORATES.find(g => g.id === govId) || GOVERNORATES[0];
+      const city = document.getElementById('custCity').value;
+      const address = document.getElementById('custAddress').value;
+
+      const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      const shipping = subtotal >= 2500 ? 0 : gov.fee;
+      const grandTotal = subtotal + shipping;
+
+      document.getElementById('successOrderNum').textContent = orderNum;
+      document.getElementById('successOrderBox').innerHTML = `
+        <p><strong>اسم العميل:</strong> ${name}</p>
+        <p><strong>رقم الهاتف:</strong> ${phone}</p>
+        <p><strong>عنوان التوصيل:</strong> ${gov.nameAr} - ${city} - ${address}</p>
+        <p><strong>طريقة الدفع:</strong> الدفع عند الاستلام (كاش للمندوب)</p>
+        <p><strong>الإجمالي المطلوب:</strong> <span class="text-[#cbfb45] font-bold font-mono text-sm">${grandTotal} ج.م</span></p>
+      `;
+
+      document.getElementById('whatsappLink').href = `https://wa.me/201000000000?text=مرحباً%20فاصل،%20أرغب%20في%20متابعة%20الطلب%20رقم%20${orderNum}`;
+
+      cart = [];
+      updateCartUI();
+      switchView('success');
+    }
+
+    // Initialize app
+    window.onload = init;
+  </script>
 </body>
-
 </html>
