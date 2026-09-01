@@ -8,9 +8,14 @@
   }
 
   body {
-    background-color: #0a0a0c;
-    color: #f2f2f5;
+    background-color: #000000;
+    color: #f5f5f5;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ffffff;
+    color: #000000;
   }
 }
 
@@ -21,16 +26,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090c;
+  background: #0a0a0a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232332;
+  background: #262626;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #37374d;
+  background: #404040;
 }
 
 /* Ticker Animation */
@@ -46,17 +51,17 @@
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: ticker 25s linear infinite;
+  animation: ticker 45s linear infinite;
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.3s ease-in-out forwards;
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;

@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { CartDrawer } from '../components/CartDrawer';
+import { QuickViewModal } from '../components/QuickViewModal';
 import '../app/globals.css';
 
 export const metadata = {
@@ -20,12 +21,13 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className="dark bg-[#0a0a0c] text-white antialiased selection:bg-[#cbfb45] selection:text-black">
-      <body className="min-h-screen flex flex-col font-sans bg-[#0a0a0c]">
+    <html lang="ar" dir="rtl" className="dark bg-[#000000] text-white antialiased selection:bg-white selection:text-black">
+      <body className="min-h-screen flex flex-col font-sans bg-[#000000]">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
         <CartDrawer />
+        <QuickViewModal />
       </body>
     </html>
   );

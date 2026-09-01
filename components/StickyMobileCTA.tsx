@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ShoppingBag, Zap } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import { Product, Size, ProductColor } from '../types/product';
 import { formatPrice } from '../lib/utils';
 import { useCartStore } from '../store/useCartStore';
@@ -28,13 +28,13 @@ export function StickyMobileCTA({
   };
 
   return (
-    <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0c0c10]/95 backdrop-blur-md border-t border-[#1f1f2c] p-3 shadow-2xl">
+    <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0a0a0a]/95 backdrop-blur-md border-t border-neutral-800 p-3 shadow-2xl">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col">
-          <span className="text-[10px] text-zinc-400 font-mono">
+          <span className="text-[10px] text-neutral-400 font-mono">
             {selectedSize ? `المقاس: ${selectedSize}` : 'اختر المقاس'}
           </span>
-          <span className="text-base font-black text-[#cbfb45] font-mono">
+          <span className="text-base font-bold text-white font-mono">
             {formatPrice(product.price, language)}
           </span>
         </div>
@@ -42,13 +42,13 @@ export function StickyMobileCTA({
         <div className="flex gap-2 flex-1 max-w-[240px]">
           <button
             onClick={onOpenSizePicker}
-            className="px-3 py-2.5 bg-[#181824] border border-[#2e2e40] text-zinc-200 text-xs font-bold rounded"
+            className="px-3 py-2.5 bg-[#121212] border border-neutral-700 text-white text-xs font-bold rounded-lg hover:border-white transition-colors"
           >
             {selectedSize || 'المقاس'}
           </button>
           <button
             onClick={handleAddToCart}
-            className="flex-1 bg-[#cbfb45] text-black font-extrabold text-xs py-2.5 rounded flex items-center justify-center gap-1.5 hover:bg-[#b5e634] transition-colors"
+            className="flex-1 bg-white text-black font-extrabold text-xs py-2.5 rounded-lg flex items-center justify-center gap-1.5 hover:bg-neutral-200 transition-colors shadow-md"
           >
             <ShoppingBag size={16} />
             <span>{t.addToCart}</span>

@@ -43,11 +43,11 @@ export default function ShopPage() {
   }, [selectedCategory, selectedSize, searchQuery, sortBy]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Page Title */}
-      <div className="space-y-2 pb-6 border-b border-[#1c1c28]">
-        <div className="flex items-center gap-2 text-xs font-mono text-[#cbfb45]">
-          <span>FASEL CATALOG</span>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 bg-[#000000] text-white">
+      {/* Page Header Title */}
+      <div className="space-y-2 pb-6 border-b border-neutral-800">
+        <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 uppercase tracking-widest">
+          <span>FASEL STORE</span>
           <span>//</span>
           <span>تشكيلة الشارع المصري</span>
         </div>
@@ -65,13 +65,13 @@ export default function ShopPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="w-full bg-[#121219] border border-[#242433] text-white text-sm rounded-lg pr-10 pl-10 py-3 focus:outline-none focus:border-[#cbfb45] transition-colors"
+            className="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg pr-10 pl-10 py-3 focus:outline-none focus:border-white transition-colors"
           />
-          <Search size={18} className="absolute right-3 top-3.5 text-zinc-500 rtl:right-3 rtl:left-auto" />
+          <Search size={18} className="absolute right-3 top-3.5 text-neutral-500 rtl:right-3 rtl:left-auto" />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute left-3 top-3.5 text-zinc-500 hover:text-white rtl:left-3 rtl:right-auto"
+              className="absolute left-3 top-3.5 text-neutral-500 hover:text-white rtl:left-3 rtl:right-auto"
             >
               <X size={16} />
             </button>
@@ -91,10 +91,10 @@ export default function ShopPage() {
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 text-xs font-bold rounded-md whitespace-nowrap transition-colors border ${
+              className={`px-4 py-2 text-xs font-bold rounded-lg whitespace-nowrap transition-colors border ${
                 selectedCategory === cat.id
-                  ? 'bg-[#cbfb45] text-black border-[#cbfb45]'
-                  : 'bg-[#121219] text-zinc-300 border-[#222230] hover:bg-[#1b1b26]'
+                  ? 'bg-white text-black border-white'
+                  : 'bg-[#121212] text-neutral-300 border-neutral-800 hover:border-neutral-600'
               }`}
             >
               {cat.label}
@@ -107,9 +107,9 @@ export default function ShopPage() {
           {/* Mobile Bottom-sheet trigger */}
           <button
             onClick={() => setMobileFilterOpen(true)}
-            className="lg:hidden px-4 py-2.5 bg-[#121219] border border-[#242433] text-white text-xs font-bold rounded-lg flex items-center gap-2"
+            className="lg:hidden px-4 py-2.5 bg-[#121212] border border-neutral-800 text-white text-xs font-bold rounded-lg flex items-center gap-2"
           >
-            <SlidersHorizontal size={16} className="text-[#cbfb45]" />
+            <SlidersHorizontal size={16} className="text-white" />
             <span>تصفية الفلاتر</span>
           </button>
 
@@ -117,7 +117,7 @@ export default function ShopPage() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-[#121219] border border-[#242433] text-white text-xs font-bold rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#cbfb45]"
+            className="bg-[#121212] border border-neutral-800 text-white text-xs font-bold rounded-lg px-3 py-2.5 focus:outline-none focus:border-white"
           >
             <option value="featured">{t.sortFeatured}</option>
             <option value="newest">{t.sortNewest}</option>
@@ -128,7 +128,7 @@ export default function ShopPage() {
       </div>
 
       {/* Results Count & Active Filters */}
-      <div className="flex items-center justify-between text-xs text-zinc-400 font-mono pt-2">
+      <div className="flex items-center justify-between text-xs text-neutral-400 font-mono pt-2">
         <span>عُثر على {filteredProducts.length} منتج</span>
         {(selectedCategory !== 'all' || selectedSize !== 'all' || searchQuery) && (
           <button
@@ -137,7 +137,7 @@ export default function ShopPage() {
               setSelectedSize('all');
               setSearchQuery('');
             }}
-            className="text-[#cbfb45] hover:underline"
+            className="text-white hover:underline font-mono"
           >
             مسح جميع الفلاتر
           </button>
@@ -146,15 +146,15 @@ export default function ShopPage() {
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="text-center py-20 bg-[#0f0f15] rounded-xl border border-[#1f1f2d] space-y-3">
-          <p className="text-zinc-400 text-sm font-medium">لم يتم العثور على منتجات تطابق بحثك</p>
+        <div className="text-center py-20 bg-[#0a0a0a] rounded-xl border border-neutral-800 space-y-3">
+          <p className="text-neutral-400 text-sm font-medium">لم يتم العثور على منتجات تطابق بحثك</p>
           <button
             onClick={() => {
               setSelectedCategory('all');
               setSelectedSize('all');
               setSearchQuery('');
             }}
-            className="px-5 py-2 bg-[#cbfb45] text-black font-bold text-xs rounded"
+            className="px-5 py-2.5 bg-white text-black font-bold text-xs rounded-lg hover:bg-neutral-200"
           >
             عرض كافة المنتجات
           </button>
@@ -170,17 +170,17 @@ export default function ShopPage() {
       {/* Mobile Filter Sheet Modal */}
       {mobileFilterOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#0f0f15] border-t border-[#232332] rounded-t-2xl p-6 space-y-6 text-white max-h-[80vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-[#1f1f2c]">
+          <div className="bg-[#0a0a0a] border-t border-neutral-800 rounded-t-2xl p-6 space-y-6 text-white max-h-[80vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
               <h3 className="font-bold text-base">تصفية المنتجات</h3>
-              <button onClick={() => setMobileFilterOpen(false)} className="p-1 text-zinc-400">
+              <button onClick={() => setMobileFilterOpen(false)} className="p-1 text-neutral-400">
                 <X size={20} />
               </button>
             </div>
 
             {/* Categories */}
             <div className="space-y-2">
-              <label className="text-xs font-mono text-zinc-400 uppercase">الأقسام</label>
+              <label className="text-xs font-mono text-neutral-400 uppercase">الأقسام</label>
               <div className="grid grid-cols-2 gap-2">
                 {[
                   { id: 'all', label: 'الكل' },
@@ -193,10 +193,10 @@ export default function ShopPage() {
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`py-2 px-3 text-xs font-bold rounded border ${
+                    className={`py-2 px-3 text-xs font-bold rounded-lg border ${
                       selectedCategory === cat.id
-                        ? 'bg-[#cbfb45] text-black border-[#cbfb45]'
-                        : 'bg-[#181822] text-zinc-300 border-[#29293a]'
+                        ? 'bg-white text-black border-white'
+                        : 'bg-[#121212] text-neutral-300 border-neutral-800'
                     }`}
                   >
                     {cat.label}
@@ -207,7 +207,7 @@ export default function ShopPage() {
 
             <button
               onClick={() => setMobileFilterOpen(false)}
-              className="w-full bg-[#cbfb45] text-black font-extrabold text-xs py-3 rounded"
+              className="w-full bg-white text-black font-bold text-xs py-3.5 rounded-lg hover:bg-neutral-200"
             >
               تطبيق الفلاتر ({filteredProducts.length} منتج)
             </button>

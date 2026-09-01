@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ShieldCheck, Truck, ArrowLeft, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ShieldCheck, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useCartStore } from '../../store/useCartStore';
 import { useLanguageStore } from '../../store/useLanguageStore';
 import { EGYPT_GOVERNORATES } from '../../data/governorates';
@@ -79,7 +79,6 @@ export default function CheckoutPage() {
       const result = await provider.processOrder(formData, items, subtotal, shippingInfo.fee);
 
       if (result.success) {
-        // Save order info into sessionStorage for display on order-success page
         const orderData = {
           orderNumber: result.orderNumber,
           customer: formData,
@@ -104,12 +103,12 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
+      <div className="max-w-4xl mx-auto px-4 py-24 text-center space-y-4 bg-[#000000] text-white">
         <h2 className="text-2xl font-bold text-white">حقيبة التسوق فارغة</h2>
-        <p className="text-zinc-400 text-sm">أضف بعض المنتجات أولاً لإتمام طلبك.</p>
+        <p className="text-neutral-400 text-sm">أضف بعض المنتجات أولاً لإتمام طلبك.</p>
         <Link
           href="/shop"
-          className="inline-block px-6 py-3 bg-[#cbfb45] text-black font-bold text-xs rounded hover:bg-[#b5e634]"
+          className="inline-block px-8 py-3.5 bg-white text-black font-bold text-xs rounded-lg hover:bg-neutral-200"
         >
           تصفح المتجر
         </Link>
@@ -118,10 +117,10 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 bg-[#000000] text-white">
       {/* Checkout Title */}
-      <div className="space-y-2 pb-6 border-b border-[#1c1c28]">
-        <div className="flex items-center gap-2 text-xs font-mono text-[#cbfb45]">
+      <div className="space-y-2 pb-6 border-b border-neutral-800">
+        <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
           <span>GUEST CHECKOUT</span>
           <span>//</span>
           <span>إتمام الطلب بدون تسجيل حساب</span>
@@ -135,16 +134,16 @@ export default function CheckoutPage() {
         {/* Form Column (7 cols) */}
         <form onSubmit={handleSubmitOrder} className="lg:col-span-7 space-y-8">
           {/* Section 1: Customer Details */}
-          <div className="bg-[#0f0f15] border border-[#1f1f2d] rounded-xl p-6 space-y-4">
+          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 space-y-4">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#cbfb45] text-black text-xs font-black flex items-center justify-center font-mono">1</span>
+              <span className="w-6 h-6 rounded-full bg-white text-black text-xs font-black flex items-center justify-center font-mono">1</span>
               <span>بيانات التوصيل والشخصية</span>
             </h3>
 
             <div className="space-y-4 pt-2">
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-mono text-zinc-300 mb-1.5">
+                <label className="block text-xs font-mono text-neutral-300 mb-1.5">
                   {t.fullName} <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -152,8 +151,8 @@ export default function CheckoutPage() {
                   value={formData.fullName}
                   onChange={(e) => handleInputChange('fullName', e.target.value)}
                   placeholder={t.fullNamePlaceholder}
-                  className={`w-full bg-[#14141d] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
-                    errors.fullName ? 'border-red-500' : 'border-[#29293b] focus:border-[#cbfb45]'
+                  className={`w-full bg-[#121212] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
+                    errors.fullName ? 'border-red-500' : 'border-neutral-800 focus:border-white'
                   }`}
                 />
                 {errors.fullName && <p className="text-red-400 text-xs mt-1">{errors.fullName}</p>}
@@ -161,7 +160,7 @@ export default function CheckoutPage() {
 
               {/* Phone */}
               <div>
-                <label className="block text-xs font-mono text-zinc-300 mb-1.5">
+                <label className="block text-xs font-mono text-neutral-300 mb-1.5">
                   {t.phone} <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -169,8 +168,8 @@ export default function CheckoutPage() {
                   value={formData.phone}
                   onChange={(e) => handleInputChange('phone', e.target.value)}
                   placeholder={t.phonePlaceholder}
-                  className={`w-full bg-[#14141d] border text-white text-sm font-mono rounded-lg px-4 py-3 focus:outline-none ${
-                    errors.phone ? 'border-red-500' : 'border-[#29293b] focus:border-[#cbfb45]'
+                  className={`w-full bg-[#121212] border text-white text-sm font-mono rounded-lg px-4 py-3 focus:outline-none ${
+                    errors.phone ? 'border-red-500' : 'border-neutral-800 focus:border-white'
                   }`}
                 />
                 {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone}</p>}
@@ -178,16 +177,16 @@ export default function CheckoutPage() {
 
               {/* Governorate Dropdown */}
               <div>
-                <label className="block text-xs font-mono text-zinc-300 mb-1.5">
+                <label className="block text-xs font-mono text-neutral-300 mb-1.5">
                   {t.governorate} <span className="text-red-400">*</span>
                 </label>
                 <select
                   value={formData.governorateId}
                   onChange={(e) => handleInputChange('governorateId', e.target.value)}
-                  className="w-full bg-[#14141d] border border-[#29293b] text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-[#cbfb45]"
+                  className="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-white"
                 >
                   {EGYPT_GOVERNORATES.map((g) => (
-                    <option key={g.id} value={g.id} className="bg-[#14141d] text-white">
+                    <option key={g.id} value={g.id} className="bg-[#121212] text-white">
                       {g.nameAr} ({g.shippingFee} جنيه شحن) — {g.deliveryTimeAr}
                     </option>
                   ))}
@@ -196,7 +195,7 @@ export default function CheckoutPage() {
 
               {/* City / Area */}
               <div>
-                <label className="block text-xs font-mono text-zinc-300 mb-1.5">
+                <label className="block text-xs font-mono text-neutral-300 mb-1.5">
                   {t.cityArea} <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -204,8 +203,8 @@ export default function CheckoutPage() {
                   value={formData.cityArea}
                   onChange={(e) => handleInputChange('cityArea', e.target.value)}
                   placeholder={t.cityAreaPlaceholder}
-                  className={`w-full bg-[#14141d] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
-                    errors.cityArea ? 'border-red-500' : 'border-[#29293b] focus:border-[#cbfb45]'
+                  className={`w-full bg-[#121212] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
+                    errors.cityArea ? 'border-red-500' : 'border-neutral-800 focus:border-white'
                   }`}
                 />
                 {errors.cityArea && <p className="text-red-400 text-xs mt-1">{errors.cityArea}</p>}
@@ -213,7 +212,7 @@ export default function CheckoutPage() {
 
               {/* Detailed Address */}
               <div>
-                <label className="block text-xs font-mono text-zinc-300 mb-1.5">
+                <label className="block text-xs font-mono text-neutral-300 mb-1.5">
                   {t.streetAddress} <span className="text-red-400">*</span>
                 </label>
                 <textarea
@@ -221,8 +220,8 @@ export default function CheckoutPage() {
                   value={formData.streetAddress}
                   onChange={(e) => handleInputChange('streetAddress', e.target.value)}
                   placeholder={t.streetAddressPlaceholder}
-                  className={`w-full bg-[#14141d] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
-                    errors.streetAddress ? 'border-red-500' : 'border-[#29293b] focus:border-[#cbfb45]'
+                  className={`w-full bg-[#121212] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
+                    errors.streetAddress ? 'border-red-500' : 'border-neutral-800 focus:border-white'
                   }`}
                 />
                 {errors.streetAddress && <p className="text-red-400 text-xs mt-1">{errors.streetAddress}</p>}
@@ -230,7 +229,7 @@ export default function CheckoutPage() {
 
               {/* Order Notes */}
               <div>
-                <label className="block text-xs font-mono text-zinc-300 mb-1.5">
+                <label className="block text-xs font-mono text-neutral-300 mb-1.5">
                   {t.orderNotes}
                 </label>
                 <input
@@ -238,30 +237,30 @@ export default function CheckoutPage() {
                   value={formData.orderNotes || ''}
                   onChange={(e) => handleInputChange('orderNotes', e.target.value)}
                   placeholder={t.orderNotesPlaceholder}
-                  className="w-full bg-[#14141d] border border-[#29293b] text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-[#cbfb45]"
+                  className="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-white"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 2: Payment Method */}
-          <div className="bg-[#0f0f15] border border-[#1f1f2d] rounded-xl p-6 space-y-4">
+          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 space-y-4">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#cbfb45] text-black text-xs font-black flex items-center justify-center font-mono">2</span>
+              <span className="w-6 h-6 rounded-full bg-white text-black text-xs font-black flex items-center justify-center font-mono">2</span>
               <span>طريقة الدفع</span>
             </h3>
 
-            <div className="p-4 bg-[#14141e] border-2 border-[#cbfb45] rounded-xl space-y-2">
+            <div className="p-4 bg-[#121212] border-2 border-white rounded-xl space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-4 h-4 rounded-full bg-[#cbfb45] flex items-center justify-center">
+                  <div className="w-4 h-4 rounded-full bg-white flex items-center justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-black" />
                   </div>
                   <strong className="text-sm text-white">{t.codLabel}</strong>
                 </div>
-                <ShieldCheck size={20} className="text-[#cbfb45]" />
+                <ShieldCheck size={20} className="text-white" />
               </div>
-              <p className="text-xs text-zinc-400 pr-7">{t.codDesc}</p>
+              <p className="text-xs text-neutral-400 pr-7">{t.codDesc}</p>
             </div>
           </div>
 
@@ -269,7 +268,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-[#cbfb45] text-black font-extrabold text-base py-4 rounded-xl shadow-xl shadow-[#cbfb45]/10 hover:bg-[#b5e634] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full bg-white text-black font-extrabold text-base py-4 rounded-xl shadow-xl hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isSubmitting ? (
               <span>جاري تسجيل الطلب...</span>
@@ -284,8 +283,8 @@ export default function CheckoutPage() {
 
         {/* Summary Column (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#0f0f15] border border-[#1f1f2d] rounded-xl p-6 space-y-6 sticky top-24">
-            <h3 className="text-base font-bold text-white border-b border-[#1c1c28] pb-4">
+          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 space-y-6 sticky top-24">
+            <h3 className="text-base font-bold text-white border-b border-neutral-800 pb-4">
               ملخص الطلب ({items.length} منتج)
             </h3>
 
@@ -296,11 +295,11 @@ export default function CheckoutPage() {
                   <img
                     src={item.product.images[0]}
                     alt={item.product.nameAr}
-                    className="w-12 h-14 object-cover rounded bg-[#181822]"
+                    className="w-12 aspect-[3/4] object-cover rounded bg-[#181818]"
                   />
                   <div className="flex-1">
                     <h4 className="font-bold text-white line-clamp-1">{item.product.nameAr}</h4>
-                    <p className="text-zinc-500 font-mono">
+                    <p className="text-neutral-400 font-mono">
                       المقاس: {item.selectedSize} × {item.quantity}
                     </p>
                   </div>
@@ -312,31 +311,31 @@ export default function CheckoutPage() {
             </div>
 
             {/* Cost Breakdown */}
-            <div className="space-y-3 text-sm pt-4 border-t border-[#1c1c28]">
-              <div className="flex justify-between text-zinc-400">
+            <div className="space-y-3 text-sm pt-4 border-t border-neutral-800">
+              <div className="flex justify-between text-neutral-400">
                 <span>{t.subtotal}</span>
                 <span className="font-mono text-white">{formatPrice(subtotal, language)}</span>
               </div>
 
-              <div className="flex justify-between text-zinc-400 text-xs">
+              <div className="flex justify-between text-neutral-400 text-xs">
                 <span>{t.shippingFee} ({EGYPT_GOVERNORATES.find((g) => g.id === formData.governorateId)?.nameAr})</span>
                 <span className="font-mono text-white">
                   {shippingInfo.isFreeShipping ? (
-                    <strong className="text-[#cbfb45]">مجاني</strong>
+                    <strong className="text-white">مجاني 🎉</strong>
                   ) : (
                     formatPrice(shippingInfo.fee, language)
                   )}
                 </span>
               </div>
 
-              <div className="flex justify-between text-xs text-zinc-400 font-mono">
+              <div className="flex justify-between text-xs text-neutral-400 font-mono">
                 <span>الموعد المتوقع للتوصيل:</span>
-                <span className="text-[#cbfb45] font-bold">{shippingInfo.estimatedDeliveryAr}</span>
+                <span className="text-white font-bold">{shippingInfo.estimatedDeliveryAr}</span>
               </div>
 
-              <div className="flex justify-between text-lg font-black text-white pt-4 border-t border-[#1c1c28]">
+              <div className="flex justify-between text-lg font-black text-white pt-4 border-t border-neutral-800">
                 <span>{t.total}</span>
-                <span className="font-mono text-[#cbfb45]">{formatPrice(total, language)}</span>
+                <span className="font-mono text-white text-xl">{formatPrice(total, language)}</span>
               </div>
             </div>
           </div>

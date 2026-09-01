@@ -17,28 +17,30 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#0a0a0c]/90 backdrop-blur-md border-b border-[#1f1f27] text-white">
+      <header className="sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b border-neutral-800 text-white">
         {/* Top Announcement Bar */}
-        <div className="bg-[#14141a] py-1.5 px-4 text-center text-xs tracking-widest text-[#a1a1aa] uppercase font-mono border-b border-[#1f1f27] flex items-center justify-center gap-3">
-          <span>🔥 {t.freeShippingNotice}</span>
-          <span className="hidden sm:inline text-[#3f3f46]">|</span>
-          <span className="hidden sm:inline font-bold text-[#cbfb45]">{t.codLabel}</span>
+        <div className="bg-[#0a0a0a] py-2 px-4 text-center text-xs tracking-widest text-neutral-400 uppercase font-mono border-b border-neutral-800/80 flex items-center justify-center gap-3">
+          <span>FASEL — فاصل عن العادي.</span>
+          <span className="hidden sm:inline text-neutral-700">|</span>
+          <span className="hidden sm:inline text-neutral-300 font-bold">Streetwear مصري بطريقتنا.</span>
+          <span className="hidden md:inline text-neutral-700">|</span>
+          <span className="hidden md:inline text-neutral-400">قطن مصري 100% (450+ GSM)</span>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-          {/* Mobile Hamburger */}
+          {/* Mobile Hamburger Menu Trigger */}
           <div className="flex items-center lg:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-zinc-300 hover:text-white transition-colors"
+              className="p-2 text-neutral-300 hover:text-white transition-colors"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
 
-          {/* Desktop Left Nav */}
-          <nav className="hidden lg:flex items-center space-x-8 rtl:space-x-reverse text-sm font-medium tracking-wider text-zinc-300">
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center space-x-8 rtl:space-x-reverse text-sm font-medium tracking-wider text-neutral-300">
             <Link href="/" className="hover:text-white transition-colors py-2">
               {t.navHome}
             </Link>
@@ -48,74 +50,77 @@ export function Header() {
             <Link href="/shop?category=hoodies" className="hover:text-white transition-colors py-2">
               {t.navNewArrivals}
             </Link>
-            <Link href="/shop?sort=bestseller" className="hover:text-white transition-colors py-2">
-              {t.navBestSellers}
+            <Link href="/shop#collections" className="hover:text-white transition-colors py-2">
+              المجموعات
+            </Link>
+            <Link href="/#story" className="hover:text-white transition-colors py-2">
+              عن فاصل
             </Link>
           </nav>
 
-          {/* Center Brand Logo Icon + Typography */}
+          {/* Center Brand Logo Icon + Editorial Typography */}
           <div className="flex-1 lg:flex-none text-center">
             <Link href="/" className="inline-flex items-center gap-3 group">
               <img
                 src="img/fasel_logo.jpg"
                 alt="FASEL Logo Icon"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-[#cbfb45]/50 object-cover shadow-lg group-hover:scale-105 transition-transform"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-neutral-700 object-cover shadow-md group-hover:scale-105 transition-transform"
               />
               <div className="flex flex-col items-start rtl:items-end">
-                <span className="font-black text-xl sm:text-2xl tracking-tighter text-white font-sans group-hover:text-zinc-300 transition-colors uppercase leading-none">
+                <span className="font-black text-xl sm:text-2xl tracking-tighter text-white font-sans group-hover:text-neutral-300 transition-colors uppercase leading-none">
                   FASEL
                 </span>
-                <span className="text-[10px] tracking-widest text-[#cbfb45] font-serif font-bold uppercase mt-0.5">
+                <span className="text-[10px] tracking-widest text-neutral-400 font-serif font-bold uppercase mt-0.5">
                   فاصل
                 </span>
               </div>
             </Link>
           </div>
 
-          {/* Right Actions */}
-          <div className="flex items-center space-x-4 sm:space-x-6 rtl:space-x-reverse">
+          {/* Right Utility Actions */}
+          <div className="flex items-center space-x-3 sm:space-x-5 rtl:space-x-reverse">
             {/* Language Switcher */}
             <button
               onClick={toggleLanguage}
-              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono font-medium rounded-full bg-[#181820] hover:bg-[#23232f] text-zinc-300 transition-colors border border-[#2b2b36]"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-medium rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 transition-colors border border-neutral-800"
               title="Switch Language"
             >
-              <Globe size={14} className="text-[#cbfb45]" />
+              <Globe size={13} className="text-neutral-400" />
               <span>{language === 'ar' ? 'English' : 'العربية'}</span>
             </button>
 
-            {/* Search Button */}
-            <button
-              onClick={() => setSearchOpen(!searchOpen)}
-              className="p-2 text-zinc-300 hover:text-white transition-colors"
+            {/* Search Action */}
+            <Link
+              href="/shop"
+              className="p-2 text-neutral-300 hover:text-white transition-colors"
               aria-label="Search Products"
             >
-              <Search size={22} />
-            </button>
+              <Search size={21} />
+            </Link>
 
-            {/* Wishlist Link */}
+            {/* Wishlist Action */}
             <Link
               href="/wishlist"
-              className="relative p-2 text-zinc-300 hover:text-white transition-colors hidden sm:block"
+              className="relative p-2 text-neutral-300 hover:text-white transition-colors hidden sm:block"
               aria-label="Wishlist"
             >
-              <Heart size={22} />
+              <Heart size={21} />
               {wishlistItems.length > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-[#cbfb45] text-black text-[10px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute top-1 right-1 w-4 h-4 bg-white text-black text-[10px] font-extrabold rounded-full flex items-center justify-center">
                   {wishlistItems.length}
                 </span>
               )}
             </Link>
 
-            {/* Cart Trigger */}
+            {/* Cart Action */}
             <button
               onClick={toggleCart}
-              className="relative p-2 text-zinc-300 hover:text-white transition-colors flex items-center"
+              className="relative p-2 text-neutral-300 hover:text-white transition-colors flex items-center"
               aria-label="Cart"
             >
-              <ShoppingBag size={22} />
+              <ShoppingBag size={21} />
               {itemCount > 0 && (
-                <span className="absolute top-1 right-1 w-5 h-5 bg-[#cbfb45] text-black text-xs font-black rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
+                <span className="absolute top-1 right-1 w-5 h-5 bg-white text-black text-xs font-extrabold rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
                   {itemCount}
                 </span>
               )}
@@ -125,43 +130,57 @@ export function Header() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#1f1f27] bg-[#0c0c0f] px-6 py-6 space-y-4">
+          <div className="lg:hidden border-t border-neutral-800 bg-[#0a0a0a] px-6 py-6 space-y-4">
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-lg font-bold text-zinc-200 hover:text-white border-b border-[#1f1f27] pb-3"
+              className="block text-base font-bold text-neutral-200 hover:text-white border-b border-neutral-800 pb-3"
             >
               {t.navHome}
             </Link>
             <Link
               href="/shop"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-lg font-bold text-zinc-200 hover:text-white border-b border-[#1f1f27] pb-3"
+              className="block text-base font-bold text-neutral-200 hover:text-white border-b border-neutral-800 pb-3"
             >
               {t.navShop}
             </Link>
             <Link
               href="/shop?category=hoodies"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-lg font-bold text-zinc-200 hover:text-white border-b border-[#1f1f27] pb-3"
+              className="block text-base font-bold text-neutral-200 hover:text-white border-b border-neutral-800 pb-3"
             >
               {t.navNewArrivals}
             </Link>
             <Link
+              href="/shop#collections"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-base font-bold text-neutral-200 hover:text-white border-b border-neutral-800 pb-3"
+            >
+              المجموعات
+            </Link>
+            <Link
+              href="/#story"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-base font-bold text-neutral-200 hover:text-white border-b border-neutral-800 pb-3"
+            >
+              عن فاصل
+            </Link>
+            <Link
               href="/wishlist"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-lg font-bold text-zinc-200 hover:text-white border-b border-[#1f1f27] pb-3"
+              className="block text-base font-bold text-neutral-200 hover:text-white border-b border-neutral-800 pb-3"
             >
               المفضلة ({wishlistItems.length})
             </Link>
-            <div className="pt-2 flex justify-between items-center text-sm text-zinc-400">
+            <div className="pt-2 flex justify-between items-center text-sm text-neutral-400">
               <span>اللغة / Language</span>
               <button
                 onClick={() => {
                   toggleLanguage();
                   setMobileMenuOpen(false);
                 }}
-                className="px-3 py-1.5 bg-[#181820] text-[#cbfb45] font-mono rounded border border-[#2b2b36]"
+                className="px-3 py-1.5 bg-neutral-900 text-white font-mono text-xs rounded border border-neutral-800"
               >
                 {language === 'ar' ? 'English' : 'العربية'}
               </button>
