@@ -28,8 +28,14 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
   const isFavorite = isInWishlist(product.id);
 
+  const [addedSuccess, setAddedSuccess] = useState(false);
+
   const handleAddToCart = () => {
     addItem(product, selectedSize, selectedColor, 1);
+    setAddedSuccess(true);
+    setTimeout(() => {
+      setAddedSuccess(false);
+    }, 1500);
   };
 
   const recommended = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
@@ -177,10 +183,23 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           <div className="space-y-3 pt-2">
             <button
               onClick={handleAddToCart}
-              className="w-full bg-white text-black font-extrabold text-sm py-4 rounded-lg flex items-center justify-center gap-2 hover:bg-neutral-200 transition-all shadow-xl"
+              className={`w-full font-extrabold text-sm py-4 rounded-lg flex items-center justify-center gap-2 transition-all shadow-xl ${
+                addedSuccess
+                  ? 'bg-neutral-800 text-white border border-white'
+                  : 'bg-white text-black hover:bg-neutral-200'
+              }`}
             >
-              <ShoppingBag size={18} />
-              <span>{t.addToCart}</span>
+              {addedSuccess ? (
+                <>
+                  <Check size={18} />
+                  <span>تمت إضافة المنتج للسلة</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag size={18} />
+                  <span>{t.addToCart}</span>
+                </>
+              )}
             </button>
           </div>
 

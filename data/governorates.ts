@@ -194,8 +194,8 @@ export const EGYPT_GOVERNORATES: Governorate[] = [
   },
   {
     id: 'red_sea',
-    nameAr: 'البحر الأحمر (الغردقة)',
-    nameEn: 'Red Sea (Hurghada)',
+    nameAr: 'البحر الأحمر',
+    nameEn: 'Red Sea',
     shippingFee: 110,
     deliveryTimeAr: '٤ - ٦ أيام عمل',
     deliveryTimeEn: '4 - 6 Business Days',
@@ -203,8 +203,8 @@ export const EGYPT_GOVERNORATES: Governorate[] = [
   },
   {
     id: 'south_sinai',
-    nameAr: 'جنوب سيناء (شرم الشيخ)',
-    nameEn: 'South Sinai (Sharm El Sheikh)',
+    nameAr: 'جنوب سيناء',
+    nameEn: 'South Sinai',
     shippingFee: 120,
     deliveryTimeAr: '٤ - ٧ أيام عمل',
     deliveryTimeEn: '4 - 7 Business Days',
@@ -221,8 +221,8 @@ export const EGYPT_GOVERNORATES: Governorate[] = [
   },
   {
     id: 'matrouh',
-    nameAr: 'مطروح (الساحل الشمالي)',
-    nameEn: 'Matrouh (North Coast)',
+    nameAr: 'مطروح',
+    nameEn: 'Matrouh',
     shippingFee: 100,
     deliveryTimeAr: '٣ - ٥ أيام عمل',
     deliveryTimeEn: '3 - 5 Business Days',

@@ -22,17 +22,17 @@ export default function HomePage() {
           <img
             src="img/hero_young_model.jpg"
             alt="FASEL Editorial Campaign Model"
-            className="w-full h-full object-cover object-top opacity-70 filter contrast-105 scale-100"
+            className="w-full h-full object-cover object-top opacity-85 filter contrast-105 scale-100"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/50 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#000000]/80 via-transparent to-[#000000]/80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#000000]/60 via-transparent to-[#000000]/60" />
         </div>
 
         {/* Hero Content Box */}
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 pb-16 space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/90 border border-neutral-700 text-neutral-300 text-xs font-mono tracking-widest uppercase shadow-xl backdrop-blur-md">
             <Sparkles size={13} className="text-white" />
-            <span>DROP 01 • EDITORIAL COLLECTION</span>
+            <span>DROP 001 • EDITORIAL COLLECTION</span>
           </div>
 
           <div className="space-y-3">
@@ -112,8 +112,8 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 pb-4 border-b border-neutral-800/80">
           <div>
-            <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest">
-              DROP 01 // OVERSIZED
+            <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest block">
+              DROP 001 • آخر القطع من FASEL
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight mt-1">
               وصل جديد

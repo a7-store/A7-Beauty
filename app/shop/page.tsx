@@ -146,15 +146,18 @@ export default function ShopPage() {
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="text-center py-20 bg-[#0a0a0a] rounded-xl border border-neutral-800 space-y-3">
-          <p className="text-neutral-400 text-sm font-medium">لم يتم العثور على منتجات تطابق بحثك</p>
+        <div className="text-center py-20 bg-[#0a0a0a] rounded-xl border border-neutral-800 space-y-4">
+          <h3 className="text-xl font-bold text-white">مش لاقي اللي بتدور عليه؟</h3>
+          <p className="text-neutral-400 text-sm max-w-md mx-auto">
+            لم يتم العثور على نتائج تطابق كلمتك البحثية. جرب البحث باستخدام كلمات مفتاحية أخرى أو مسح الفلاتر.
+          </p>
           <button
             onClick={() => {
               setSelectedCategory('all');
               setSelectedSize('all');
               setSearchQuery('');
             }}
-            className="px-5 py-2.5 bg-white text-black font-bold text-xs rounded-lg hover:bg-neutral-200"
+            className="px-6 py-3 bg-white text-black font-bold text-xs rounded-lg hover:bg-neutral-200 transition-colors shadow-md"
           >
             عرض كافة المنتجات
           </button>

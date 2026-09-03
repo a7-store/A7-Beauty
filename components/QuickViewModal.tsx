@@ -208,16 +208,16 @@ export function QuickViewModal() {
               <button
                 onClick={handleAddToCart}
                 disabled={!selectedSize || addedSuccess}
-                className={`w-full py-3.5 px-6 font-bold text-sm rounded-lg flex items-center justify-center gap-2 transition-all ${
+                className={`w-full py-3.5 px-6 font-extrabold text-sm rounded-lg flex items-center justify-center gap-2 transition-all ${
                   addedSuccess
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-neutral-800 text-white border border-white'
                     : 'bg-white text-black hover:bg-neutral-200 active:scale-[0.99]'
                 }`}
               >
                 {addedSuccess ? (
                   <>
                     <Check size={18} />
-                    <span>تمت الإضافة للسلة!</span>
+                    <span>تمت إضافة المنتج للسلة</span>
                   </>
                 ) : (
                   <>
