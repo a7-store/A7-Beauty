@@ -51,14 +51,21 @@
     /* Hero Frame Constraints */
     .hero-container {
       position: relative;
-      height: 85vh;
-      min-height: 520px;
+      height: 68vh;
+      min-height: 440px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       border-bottom: 1px solid #262626;
       background-color: #050505;
+    }
+
+    @media (min-width: 640px) {
+      .hero-container {
+        height: 85vh;
+        min-height: 520px;
+      }
     }
     
     .hero-bg-img {
@@ -93,11 +100,11 @@
       transform: scale(1.05);
     }
     
-    /* Grid Layout */
+    /* Grid Layout - 2 columns on Mobile */
     .product-grid-layout {
       display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
     
     @media (min-width: 640px) {
@@ -151,7 +158,7 @@
 
       <!-- Center Logo Icon + Brand Name -->
       <div class="flex items-center gap-3 cursor-pointer group" onclick="switchView('home')">
-        <img src="img/fasel_logo.jpg" alt="FASEL Logo" class="header-logo-img shadow-md group-hover:scale-105 transition-transform" />
+        <img src="public/img/fasel_logo.jpg" alt="FASEL Logo" class="header-logo-img shadow-md group-hover:scale-105 transition-transform" />
         <div class="text-right">
           <span class="font-black text-xl tracking-tighter text-white block uppercase leading-none">FASEL</span>
           <span class="text-[10px] tracking-widest text-neutral-400 font-serif font-bold uppercase block mt-0.5">فاصل</span>
@@ -179,7 +186,7 @@
       
       <!-- HERO SECTION -->
       <section class="hero-container px-4">
-        <img src="img/hero_young_model.jpg" alt="FASEL Campaign Model" class="hero-bg-img" />
+        <img src="public/img/hero_young_model.jpg" alt="FASEL Campaign Model" class="hero-bg-img" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/50 to-transparent"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#000000]/80 via-transparent to-[#000000]/80"></div>
 
@@ -265,7 +272,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div onclick="filterCategory('hoodies')" class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0a0a0a] cursor-pointer">
-            <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Hoodies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
+            <img src="public/img/products/cream_hoodie_front.jpg" alt="Hoodies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6">
               <span class="text-xs font-mono text-neutral-400">450 GSM MILTON</span>
               <h3 class="text-xl font-extrabold text-white mt-0.5">هوديز (Hoodies)</h3>
@@ -273,7 +280,7 @@
           </div>
 
           <div onclick="filterCategory('tees')" class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0a0a0a] cursor-pointer">
-            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80" alt="Tees" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
+            <img src="public/img/products/black_tee_front.jpg" alt="Tees" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6">
               <span class="text-xs font-mono text-neutral-400">260 GSM COTTON</span>
               <h3 class="text-xl font-extrabold text-white mt-0.5">تيشيرتات (Tees)</h3>
@@ -281,7 +288,7 @@
           </div>
 
           <div onclick="filterCategory('pants')" class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0a0a0a] cursor-pointer">
-            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80" alt="Cargo Pants" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
+            <img src="public/img/products/cargo_black_pocket.jpg" alt="Cargo Pants" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6">
               <span class="text-xs font-mono text-neutral-400">TACTICAL FIT</span>
               <h3 class="text-xl font-extrabold text-white mt-0.5">بناطيل كارجو (Cargos)</h3>
@@ -289,7 +296,7 @@
           </div>
 
           <div onclick="filterCategory('sweatshirts')" class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0a0a0a] cursor-pointer">
-            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80" alt="Jackets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
+            <img src="public/img/products/black_jacket_front.jpg" alt="Jackets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6">
               <span class="text-xs font-mono text-neutral-400">WEATHERPROOF</span>
               <h3 class="text-xl font-extrabold text-white mt-0.5">جواكت وبومبر (Jackets)</h3>
@@ -322,7 +329,7 @@
             </div>
           </div>
           <div class="h-80 sm:h-96 lg:h-full min-h-[400px] bg-[#121212] relative overflow-hidden">
-            <img src="img/hero_young_model.jpg" alt="FASEL Brand Lifestyle" class="w-full h-full object-cover object-top filter contrast-105" />
+            <img src="public/img/hero_young_model.jpg" alt="FASEL Brand Lifestyle" class="w-full h-full object-cover object-top filter contrast-105" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#0a0a0a]"></div>
           </div>
         </div>
@@ -475,9 +482,12 @@
         <button onclick="closeQuickViewModal()" class="absolute top-4 right-4 z-20 p-2 bg-neutral-900 text-neutral-400 hover:text-white rounded-full">✕</button>
         
         <div class="grid grid-cols-1 md:grid-cols-2">
-          <div class="bg-[#121212] p-4">
-            <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#181818]">
+          <div class="bg-[#121212] p-4 flex flex-col justify-between">
+            <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#181818] relative">
               <img id="qvImage" src="" class="w-full h-full object-cover" />
+            </div>
+            <div id="qvThumbnails" class="flex gap-2 mt-3 overflow-x-auto justify-center pb-1">
+              <!-- JS thumbnails -->
             </div>
           </div>
           <div class="p-6 md:p-8 flex flex-col justify-between space-y-4">
@@ -566,7 +576,7 @@
   <footer class="bg-[#050505] border-t border-neutral-800 py-10 text-neutral-400 text-xs space-y-4 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="img/fasel_logo.jpg" alt="Logo" class="w-6 h-6 rounded-md border border-neutral-700" />
+        <img src="public/img/fasel_logo.jpg" alt="Logo" class="w-6 h-6 rounded-md border border-neutral-700" />
         <span class="text-white font-bold text-sm">FASEL | فاصل عن العادي © 2026</span>
       </div>
       <p class="text-neutral-500 font-mono">مصمم ومصنوع بفخر في مصر 🇪🇬 • توصيل لجميع المحافظات الـ 27</p>
@@ -605,60 +615,201 @@
 
     const PRODUCTS = [
       {
-        id: 'fasel-cairo-hoodie-01',
-        nameAr: 'هودي كايرو أوفرسايز ثقيل - فاصل',
+        id: 'fasel-tee-black',
+        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل DIFFERENT BY NATURE - أسود',
+        price: 850,
+        originalPrice: 1050,
+        category: 'tees',
+        categoryAr: 'تيشيرتات',
+        isNewArrival: true,
+        isBestSeller: true,
+        images: [
+          'public/img/products/black_tee_front.jpg',
+          'public/img/products/black_tee_back.jpg',
+          'public/img/products/tee_black_chest.jpg',
+          'public/img/products/tee_black_print.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: '100% قطن مصري 280 GSM سنجل جيرسي ثقيل'
+      },
+      {
+        id: 'fasel-tee-offwhite',
+        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل DIFFERENT BY NATURE - أوف وايت',
+        price: 850,
+        originalPrice: 1050,
+        category: 'tees',
+        categoryAr: 'تيشيرتات',
+        isNewArrival: true,
+        isBestSeller: true,
+        images: [
+          'public/img/products/white_tee_front.jpg',
+          'public/img/products/white_tee_back.jpg',
+          'public/img/products/tee_white_chest.jpg',
+          'public/img/products/tee_white_print.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: '100% قطن مصري 280 GSM سنجل جيرسي ثقيل'
+      },
+      {
+        id: 'fasel-tee-charcoal',
+        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل مينيمل - رمادي غامق',
+        price: 850,
+        originalPrice: 1050,
+        category: 'tees',
+        categoryAr: 'تيشيرتات',
+        isNewArrival: true,
+        isBestSeller: false,
+        images: [
+          'public/img/products/charcoal_tee_front.jpg',
+          'public/img/products/charcoal_tee_back.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: '100% قطن مصري 280 GSM رمادي شاركول'
+      },
+      {
+        id: 'fasel-hoodie-black',
+        nameAr: 'هودي فاصل ميلتون ثقيل 450GSM أوفرسايز - أسود أسيد',
         price: 1450,
         originalPrice: 1750,
         category: 'hoodies',
         categoryAr: 'هوديز',
         isNewArrival: true,
         isBestSeller: true,
-        image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80',
-        secondaryImage: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80',
+        images: [
+          'public/img/products/black_hoodie_full.jpg',
+          'public/img/products/black_hoodie_street_front.jpg',
+          'public/img/products/black_hoodie_street_back.jpg',
+          'public/img/products/hoodie_detail.jpg'
+        ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: '100% قطن مصري 450 GSM ميلتون ثقيل'
+        description: '100% قطن مصري 450 GSM ميلتون مشطوف دافئ'
       },
       {
-        id: 'fasel-district-tee-02',
-        nameAr: 'تيشيرت ديستريكت 01 أوفرسايز ثقيل',
-        price: 690,
-        originalPrice: 850,
-        category: 'tees',
-        categoryAr: 'تيشيرتات',
+        id: 'fasel-hoodie-cream',
+        nameAr: 'هودي فاصل ميلتون ثقيل 450GSM أوفرسايز - أوف وايت كريمي',
+        price: 1450,
+        originalPrice: 1750,
+        category: 'hoodies',
+        categoryAr: 'هوديز',
         isNewArrival: true,
         isBestSeller: true,
-        image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80',
-        secondaryImage: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
-        sizes: ['S', 'M', 'L', 'XL'],
-        description: '100% قطن مصري ممشط 260 GSM'
+        images: [
+          'public/img/products/cream_hoodie_front.jpg',
+          'public/img/products/cream_hoodie_back.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: '100% قطن مصري 450 GSM أوف وايت كريمي'
       },
       {
-        id: 'fasel-tactical-cargo-03',
-        nameAr: 'بنطلون كارجو تاكتيكال أسود - فاصل',
+        id: 'fasel-hoodie-grey',
+        nameAr: 'هودي فاصل ميلتون ثقيل 450GSM أوفرسايز - رمادي ميلانج',
+        price: 1450,
+        originalPrice: 1750,
+        category: 'hoodies',
+        categoryAr: 'هوديز',
+        isNewArrival: true,
+        isBestSeller: false,
+        images: [
+          'public/img/products/grey_hoodie_front.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: '100% قطن مصري 450 GSM رمادي ميلانج'
+      },
+      {
+        id: 'fasel-jacket-zip',
+        nameAr: 'جاكيت فاصل تاكتيكال هاي نِك بسوستة - أسود',
+        price: 1750,
+        originalPrice: 2100,
+        category: 'sweatshirts',
+        categoryAr: 'جواكت',
+        isNewArrival: true,
+        isBestSeller: true,
+        images: [
+          'public/img/products/black_jacket_front.jpg',
+          'public/img/products/black_jacket_zip.jpg',
+          'public/img/products/hem_tag.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: 'جاكيت تاكتيكال هاي نك سوستة معدنية مع شريط فاصل'
+      },
+      {
+        id: 'fasel-cargo-black',
+        nameAr: 'بنطلون كارجو تاكتيكال باجي - أسود مغسول',
         price: 1250,
         originalPrice: 1500,
         category: 'pants',
-        categoryAr: 'بناطيل',
-        isNewArrival: false,
+        categoryAr: 'بناطيل كارجو',
+        isNewArrival: true,
         isBestSeller: true,
-        image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80',
-        secondaryImage: 'https://images.unsplash.com/photo-1517445312882-bc9910d016b7?auto=format&fit=crop&w=800&q=80',
-        sizes: ['M', 'L', 'XL'],
-        description: 'جبردين قطن مصري ثقيل تاكتيكال'
+        images: [
+          'public/img/products/cargo_black_pocket.jpg',
+          'public/img/products/cargo_black_waist.jpg',
+          'public/img/products/black_tee_washed_front.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: 'جبردين قطن مصري ثقيل تاكتيكال باجي'
       },
       {
-        id: 'fasel-noise-zipup-04',
-        nameAr: 'سويت شيرت نويز بسوستة - فاصل',
-        price: 1550,
-        originalPrice: 1850,
-        category: 'sweatshirts',
-        categoryAr: 'سويت شيرت',
+        id: 'fasel-cargo-olive',
+        nameAr: 'بنطلون كارجو تاكتيكال باجي - زيتي عسكري',
+        price: 1250,
+        originalPrice: 1500,
+        category: 'pants',
+        categoryAr: 'بناطيل كارجو',
+        isNewArrival: true,
+        isBestSeller: true,
+        images: [
+          'public/img/products/white_tee_olive_front.jpg',
+          'public/img/products/white_tee_olive_back.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: 'جبردين قطن مصري ثقيل زيتي عسكري'
+      },
+      {
+        id: 'fasel-cargo-offwhite',
+        nameAr: 'بنطلون كارجو تاكتيكال باجي - أوف وايت كريمي',
+        price: 1250,
+        originalPrice: 1500,
+        category: 'pants',
+        categoryAr: 'بناطيل كارجو',
         isNewArrival: true,
         isBestSeller: false,
-        image: 'https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=800&q=80',
-        secondaryImage: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80',
+        images: [
+          'public/img/products/pocket_detail.jpg',
+          'public/img/products/sitting_model.jpg'
+        ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: '100% قطن مصري غسيل أسيد 480 GSM'
+        description: 'جبردين قطن مصري ثقيل أوف وايت كريمي'
+      },
+      {
+        id: 'fasel-cap-black',
+        nameAr: 'كاب فاصل مطرز ستايل الشارع - أسود',
+        price: 450,
+        originalPrice: 600,
+        category: 'accessories',
+        categoryAr: 'إكسسوارات',
+        isNewArrival: true,
+        isBestSeller: true,
+        images: [
+          'public/img/products/cap_black.jpg'
+        ],
+        sizes: ['M'],
+        description: '100% تويل قطن ثقيل مطرز بشعار فاصل 3D'
+      },
+      {
+        id: 'fasel-beanie-black',
+        nameAr: 'آيس كاب / بيني فاصل مضلع - أسود',
+        price: 400,
+        originalPrice: 550,
+        category: 'accessories',
+        categoryAr: 'إكسسوارات',
+        isNewArrival: true,
+        isBestSeller: true,
+        images: [
+          'public/img/products/beanie_black.jpg'
+        ],
+        sizes: ['M'],
+        description: 'أكريليك مصوف ثقيل مضلع مع شارة فاصل'
       }
     ];
 
@@ -690,10 +841,11 @@
     }
 
     function renderProductCardHTML(p) {
+      const mainImg = p.images ? p.images[0] : p.image;
       return `
         <div class="product-card-hover group relative bg-[#0a0a0a] border border-neutral-800 rounded-xl overflow-hidden flex flex-col">
           <div class="product-img-box cursor-pointer" onclick="openQuickView('${p.id}')">
-            <img src="${p.image}" alt="${p.nameAr}" class="product-primary-img" />
+            <img src="${mainImg}" alt="${p.nameAr}" class="product-primary-img" />
             ${p.isNewArrival ? '<span class="absolute top-3 left-3 bg-white text-black font-bold text-[10px] uppercase px-2 py-0.5 rounded-sm">وصل حديثًا</span>' : ''}
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between bg-[#0a0a0a] space-y-3">
@@ -728,6 +880,13 @@
       if (shopGrid) shopGrid.innerHTML = filtered.map(renderProductCardHTML).join('');
     }
 
+    function changeQVImage(imgUrl, btn) {
+      document.getElementById('qvImage').src = imgUrl;
+      const thumbs = document.querySelectorAll('#qvThumbnails button');
+      thumbs.forEach(t => t.classList.remove('border-white', 'ring-2', 'ring-white', 'opacity-100'));
+      if (btn) btn.classList.add('border-white', 'ring-2', 'ring-white', 'opacity-100');
+    }
+
     function openQuickView(productId) {
       const p = PRODUCTS.find(prod => prod.id === productId);
       if (!p) return;
@@ -735,7 +894,26 @@
       currentQuickViewProduct = p;
       selectedQVSize = p.sizes[0] || 'M';
 
-      document.getElementById('qvImage').src = p.image;
+      const productImages = p.images || [p.image];
+      document.getElementById('qvImage').src = productImages[0];
+
+      // Render Thumbnails
+      const thumbsContainer = document.getElementById('qvThumbnails');
+      if (thumbsContainer) {
+        if (productImages.length > 1) {
+          thumbsContainer.innerHTML = productImages.map((img, idx) => `
+            <button
+              onclick="changeQVImage('${img}', this)"
+              class="w-12 h-14 aspect-[3/4] rounded border border-neutral-800 overflow-hidden transition-all opacity-60 hover:opacity-100 ${idx === 0 ? 'border-white ring-2 ring-white opacity-100' : ''}"
+            >
+              <img src="${img}" class="w-full h-full object-cover" />
+            </button>
+          `).join('');
+        } else {
+          thumbsContainer.innerHTML = '';
+        }
+      }
+
       document.getElementById('qvCategory').textContent = p.categoryAr;
       document.getElementById('qvTitle').textContent = p.nameAr;
       document.getElementById('qvPrice').textContent = p.price + ' ج.م';

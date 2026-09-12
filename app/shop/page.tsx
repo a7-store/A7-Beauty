@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { PRODUCTS } from '../../data/products';
 import { ProductCard } from '../../components/ProductCard';
@@ -14,6 +14,18 @@ export default function ShopPage() {
   const [selectedSize, setSelectedSize] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high' | 'newest'>('featured');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  // Lock scroll when mobile filter is open
+  useEffect(() => {
+    if (mobileFilterOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileFilterOpen]);
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((p) => {
@@ -43,21 +55,45 @@ export default function ShopPage() {
   }, [selectedCategory, selectedSize, searchQuery, sortBy]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 bg-[#000000] text-white">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8 bg-[#000000] text-white">
       {/* Page Header Title */}
-      <div className="space-y-2 pb-6 border-b border-neutral-800">
-        <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 uppercase tracking-widest">
+      <div className="space-y-1.5 sm:space-y-2 pb-4 sm:pb-6 border-b border-neutral-800">
+        <div className="flex items-center gap-2 text-[10px] sm:text-xs font-mono text-neutral-400 uppercase tracking-widest">
           <span>FASEL STORE</span>
           <span>//</span>
           <span>تشكيلة الشارع المصري</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
+        <h1 className="text-2xl sm:text-5xl font-black text-white uppercase tracking-tight">
           {t.navShop}
         </h1>
       </div>
 
+      {/* Category Pills Slider for Mobile & Desktop */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none max-w-full">
+        {[
+          { id: 'all', label: 'الكل' },
+          { id: 'hoodies', label: 'هوديز' },
+          { id: 'tees', label: 'تيشيرتات' },
+          { id: 'pants', label: 'بناطيل كارجو' },
+          { id: 'jackets', label: 'جواكت' },
+          { id: 'sweatshirts', label: 'سويت شيرت' },
+        ].map((cat) => (
+          <button
+            key={cat.id}
+            onClick={() => setSelectedCategory(cat.id)}
+            className={`px-3.5 py-2 text-xs font-bold rounded-lg whitespace-nowrap transition-colors border flex-shrink-0 min-h-[38px] ${
+              selectedCategory === cat.id
+                ? 'bg-white text-black border-white'
+                : 'bg-[#121212] text-neutral-300 border-neutral-800 hover:border-neutral-600'
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
       {/* Filter Bar & Controls */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
           <input
@@ -65,51 +101,27 @@ export default function ShopPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg pr-10 pl-10 py-3 focus:outline-none focus:border-white transition-colors"
+            className="w-full bg-[#121212] border border-neutral-800 text-white text-xs sm:text-sm rounded-lg pr-9 pl-9 sm:pr-10 sm:pl-10 py-2.5 sm:py-3 focus:outline-none focus:border-white transition-colors"
           />
-          <Search size={18} className="absolute right-3 top-3.5 text-neutral-500 rtl:right-3 rtl:left-auto" />
+          <Search size={16} className="absolute right-3 top-3 sm:top-3.5 text-neutral-500 rtl:right-3 rtl:left-auto" />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute left-3 top-3.5 text-neutral-500 hover:text-white rtl:left-3 rtl:right-auto"
+              className="absolute left-3 top-3 sm:top-3.5 text-neutral-500 hover:text-white rtl:left-3 rtl:right-auto"
             >
               <X size={16} />
             </button>
           )}
         </div>
 
-        {/* Desktop Category Pills */}
-        <div className="hidden lg:flex items-center gap-2 overflow-x-auto pb-1">
-          {[
-            { id: 'all', label: 'الكل' },
-            { id: 'hoodies', label: 'هوديز' },
-            { id: 'tees', label: 'تيشيرتات' },
-            { id: 'pants', label: 'بناطيل كارجو' },
-            { id: 'jackets', label: 'جواكت' },
-            { id: 'sweatshirts', label: 'سويت شيرت' },
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 text-xs font-bold rounded-lg whitespace-nowrap transition-colors border ${
-                selectedCategory === cat.id
-                  ? 'bg-white text-black border-white'
-                  : 'bg-[#121212] text-neutral-300 border-neutral-800 hover:border-neutral-600'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
         {/* Sort & Mobile Filter Trigger */}
-        <div className="flex items-center gap-3 justify-between md:justify-end">
+        <div className="flex items-center gap-2 sm:gap-3 justify-between md:justify-end">
           {/* Mobile Bottom-sheet trigger */}
           <button
             onClick={() => setMobileFilterOpen(true)}
-            className="lg:hidden px-4 py-2.5 bg-[#121212] border border-neutral-800 text-white text-xs font-bold rounded-lg flex items-center gap-2"
+            className="lg:hidden px-3.5 py-2.5 bg-[#121212] border border-neutral-800 text-white text-xs font-bold rounded-lg flex items-center gap-2 min-h-[40px]"
           >
-            <SlidersHorizontal size={16} className="text-white" />
+            <SlidersHorizontal size={15} className="text-white" />
             <span>تصفية الفلاتر</span>
           </button>
 
@@ -117,7 +129,7 @@ export default function ShopPage() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-[#121212] border border-neutral-800 text-white text-xs font-bold rounded-lg px-3 py-2.5 focus:outline-none focus:border-white"
+            className="bg-[#121212] border border-neutral-800 text-white text-xs font-bold rounded-lg px-3 py-2.5 focus:outline-none focus:border-white min-h-[40px]"
           >
             <option value="featured">{t.sortFeatured}</option>
             <option value="newest">{t.sortNewest}</option>
@@ -128,7 +140,7 @@ export default function ShopPage() {
       </div>
 
       {/* Results Count & Active Filters */}
-      <div className="flex items-center justify-between text-xs text-neutral-400 font-mono pt-2">
+      <div className="flex items-center justify-between text-[11px] sm:text-xs text-neutral-400 font-mono pt-1">
         <span>عُثر على {filteredProducts.length} منتج</span>
         {(selectedCategory !== 'all' || selectedSize !== 'all' || searchQuery) && (
           <button
@@ -144,11 +156,11 @@ export default function ShopPage() {
         )}
       </div>
 
-      {/* Product Grid */}
+      {/* Product Grid: 2 columns on mobile */}
       {filteredProducts.length === 0 ? (
-        <div className="text-center py-20 bg-[#0a0a0a] rounded-xl border border-neutral-800 space-y-4">
-          <h3 className="text-xl font-bold text-white">مش لاقي اللي بتدور عليه؟</h3>
-          <p className="text-neutral-400 text-sm max-w-md mx-auto">
+        <div className="text-center py-16 sm:py-20 bg-[#0a0a0a] rounded-xl border border-neutral-800 space-y-4 px-4">
+          <h3 className="text-lg sm:text-xl font-bold text-white">مش لاقي اللي بتدور عليه؟</h3>
+          <p className="text-neutral-400 text-xs sm:text-sm max-w-md mx-auto">
             لم يتم العثور على نتائج تطابق كلمتك البحثية. جرب البحث باستخدام كلمات مفتاحية أخرى أو مسح الفلاتر.
           </p>
           <button
@@ -157,13 +169,13 @@ export default function ShopPage() {
               setSelectedSize('all');
               setSearchQuery('');
             }}
-            className="px-6 py-3 bg-white text-black font-bold text-xs rounded-lg hover:bg-neutral-200 transition-colors shadow-md"
+            className="px-6 py-3 bg-white text-black font-bold text-xs rounded-lg hover:bg-neutral-200 transition-colors shadow-md min-h-[44px]"
           >
             عرض كافة المنتجات
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -173,10 +185,10 @@ export default function ShopPage() {
       {/* Mobile Filter Sheet Modal */}
       {mobileFilterOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#0a0a0a] border-t border-neutral-800 rounded-t-2xl p-6 space-y-6 text-white max-h-[80vh] overflow-y-auto">
+          <div className="bg-[#0a0a0a] border-t border-neutral-800 rounded-t-2xl p-5 sm:p-6 space-y-6 text-white max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
               <h3 className="font-bold text-base">تصفية المنتجات</h3>
-              <button onClick={() => setMobileFilterOpen(false)} className="p-1 text-neutral-400">
+              <button onClick={() => setMobileFilterOpen(false)} className="p-2 text-neutral-400 min-w-[36px] min-h-[36px] flex items-center justify-center">
                 <X size={20} />
               </button>
             </div>
@@ -196,7 +208,7 @@ export default function ShopPage() {
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`py-2 px-3 text-xs font-bold rounded-lg border ${
+                    className={`py-2.5 px-3 text-xs font-bold rounded-lg border min-h-[40px] ${
                       selectedCategory === cat.id
                         ? 'bg-white text-black border-white'
                         : 'bg-[#121212] text-neutral-300 border-neutral-800'
@@ -210,7 +222,7 @@ export default function ShopPage() {
 
             <button
               onClick={() => setMobileFilterOpen(false)}
-              className="w-full bg-white text-black font-bold text-xs py-3.5 rounded-lg hover:bg-neutral-200"
+              className="w-full bg-white text-black font-extrabold text-xs py-4 rounded-lg hover:bg-neutral-200 shadow-xl"
             >
               تطبيق الفلاتر ({filteredProducts.length} منتج)
             </button>
@@ -220,3 +232,4 @@ export default function ShopPage() {
     </div>
   );
 }
+

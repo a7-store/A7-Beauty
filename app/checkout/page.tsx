@@ -130,12 +130,12 @@ export default function CheckoutPage() {
         </h1>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
         {/* Form Column (7 cols) */}
-        <form onSubmit={handleSubmitOrder} className="lg:col-span-7 space-y-8">
+        <form onSubmit={handleSubmitOrder} className="lg:col-span-7 space-y-6 sm:space-y-8">
           {/* Section 1: Customer Details */}
-          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 space-y-4">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
+          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-4 sm:p-6 space-y-4">
+            <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-white text-black text-xs font-black flex items-center justify-center font-mono">1</span>
               <span>بيانات التوصيل والشخصية</span>
             </h3>
@@ -151,7 +151,7 @@ export default function CheckoutPage() {
                   value={formData.fullName}
                   onChange={(e) => handleInputChange('fullName', e.target.value)}
                   placeholder={t.fullNamePlaceholder}
-                  className={`w-full bg-[#121212] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
+                  className={`w-full bg-[#121212] border text-white text-base sm:text-sm rounded-lg px-4 py-3 min-h-[48px] focus:outline-none ${
                     errors.fullName ? 'border-red-500' : 'border-neutral-800 focus:border-white'
                   }`}
                 />
@@ -168,7 +168,7 @@ export default function CheckoutPage() {
                   value={formData.phone}
                   onChange={(e) => handleInputChange('phone', e.target.value)}
                   placeholder={t.phonePlaceholder}
-                  className={`w-full bg-[#121212] border text-white text-sm font-mono rounded-lg px-4 py-3 focus:outline-none ${
+                  className={`w-full bg-[#121212] border text-white text-base sm:text-sm font-mono rounded-lg px-4 py-3 min-h-[48px] focus:outline-none ${
                     errors.phone ? 'border-red-500' : 'border-neutral-800 focus:border-white'
                   }`}
                 />
@@ -183,7 +183,7 @@ export default function CheckoutPage() {
                 <select
                   value={formData.governorateId}
                   onChange={(e) => handleInputChange('governorateId', e.target.value)}
-                  className="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-white"
+                  className="w-full bg-[#121212] border border-neutral-800 text-white text-base sm:text-sm rounded-lg px-4 py-3 min-h-[48px] focus:outline-none focus:border-white"
                 >
                   {EGYPT_GOVERNORATES.map((g) => (
                     <option key={g.id} value={g.id} className="bg-[#121212] text-white">
@@ -203,7 +203,7 @@ export default function CheckoutPage() {
                   value={formData.cityArea}
                   onChange={(e) => handleInputChange('cityArea', e.target.value)}
                   placeholder={t.cityAreaPlaceholder}
-                  className={`w-full bg-[#121212] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
+                  className={`w-full bg-[#121212] border text-white text-base sm:text-sm rounded-lg px-4 py-3 min-h-[48px] focus:outline-none ${
                     errors.cityArea ? 'border-red-500' : 'border-neutral-800 focus:border-white'
                   }`}
                 />
@@ -220,7 +220,7 @@ export default function CheckoutPage() {
                   value={formData.streetAddress}
                   onChange={(e) => handleInputChange('streetAddress', e.target.value)}
                   placeholder={t.streetAddressPlaceholder}
-                  className={`w-full bg-[#121212] border text-white text-sm rounded-lg px-4 py-3 focus:outline-none ${
+                  className={`w-full bg-[#121212] border text-white text-base sm:text-sm rounded-lg px-4 py-3 min-h-[56px] focus:outline-none ${
                     errors.streetAddress ? 'border-red-500' : 'border-neutral-800 focus:border-white'
                   }`}
                 />
@@ -237,15 +237,15 @@ export default function CheckoutPage() {
                   value={formData.orderNotes || ''}
                   onChange={(e) => handleInputChange('orderNotes', e.target.value)}
                   placeholder={t.orderNotesPlaceholder}
-                  className="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-white"
+                  className="w-full bg-[#121212] border border-neutral-800 text-white text-base sm:text-sm rounded-lg px-4 py-3 min-h-[48px] focus:outline-none focus:border-white"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 2: Payment Method */}
-          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 space-y-4">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
+          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-4 sm:p-6 space-y-4">
+            <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-white text-black text-xs font-black flex items-center justify-center font-mono">2</span>
               <span>طريقة الدفع</span>
             </h3>
@@ -268,7 +268,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-white text-black font-extrabold text-base py-4 rounded-xl shadow-xl hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full bg-white text-black font-extrabold text-sm sm:text-base py-4 rounded-xl shadow-xl hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50 min-h-[52px]"
           >
             {isSubmitting ? (
               <span>جاري تسجيل الطلب...</span>
@@ -283,8 +283,8 @@ export default function CheckoutPage() {
 
         {/* Summary Column (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 space-y-6 sticky top-24">
-            <h3 className="text-base font-bold text-white border-b border-neutral-800 pb-4">
+          <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-5 sm:p-6 space-y-5 sm:space-y-6 sticky top-24">
+            <h3 className="text-sm sm:text-base font-bold text-white border-b border-neutral-800 pb-3 sm:pb-4">
               ملخص الطلب ({items.length} منتج)
             </h3>
 
@@ -297,13 +297,13 @@ export default function CheckoutPage() {
                     alt={item.product.nameAr}
                     className="w-12 aspect-[3/4] object-cover rounded bg-[#181818]"
                   />
-                  <div className="flex-1">
-                    <h4 className="font-bold text-white line-clamp-1">{item.product.nameAr}</h4>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-bold text-white truncate">{item.product.nameAr}</h4>
                     <p className="text-neutral-400 font-mono">
                       المقاس: {item.selectedSize} × {item.quantity}
                     </p>
                   </div>
-                  <span className="font-mono text-white font-bold">
+                  <span className="font-mono text-white font-bold whitespace-nowrap">
                     {formatPrice(item.product.price * item.quantity, language)}
                   </span>
                 </div>
@@ -311,7 +311,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Cost Breakdown */}
-            <div className="space-y-3 text-sm pt-4 border-t border-neutral-800">
+            <div className="space-y-2.5 text-xs sm:text-sm pt-4 border-t border-neutral-800">
               <div className="flex justify-between text-neutral-400">
                 <span>{t.subtotal}</span>
                 <span className="font-mono text-white">{formatPrice(subtotal, language)}</span>
@@ -328,14 +328,14 @@ export default function CheckoutPage() {
                 </span>
               </div>
 
-              <div className="flex justify-between text-xs text-neutral-400 font-mono">
+              <div className="flex justify-between text-[11px] sm:text-xs text-neutral-400 font-mono">
                 <span>الموعد المتوقع للتوصيل:</span>
                 <span className="text-white font-bold">{shippingInfo.estimatedDeliveryAr}</span>
               </div>
 
-              <div className="flex justify-between text-lg font-black text-white pt-4 border-t border-neutral-800">
+              <div className="flex justify-between text-base sm:text-lg font-black text-white pt-3 border-t border-neutral-800">
                 <span>{t.total}</span>
-                <span className="font-mono text-white text-xl">{formatPrice(total, language)}</span>
+                <span className="font-mono text-white text-lg sm:text-xl">{formatPrice(total, language)}</span>
               </div>
             </div>
           </div>
