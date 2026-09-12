@@ -88,10 +88,10 @@ export function QuickViewModal() {
         </button>
 
         {/* Scrollable Modal / Sheet Content */}
-        <div className="overflow-y-auto flex-1 grid grid-cols-1 md:grid-cols-2">
+        <div className="overflow-y-auto flex-1 overscroll-contain grid grid-cols-1 md:grid-cols-2">
           {/* Product Image Column */}
-          <div className="relative bg-[#121212] p-4 flex flex-col justify-between">
-            <div className="relative aspect-[3/4] w-full max-h-[340px] md:max-h-none bg-[#181818] rounded-xl overflow-hidden group">
+          <div className="relative bg-[#121212] p-3 sm:p-4 flex flex-col justify-between">
+            <div className="relative aspect-[3/4] w-full max-h-[250px] sm:max-h-[340px] md:max-h-none bg-[#181818] rounded-xl overflow-hidden group">
               <img
                 src={product.images[selectedImageIndex] || product.images[0]}
                 alt={language === 'ar' ? product.nameAr : product.nameEn}

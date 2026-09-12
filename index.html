@@ -475,47 +475,64 @@
   </main>
 
   <!-- QUICK VIEW MODAL -->
-  <div id="quickViewModal" class="fixed inset-0 z-50 hidden">
-    <div onclick="closeQuickViewModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div class="relative min-h-screen p-4 flex items-center justify-center">
-      <div className="relative w-full max-w-3xl bg-[#0a0a0a] border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl z-10 text-white animate-fadeIn my-auto" style="max-width: 768px; width: 100%;">
-        <button onclick="closeQuickViewModal()" class="absolute top-4 right-4 z-20 p-2 bg-neutral-900 text-neutral-400 hover:text-white rounded-full">✕</button>
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <!-- Backdrop -->
+    <div onclick="closeQuickViewModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
+    
+    <!-- Sheet / Modal Positioner: Bottom-sheet on mobile, centered modal on desktop -->
+    <div class="relative min-h-full flex items-end sm:items-center justify-center p-0 sm:p-4 text-right">
+      <div class="relative w-full max-w-2xl bg-[#0a0a0a] border-t sm:border border-neutral-800 rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-2xl z-10 text-white flex flex-col max-h-[92vh] sm:max-h-[90vh]">
         
-        <div class="grid grid-cols-1 md:grid-cols-2">
-          <div class="bg-[#121212] p-4 flex flex-col justify-between">
-            <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#181818] relative">
-              <img id="qvImage" src="" class="w-full h-full object-cover" />
-            </div>
-            <div id="qvThumbnails" class="flex gap-2 mt-3 overflow-x-auto justify-center pb-1">
-              <!-- JS thumbnails -->
-            </div>
-          </div>
-          <div class="p-6 md:p-8 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <span id="qvCategory" class="text-xs font-mono text-neutral-400 uppercase tracking-widest block"></span>
-              <h2 id="qvTitle" class="text-xl sm:text-2xl font-bold text-white"></h2>
-              <div class="text-2xl font-extrabold font-mono text-white" id="qvPrice"></div>
-              <div class="bg-[#121212] border border-neutral-800 rounded-lg p-3 text-xs text-neutral-300 space-y-1">
-                <p class="font-semibold text-white">🛡️ 100% Egyptian Cotton Heavyweight</p>
-                <p class="text-neutral-400 text-[11px]" id="qvMaterial"></p>
-              </div>
+        <!-- Mobile Drag Pill Indicator -->
+        <div class="w-12 h-1 bg-neutral-700 rounded-full mx-auto my-2.5 sm:hidden flex-shrink-0"></div>
 
-              <!-- Sizes -->
-              <div class="space-y-2">
-                <div class="flex justify-between text-xs">
-                  <span class="text-neutral-400">المقاس:</span>
-                  <span class="font-bold text-white" id="qvSelectedSize">M</span>
-                </div>
-                <div class="grid grid-cols-5 gap-2" id="qvSizesGrid">
-                  <!-- JS sizes -->
-                </div>
+        <!-- Close Button (Top-left in RTL) -->
+        <button onclick="closeQuickViewModal()" class="absolute top-3 left-3 sm:top-4 sm:left-4 z-30 p-2 bg-neutral-900/90 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-full transition-colors w-9 h-9 flex items-center justify-center border border-neutral-800 backdrop-blur-sm" aria-label="إغلاق">✕</button>
+        
+        <!-- Scrollable Modal Body -->
+        <div class="overflow-y-auto flex-1 overscroll-contain">
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <!-- Product Image Column -->
+            <div class="bg-[#121212] p-4 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[280px] sm:max-w-none aspect-[3/4] max-h-[250px] sm:max-h-[340px] md:max-h-none rounded-xl overflow-hidden bg-[#181818] relative flex items-center justify-center">
+                <img id="qvImage" src="" class="w-full h-full object-cover object-center" />
+              </div>
+              <div id="qvThumbnails" class="flex gap-2 mt-3 overflow-x-auto justify-center pb-1 w-full max-w-[280px] sm:max-w-none">
+                <!-- JS thumbnails -->
               </div>
             </div>
 
-            <button id="qvAddToCartBtn" onclick="" class="w-full py-3.5 bg-white text-black font-bold text-sm rounded-lg hover:bg-neutral-200">
-              أضف للسلة
-            </button>
+            <!-- Details Column -->
+            <div class="p-4 sm:p-6 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <span id="qvCategory" class="text-xs font-mono text-neutral-400 uppercase tracking-widest block"></span>
+                <h2 id="qvTitle" class="text-lg sm:text-2xl font-bold text-white leading-snug"></h2>
+                <div class="text-xl sm:text-2xl font-extrabold font-mono text-white" id="qvPrice"></div>
+                <div class="bg-[#121212] border border-neutral-800 rounded-lg p-3 text-xs text-neutral-300 space-y-1">
+                  <p class="font-semibold text-white">🛡️ 100% Egyptian Cotton Heavyweight</p>
+                  <p class="text-neutral-400 text-[11px]" id="qvMaterial"></p>
+                </div>
+
+                <!-- Sizes -->
+                <div class="space-y-2 pt-1">
+                  <div class="flex justify-between text-xs font-mono">
+                    <span class="text-neutral-400">المقاس:</span>
+                    <span class="font-bold text-white" id="qvSelectedSize">M</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2" id="qvSizesGrid">
+                    <!-- JS sizes -->
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <!-- Sticky Bottom CTA on Mobile & Desktop -->
+        <div class="p-3 sm:p-4 bg-[#0a0a0a] border-t border-neutral-800 flex-shrink-0">
+          <button id="qvAddToCartBtn" class="w-full py-3.5 bg-white text-black font-extrabold text-sm rounded-lg hover:bg-neutral-200 active:scale-[0.99] transition-all shadow-lg flex items-center justify-center gap-2">
+            <span>أضف للسلة</span>
+          </button>
         </div>
       </div>
     </div>
@@ -892,7 +909,8 @@
       if (!p) return;
 
       currentQuickViewProduct = p;
-      selectedQVSize = p.sizes[0] || 'M';
+      // Default to first available size
+      selectedQVSize = (p.sizes && p.sizes[0]) || 'M';
 
       const productImages = p.images || [p.image];
       document.getElementById('qvImage').src = productImages[0];
@@ -923,18 +941,19 @@
       const allSizes = ['S', 'M', 'L', 'XL', 'XXL'];
       const grid = document.getElementById('qvSizesGrid');
       grid.innerHTML = allSizes.map(s => {
-        const isAvail = p.sizes.includes(s);
+        const isAvail = p.sizes && p.sizes.includes(s);
         const isSel = selectedQVSize === s;
         return `
           <button
             ${!isAvail ? 'disabled' : ''}
+            data-size="${s}"
             onclick="selectQVSize('${s}')"
-            class="py-2 text-xs font-bold font-mono rounded border transition-all ${
+            class="py-2.5 text-xs font-bold font-mono rounded border transition-all ${
               !isAvail
                 ? 'opacity-30 cursor-not-allowed bg-neutral-900 border-neutral-800 line-through text-neutral-600'
                 : isSel
-                ? 'bg-white text-black border-white'
-                : 'bg-[#121212] text-white border-neutral-800'
+                ? 'bg-white text-black border-white shadow-sm'
+                : 'bg-[#121212] text-white border-neutral-800 hover:border-neutral-600'
             }"
           >
             ${s}
@@ -942,22 +961,49 @@
         `;
       }).join('');
 
-      document.getElementById('qvAddToCartBtn').onclick = function() {
+      const addBtn = document.getElementById('qvAddToCartBtn');
+      addBtn.onclick = function() {
         addToCart(p.id, selectedQVSize);
-        closeQuickViewModal();
+        const origContent = addBtn.innerHTML;
+        addBtn.innerHTML = '<span>✓ تم إضافة المنتج للسلة</span>';
+        addBtn.classList.add('bg-neutral-800', 'text-white');
+        addBtn.classList.remove('bg-white', 'text-black');
+        setTimeout(() => {
+          addBtn.innerHTML = origContent;
+          addBtn.classList.remove('bg-neutral-800', 'text-white');
+          addBtn.classList.add('bg-white', 'text-black');
+          closeQuickViewModal();
+          toggleCartDrawer();
+        }, 500);
       };
 
-      document.getElementById('quickViewModal').classList.remove('hidden');
+      const modalEl = document.getElementById('quickViewModal');
+      modalEl.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // Reset scroll position to top
+      const scrollBody = modalEl.querySelector('.overflow-y-auto');
+      if (scrollBody) scrollBody.scrollTop = 0;
     }
 
     function selectQVSize(size) {
       selectedQVSize = size;
-      document.getElementById('qvSelectedSize').textContent = size;
-      openQuickView(currentQuickViewProduct.id);
+      const sizeLabel = document.getElementById('qvSelectedSize');
+      if (sizeLabel) sizeLabel.textContent = size;
+
+      const allButtons = document.querySelectorAll('#qvSizesGrid button');
+      allButtons.forEach(btn => {
+        if (btn.getAttribute('data-size') === size) {
+          btn.className = 'py-2.5 text-xs font-bold font-mono rounded border transition-all bg-white text-black border-white shadow-sm';
+        } else if (!btn.disabled) {
+          btn.className = 'py-2.5 text-xs font-bold font-mono rounded border transition-all bg-[#121212] text-white border-neutral-800 hover:border-neutral-600';
+        }
+      });
     }
 
     function closeQuickViewModal() {
       document.getElementById('quickViewModal').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     function filterCategory(cat) {
@@ -1047,10 +1093,23 @@
       const drawer = document.getElementById('cartDrawer');
       if (forceOpen) {
         drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
       } else {
-        drawer.classList.toggle('hidden');
+        const isHidden = drawer.classList.toggle('hidden');
+        document.body.style.overflow = isHidden ? '' : 'hidden';
       }
     }
+
+    // Close open modals on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuickViewModal();
+        const drawer = document.getElementById('cartDrawer');
+        if (drawer && !drawer.classList.contains('hidden')) {
+          toggleCartDrawer(false);
+        }
+      }
+    });
 
     function goToCheckout() {
       toggleCartDrawer(false);
