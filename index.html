@@ -1,586 +1,894 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FASEL | فاصل — Streetwear مصري بطريقتنا</title>
-  <meta name="description" content="اكتشف فاصل، براند Streetwear مصري معاصر. ملابس مصممة للفصل عن العادي بقطن مصري 100%.">
-  
+  <meta name="description" content="اكتشف فاصل، براند Streetwear مصري معاصر بتصميم عالمي. قطن مصري ثقيل 450 GSM، قصّات أوفرسايز، وتوصيل لجميع محافظات مصر الـ 27." />
+
+  <!-- Fonts: Cairo + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
           colors: {
-            brand: '#ffffff',
-            darkBg: '#000000',
-            surface: '#0a0a0a',
-            cardBg: '#121212',
-            borderDark: '#262626'
-          }
-        }
-      }
-    }
+            obsidian: '#000000',
+            carbon: '#0A0A0C',
+            elevated: '#141416',
+            alabaster: '#F5F5F7',
+            ink: '#1D1D1F',
+            muted: '#86868B',
+          },
+        },
+      },
+    };
   </script>
 
-  <!-- Strict Editorial Black & White Styles -->
   <style>
     *, ::before, ::after { box-sizing: border-box; }
-    body { background-color: #000000; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; margin: 0; }
-    
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: #000000;
+      color: #F5F5F7;
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
     ::selection { background-color: #ffffff; color: #000000; }
 
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0a0a0a; }
-    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #404040; }
-    
-    img { max-width: 100%; display: block; }
-
-    /* Header Logo Sizing */
-    .header-logo-img {
-      width: 36px !important;
-      height: 36px !important;
-      border-radius: 8px !important;
-      object-fit: cover !important;
-      border: 1px solid #333333;
+    /* Apple Frosted Glass Navigation */
+    .glass-nav {
+      background: rgba(10, 10, 12, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
     }
-    
-    /* Hero Frame Constraints */
-    .hero-container {
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Apple Keynote Gradient Headline */
+    .apple-gradient-text {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D2D2D7 65%, #86868B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .apple-dark-gradient-text {
+      background: linear-gradient(180deg, #1D1D1F 0%, #424245 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product Image Hover Swap */
+    .card-img-wrap {
       position: relative;
-      height: 68vh;
-      min-height: 440px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid #262626;
-      background-color: #050505;
-    }
-
-    @media (min-width: 640px) {
-      .hero-container {
-        height: 85vh;
-        min-height: 520px;
-      }
-    }
-    
-    .hero-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
-      object-position: top center !important;
-      opacity: 0.65;
-      filter: contrast(1.05);
-    }
-    
-    /* Product Card Aspect Ratio 3:4 */
-    .product-img-box {
-      width: 100%;
       aspect-ratio: 3 / 4;
       overflow: hidden;
-      position: relative;
-      background-color: #121212;
+      background-color: #EBEBED;
     }
-    
-    .product-img-box img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
-      object-position: center !important;
-      transition: all 0.5s ease;
+    .card-img-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-img-secondary {
+      opacity: 0;
+    }
+    .store-card:hover .card-img-primary {
+      transform: scale(1.04);
+    }
+    .store-card:hover .card-img-secondary {
+      opacity: 1;
+      transform: scale(1.04);
     }
 
-    .product-card-hover:hover .product-primary-img {
+    /* Bento Card Hover */
+    .bento-card img {
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+    .bento-card:hover img {
       transform: scale(1.05);
     }
-    
-    /* Grid Layout - 2 columns on Mobile */
-    .product-grid-layout {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    
-    @media (min-width: 640px) {
-      .product-grid-layout {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-      }
-    }
-    
-    @media (min-width: 1024px) {
-      .product-grid-layout {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 24px;
-      }
-    }
-    
-    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .animate-ticker { display: flex; width: max-content; animation: ticker 45s linear infinite; }
 
-    .animate-fadeIn {
-      animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0A0C; }
+    ::-webkit-scrollbar-thumb { background: #2C2C2E; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #48484A; }
+
+    /* Hide scrollbar for horizontal pill bar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast notification */
+    @keyframes slideUpToast {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .toast-enter {
+      animation: slideUpToast 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#000000] text-white flex flex-col antialiased">
+<body class="min-h-screen flex flex-col bg-obsidian text-[#F5F5F7]">
 
-  <!-- TOP ANNOUNCEMENT BAR -->
-  <div class="bg-[#0a0a0a] py-2 px-4 text-center text-xs tracking-widest text-neutral-400 uppercase font-mono border-b border-neutral-800 flex items-center justify-center gap-3">
-    <span>FASEL — فاصل عن العادي.</span>
-    <span class="hidden sm:inline text-neutral-700">|</span>
-    <span class="hidden sm:inline font-bold text-neutral-300">Streetwear مصري بطريقتنا.</span>
-    <span class="hidden md:inline text-neutral-700">|</span>
-    <span class="hidden md:inline text-neutral-400">قطن مصري 100% (450+ GSM)</span>
+  <!-- TOP RIBBON -->
+  <div class="bg-[#111113] border-b border-white/10 py-2 px-4 text-center text-[11px] sm:text-xs text-[#A1A1A6] flex items-center justify-center gap-3">
+    <span>شحن مجاني للطلبات فوق <strong class="text-white font-mono">2,500 ج.م</strong></span>
+    <span class="hidden sm:inline text-white/20">|</span>
+    <span class="hidden sm:inline">توصيل لـ <strong class="text-white">27 محافظة</strong> في مصر</span>
+    <span class="hidden md:inline text-white/20">|</span>
+    <span class="hidden md:inline">الدفع عند الاستلام كاش</span>
   </div>
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b border-neutral-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Navigation Links -->
-      <nav class="flex items-center gap-6 text-xs sm:text-sm font-medium text-neutral-300">
-        <button onclick="switchView('home')" class="hover:text-white transition-colors py-2">الرئيسية</button>
-        <button onclick="switchView('shop')" class="hover:text-white transition-colors py-2">المتجر</button>
-        <button onclick="filterCategory('hoodies')" class="hover:text-white transition-colors py-2 hidden sm:inline-block">وصل جديد</button>
-        <button onclick="scrollToSection('collections')" class="hover:text-white transition-colors py-2 hidden sm:inline-block">المجموعات</button>
-        <button onclick="scrollToSection('story')" class="hover:text-white transition-colors py-2 hidden sm:inline-block">عن فاصل</button>
+  <!-- APPLE-STYLE FROSTED HEADER -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/10">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button onclick="switchView('home')" class="flex items-center gap-2.5 group text-right focus:outline-none">
+        <img src="public/img/fasel_logo.jpg" alt="FASEL" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover border border-white/20 group-hover:scale-105 transition-transform" />
+        <div>
+          <span class="font-black text-base sm:text-lg tracking-tight text-white block leading-none">FASEL</span>
+          <span class="text-[10px] text-[#86868B] font-semibold block mt-0.5">فاصل عن العادي</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-[#D2D2D7]">
+        <button onclick="switchView('home')" class="hover:text-white transition-colors py-1">الرئيسية</button>
+        <button onclick="scrollToSection('highlights')" class="hover:text-white transition-colors py-1">الهندسة والخامات</button>
+        <button onclick="scrollToSection('closer-look')" class="hover:text-white transition-colors py-1">معاينة تفاعلية</button>
+        <button onclick="switchView('shop')" class="hover:text-white transition-colors py-1">المتجر</button>
+        <button onclick="scrollToSection('story')" class="hover:text-white transition-colors py-1">عن فاصل</button>
       </nav>
 
-      <!-- Center Logo Icon + Brand Name -->
-      <div class="flex items-center gap-3 cursor-pointer group" onclick="switchView('home')">
-        <img src="public/img/fasel_logo.jpg" alt="FASEL Logo" class="header-logo-img shadow-md group-hover:scale-105 transition-transform" />
-        <div class="text-right">
-          <span class="font-black text-xl tracking-tighter text-white block uppercase leading-none">FASEL</span>
-          <span class="text-[10px] tracking-widest text-neutral-400 font-serif font-bold uppercase block mt-0.5">فاصل</span>
-        </div>
-      </div>
-
-      <!-- Cart Button & Utility Actions -->
-      <div class="flex items-center gap-4">
-        <button onclick="toggleCartDrawer()" class="relative p-2 text-neutral-300 hover:text-white flex items-center gap-2 bg-[#0a0a0a] px-3.5 py-1.5 rounded-full border border-neutral-800">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+      <!-- Utility Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="focusStoreSearch()" aria-label="بحث" class="p-2 rounded-full text-[#D2D2D7] hover:text-white hover:bg-white/10 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <span class="text-xs font-bold font-mono">السلة</span>
-          <span id="cartBadge" class="w-4 h-4 bg-white text-black text-[10px] font-extrabold rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="switchView('wishlist')" aria-label="المفضلة" class="relative p-2 rounded-full text-[#D2D2D7] hover:text-white hover:bg-white/10 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-white text-black text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="toggleCartDrawer(true)" class="flex items-center gap-2 bg-white text-black hover:bg-[#E5E5EA] px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>الحقيبة</span>
+          <span id="cartBadge" class="bg-black text-white text-[10px] font-mono px-1.5 py-0.5 rounded-full leading-none">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" aria-label="القائمة" class="md:hidden p-2 rounded-full text-[#D2D2D7] hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
         </button>
       </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0A0A0C]/95 backdrop-blur-xl px-5 py-4 space-y-2 text-sm font-semibold">
+      <button onclick="switchView('home'); toggleMobileMenu(false)" class="block w-full text-right py-2.5 text-white border-b border-white/5">الرئيسية</button>
+      <button onclick="scrollToSection('highlights'); toggleMobileMenu(false)" class="block w-full text-right py-2.5 text-[#D2D2D7] border-b border-white/5">الهندسة والخامات</button>
+      <button onclick="scrollToSection('closer-look'); toggleMobileMenu(false)" class="block w-full text-right py-2.5 text-[#D2D2D7] border-b border-white/5">معاينة تفاعلية</button>
+      <button onclick="switchView('shop'); toggleMobileMenu(false)" class="block w-full text-right py-2.5 text-[#D2D2D7] border-b border-white/5">المتجر الكامل</button>
+      <button onclick="scrollToSection('story'); toggleMobileMenu(false)" class="block w-full text-right py-2.5 text-[#D2D2D7]">عن فاصل</button>
     </div>
   </header>
 
-  <!-- MAIN VIEWS CONTAINER -->
+  <!-- MAIN VIEWS -->
   <main class="flex-1">
 
-    <!-- 1. HOME VIEW -->
-    <div id="view-home" class="space-y-20 sm:space-y-28 pb-20">
-      
-      <!-- HERO SECTION -->
-      <section class="hero-container px-4">
-        <img src="public/img/hero_young_model.jpg" alt="FASEL Campaign Model" class="hero-bg-img" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/50 to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-[#000000]/80 via-transparent to-[#000000]/80"></div>
+    <!-- ==================== 1. HOME FLAGSHIP VIEW ==================== -->
+    <div id="view-home">
 
-        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6 pt-10">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/90 border border-neutral-700 text-neutral-300 text-xs font-mono tracking-widest uppercase shadow-xl backdrop-blur-md">
-            <span>DROP 01 • EDITORIAL COLLECTION</span>
+      <!-- SECTION 1: KEYNOTE HERO (OBSIDIAN) -->
+      <section class="relative min-h-[82vh] sm:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-black">
+        <!-- Hero Backdrop -->
+        <div class="absolute inset-0 z-0">
+          <img src="public/img/hero_young_model.jpg" alt="FASEL Drop 01 Campaign" class="w-full h-full object-cover object-top opacity-70 scale-[1.01]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/60"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-transparent to-black/75"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 text-center flex-1 flex flex-col items-center justify-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill border border-white/15 text-[11px] sm:text-xs font-mono tracking-widest text-[#E5E5EA] uppercase mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+            <span>DROP 001 • 450 GSM EGYPTIAN COTTON</span>
           </div>
 
-          <div class="space-y-3">
-            <h1 class="text-5xl sm:text-7xl font-black text-white tracking-tighter uppercase leading-none">
-              فاصل عن العادي.
-            </h1>
-            <p class="text-xl sm:text-3xl font-bold text-neutral-300 font-serif pt-2">
-              Streetwear مصري بطريقتنا.
-            </p>
-          </div>
+          <h1 class="text-5xl sm:text-7xl lg:text-[88px] font-black tracking-tight leading-[1.05] apple-gradient-text mb-4">
+            فاصل عن العادي.
+          </h1>
 
-          <p class="max-w-xl mx-auto text-sm text-neutral-400 leading-relaxed font-sans">
-            براند ملابس مصري معاصر بتصاميم أوفرسايز خيالية وخامات قطنية ثقيلة 450+ GSM. ملابس مصممة خصيصاً للفصل عن السائد والمألوف.
+          <p class="text-lg sm:text-2xl font-bold text-[#D2D2D7] max-w-2xl mx-auto mb-3">
+            Streetwear مصري بطريقتنا.
           </p>
 
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <button onclick="switchView('shop')" class="w-full sm:w-auto px-8 py-4 bg-white text-black font-bold text-sm tracking-wider uppercase rounded-lg hover:bg-neutral-200 transition-all shadow-xl">
-              تسوق المجموعة ←
+          <p class="text-xs sm:text-base text-[#A1A1A6] max-w-xl mx-auto leading-relaxed mb-8">
+            تصاميم أوفرسايز بهندسة أقمشة ثقيلة 450+ GSM وقطن مصري 100%. قطعة مصممة لتدوم وتفصلك عن المألوف.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+            <button onclick="scrollToSection('lineup')" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-black font-bold text-sm hover:bg-[#E5E5EA] transition-all shadow-2xl">
+              تسوق التشكيلة
             </button>
-            <button onclick="filterCategory('hoodies')" class="w-full sm:w-auto px-8 py-4 border border-neutral-700 text-neutral-300 font-bold text-sm tracking-wider uppercase rounded-lg hover:border-white hover:text-white transition-all bg-black/40 backdrop-blur-sm">
-              وصل جديد
+            <button onclick="scrollToSection('closer-look')" class="w-full sm:w-auto px-8 py-3.5 rounded-full glass-pill border border-white/20 text-white font-bold text-sm hover:bg-white/20 transition-all">
+              معاينة تفاعلية للألوان
+            </button>
+          </div>
+        </div>
+
+        <!-- Keynote Bottom Spec Strip -->
+        <div class="relative z-10 border-t border-white/10 bg-black/60 backdrop-blur-md">
+          <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            <div>
+              <span class="block text-sm sm:text-base font-black font-mono text-white">450+ GSM</span>
+              <span class="text-[11px] text-[#86868B]">ميلتون مصري ثقيل</span>
+            </div>
+            <div>
+              <span class="block text-sm sm:text-base font-black font-mono text-white">280 GSM</span>
+              <span class="text-[11px] text-[#86868B]">سنجل جيرسي فاخر</span>
+            </div>
+            <div>
+              <span class="block text-sm sm:text-base font-black font-mono text-white">27 محافظة</span>
+              <span class="text-[11px] text-[#86868B]">شحن لباب البيت</span>
+            </div>
+            <div>
+              <span class="block text-sm sm:text-base font-black font-mono text-white">COD كاش</span>
+              <span class="text-[11px] text-[#86868B]">الدفع عند الاستلام</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: "GET THE HIGHLIGHTS" BENTO GRID (APPLE CARBON) -->
+      <section id="sec-highlights" class="bg-carbon py-20 sm:py-28 px-4 sm:px-6 border-t border-white/5">
+        <div class="max-w-[1280px] mx-auto space-y-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-widest text-[#86868B] block mb-2">THE HIGHLIGHTS</span>
+              <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">هندسة الخامة. أدق التفاصيل.</h2>
+            </div>
+            <button onclick="switchView('shop')" class="text-sm font-semibold text-[#2997FF] hover:underline self-start sm:self-auto">
+              استكشف كل المنتجات ←
             </button>
           </div>
 
-          <div class="pt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-400 font-mono">
-            <span>• قطن مصري 100% (450+ GSM)</span>
-            <span>• الدفع عند الاستلام كاش / فودافون كاش</span>
-            <span>• توصيل لـ 27 محافظة</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- TICKER MARQUEE -->
-      <div class="bg-[#0a0a0a] border-y border-neutral-800 py-4 overflow-hidden">
-        <div class="animate-ticker text-xs font-mono font-bold tracking-widest text-neutral-400 uppercase flex items-center gap-10">
-          <span>FASEL — فاصل عن العادي.</span><span>•</span><span>Streetwear مصري بطريقتنا.</span><span>•</span><span>100% EGYPTIAN COTTON</span><span>•</span><span>CAIRO OVERSIZED CUTS</span><span>•</span><span>توصيل لجميع المحافظات</span><span>•</span>
-          <span>FASEL — فاصل عن العادي.</span><span>•</span><span>Streetwear مصري بطريقتنا.</span><span>•</span><span>100% EGYPTIAN COTTON</span><span>•</span><span>CAIRO OVERSIZED CUTS</span><span>•</span><span>توصيل لجميع المحافظات</span><span>•</span>
-        </div>
-      </div>
-
-      <!-- NEW ARRIVALS GRID (وصل جديد) -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex justify-between items-end border-b border-neutral-800/80 pb-4">
-          <div>
-            <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">DROP 01 // OVERSIZED</span>
-            <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight mt-1">وصل جديد</h2>
-          </div>
-          <button onclick="switchView('shop')" class="text-xs font-bold font-mono text-neutral-400 hover:text-white transition-colors">عرض الكل ←</button>
-        </div>
-
-        <div id="newArrivalsGrid" class="product-grid-layout">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
-      <!-- BEST SELLERS GRID (الأكثر مبيعًا) -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex justify-between items-end border-b border-neutral-800/80 pb-4">
-          <div>
-            <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">POPULAR CUTS</span>
-            <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight mt-1">الأكثر مبيعاً</h2>
-          </div>
-          <button onclick="switchView('shop')" class="text-xs font-bold font-mono text-neutral-400 hover:text-white transition-colors">عرض المتجر ←</button>
-        </div>
-
-        <div id="bestSellersGrid" class="product-grid-layout">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
-      <!-- COLLECTIONS SECTION -->
-      <section id="sec-collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="text-center max-w-2xl mx-auto space-y-2">
-          <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">COLLECTIONS</span>
-          <h2 class="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight">المجموعات والتشكيلات</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div onclick="filterCategory('hoodies')" class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0a0a0a] cursor-pointer">
-            <img src="public/img/products/cream_hoodie_front.jpg" alt="Hoodies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6">
-              <span class="text-xs font-mono text-neutral-400">450 GSM MILTON</span>
-              <h3 class="text-xl font-extrabold text-white mt-0.5">هوديز (Hoodies)</h3>
+          <!-- Bento Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Bento 1 (Large Horizontal) -->
+            <div onclick="openQuickView('fasel-hoodie-black')" class="bento-card reveal lg:col-span-7 relative min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden bg-elevated border border-white/10 cursor-pointer group">
+              <img src="public/img/products/hoodie_detail.jpg" alt="450 GSM Milton Hoodie" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent"></div>
+              <div class="relative z-10 h-full flex flex-col justify-between p-7 sm:p-10">
+                <span class="inline-flex w-fit px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white">01 // HEAVYWEIGHT MILTON</span>
+                <div class="space-y-2 max-w-md">
+                  <h3 class="text-2xl sm:text-4xl font-black text-white leading-tight">ثقل 450 GSM يمنحك حضوراً لا يُنسى.</h3>
+                  <p class="text-xs sm:text-sm text-[#D2D2D7]">غسيل أسيد فريد، غطاء رأس مزدوج الطبقات، وبطانة قطنية ناعمة تحافظ على شكلها مع الاستخدام.</p>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div onclick="filterCategory('tees')" class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0a0a0a] cursor-pointer">
-            <img src="public/img/products/black_tee_front.jpg" alt="Tees" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6">
-              <span class="text-xs font-mono text-neutral-400">260 GSM COTTON</span>
-              <h3 class="text-xl font-extrabold text-white mt-0.5">تيشيرتات (Tees)</h3>
+            <!-- Bento 2 (Tall Vertical) -->
+            <div onclick="openQuickView('fasel-tee-black')" class="bento-card reveal lg:col-span-5 relative min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden bg-elevated border border-white/10 cursor-pointer group">
+              <img src="public/img/products/tee_black_print.jpg" alt="280 GSM Heavy Tee" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+              <div class="relative z-10 h-full flex flex-col justify-between p-7 sm:p-10">
+                <span class="inline-flex w-fit px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white">02 // DIFFERENT BY NATURE</span>
+                <div class="space-y-2">
+                  <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight">طباعة عالية الكثافة لا تتشقق.</h3>
+                  <p class="text-xs sm:text-sm text-[#D2D2D7]">تيشيرت 280 GSM سنجل جيرسي بأكتاف منسدلة مريحة.</p>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div onclick="filterCategory('pants')" class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0a0a0a] cursor-pointer">
-            <img src="public/img/products/cargo_black_pocket.jpg" alt="Cargo Pants" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6">
-              <span class="text-xs font-mono text-neutral-400">TACTICAL FIT</span>
-              <h3 class="text-xl font-extrabold text-white mt-0.5">بناطيل كارجو (Cargos)</h3>
+            <!-- Bento 3 -->
+            <div onclick="openQuickView('fasel-jacket-zip')" class="bento-card reveal lg:col-span-4 relative min-h-[320px] rounded-[28px] overflow-hidden bg-elevated border border-white/10 cursor-pointer">
+              <img src="public/img/products/black_jacket_zip.jpg" alt="Metal Hardware" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+              <div class="relative z-10 h-full flex flex-col justify-end p-7 space-y-1.5">
+                <span class="text-[11px] font-mono text-[#A1A1A6]">TACTICAL HARDWARE</span>
+                <h3 class="text-xl font-extrabold text-white">سوست معدنية مخصصة وتقفيل مقاوم للرياح.</h3>
+              </div>
             </div>
-          </div>
 
-          <div onclick="filterCategory('sweatshirts')" class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0a0a0a] cursor-pointer">
-            <img src="public/img/products/black_jacket_front.jpg" alt="Jackets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6">
-              <span class="text-xs font-mono text-neutral-400">WEATHERPROOF</span>
-              <h3 class="text-xl font-extrabold text-white mt-0.5">جواكت وبومبر (Jackets)</h3>
+            <!-- Bento 4 -->
+            <div onclick="openQuickView('fasel-cargo-black')" class="bento-card reveal lg:col-span-4 relative min-h-[320px] rounded-[28px] overflow-hidden bg-elevated border border-white/10 cursor-pointer">
+              <img src="public/img/products/cargo_black_pocket.jpg" alt="Cargo Baggy Fit" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+              <div class="relative z-10 h-full flex flex-col justify-end p-7 space-y-1.5">
+                <span class="text-[11px] font-mono text-[#A1A1A6]">UTILITY CARGO</span>
+                <h3 class="text-xl font-extrabold text-white">جبردين ثقيل بجيوب ثلاثية الأبعاد وتطريز فاصل.</h3>
+              </div>
+            </div>
+
+            <!-- Bento 5 -->
+            <div onclick="openSizeGuideModal()" class="bento-card reveal lg:col-span-4 relative min-h-[320px] rounded-[28px] overflow-hidden bg-elevated border border-white/10 cursor-pointer">
+              <img src="public/img/products/hem_tag.jpg" alt="FASEL Signature Tag" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+              <div class="relative z-10 h-full flex flex-col justify-end p-7 space-y-1.5">
+                <span class="text-[11px] font-mono text-[#A1A1A6]">CAIRO OVERSIZED FIT</span>
+                <h3 class="text-xl font-extrabold text-white">دليل المقاسات الدقيق (S إلى XXL) بالسنتيمتر ←</h3>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- BRAND STORY -->
-      <section id="sec-story" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-[#0a0a0a] border border-neutral-800 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-center">
-          <div class="p-8 sm:p-14 space-y-6">
-            <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">عن البراند // BRAND STORY</span>
-            <h2 class="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight leading-tight">
+      <!-- SECTION 3: "TAKE A CLOSER LOOK" INTERACTIVE PRODUCT CONFIGURATOR (OBSIDIAN) -->
+      <section id="sec-closer-look" class="bg-black py-20 sm:py-28 px-4 sm:px-6 border-t border-white/10">
+        <div class="max-w-[1280px] mx-auto space-y-10">
+          <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
+            <span class="text-xs font-mono uppercase tracking-widest text-[#86868B]">INTERACTIVE STUDIO</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">ألقِ نظرة عن قرب.</h2>
+            <p class="text-sm text-[#A1A1A6]">اختر القطعة وجرّب الألوان والمقاسات مباشرة كما في متاجر أبل الرائدة.</p>
+          </div>
+
+          <!-- Model Switcher Tabs -->
+          <div class="flex flex-wrap items-center justify-center gap-2 reveal" id="studioModelTabs">
+            <button onclick="selectStudioFamily('hoodies')" data-family="hoodies" class="studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-black">هودي 450 GSM</button>
+            <button onclick="selectStudioFamily('tees')" data-family="tees" class="studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-[#141416] text-[#D2D2D7] border border-white/10 hover:border-white/30">تيشيرت 280 GSM</button>
+            <button onclick="selectStudioFamily('pants')" data-family="pants" class="studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-[#141416] text-[#D2D2D7] border border-white/10 hover:border-white/30">كارجو تاكتيكال</button>
+            <button onclick="selectStudioFamily('jackets')" data-family="jackets" class="studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-[#141416] text-[#D2D2D7] border border-white/10 hover:border-white/30">جاكيت هاي نِك</button>
+          </div>
+
+          <!-- Configurator Stage -->
+          <div class="reveal bg-[#0E0E10] border border-white/10 rounded-[32px] p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Stage Image -->
+            <div class="lg:col-span-6 flex flex-col items-center gap-4">
+              <div class="w-full max-w-[440px] aspect-[3/4] rounded-[24px] overflow-hidden bg-[#18181B] relative border border-white/10">
+                <img id="studioMainImg" src="" alt="Studio Preview" class="w-full h-full object-cover transition-opacity duration-300" />
+                <span id="studioBadge" class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-mono text-white border border-white/15">450 GSM</span>
+              </div>
+              <div id="studioThumbs" class="flex items-center gap-2.5 overflow-x-auto max-w-full pb-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Stage Controls -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="space-y-2">
+                <span id="studioCategoryLabel" class="text-xs font-mono text-[#86868B] uppercase tracking-widest"></span>
+                <h3 id="studioTitle" class="text-2xl sm:text-4xl font-black text-white leading-snug"></h3>
+                <div class="flex items-baseline gap-3 pt-1">
+                  <span id="studioPrice" class="text-2xl sm:text-3xl font-black font-mono text-white"></span>
+                  <span id="studioOldPrice" class="text-sm font-mono text-[#86868B] line-through"></span>
+                </div>
+              </div>
+
+              <p id="studioDesc" class="text-sm text-[#A1A1A6] leading-relaxed"></p>
+
+              <!-- Color Swatches -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-[#86868B]">اللون المختار:</span>
+                  <span id="studioColorName" class="font-bold text-white"></span>
+                </div>
+                <div id="studioColors" class="flex flex-wrap items-center gap-3">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Size Selector -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-[#86868B]">المقاس (Oversized):</span>
+                  <button onclick="openSizeGuideModal()" class="text-[#2997FF] hover:underline font-semibold">جدول المقاسات بالسنتيمتر</button>
+                </div>
+                <div id="studioSizes" class="grid grid-cols-5 gap-2">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button onclick="addStudioToCart()" class="flex-1 py-4 rounded-full bg-white text-black font-extrabold text-sm hover:bg-[#E5E5EA] active:scale-[0.99] transition-all shadow-lg">
+                  أضف إلى الحقيبة
+                </button>
+                <button onclick="openStudioQuickView()" class="px-6 py-4 rounded-full border border-white/20 text-white font-bold text-sm hover:bg-white/10 transition-all">
+                  كافة التفاصيل
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: APPLE STORE ALABASTER LINEUP (#F5F5F7 LIGHT CONTRAST!) -->
+      <section id="sec-lineup" class="bg-alabaster text-ink py-20 sm:py-28 px-4 sm:px-6">
+        <div class="max-w-[1280px] mx-auto space-y-10">
+          <!-- Lineup Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+            <div class="space-y-2">
+              <span class="text-xs font-mono uppercase tracking-widest text-[#6E6E73]">FASEL STORE // DROP 001</span>
+              <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-ink">
+                تشكيلة فاصل. <span class="text-[#6E6E73] font-bold">اختر ما يعبّر عنك.</span>
+              </h2>
+            </div>
+
+            <!-- Search + Sort -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="relative">
+                <input
+                  type="text"
+                  id="homeSearchInput"
+                  oninput="syncSearchAndRender(this.value)"
+                  placeholder="ابحث عن هودي، تيشيرت، كارجو..."
+                  class="w-full sm:w-64 bg-white border border-black/10 rounded-full px-4 py-2.5 pr-10 text-xs sm:text-sm text-ink placeholder-[#86868B] focus:outline-none focus:ring-2 focus:ring-black/20"
+                />
+                <svg class="w-4 h-4 text-[#86868B] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <select
+                id="homeSortSelect"
+                onchange="setSortOrder(this.value)"
+                class="bg-white border border-black/10 rounded-full px-4 py-2.5 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-black/20 cursor-pointer"
+              >
+                <option value="featured">ترتيب: المختارات</option>
+                <option value="price-asc">السعر: من الأقل للأعلى</option>
+                <option value="price-desc">السعر: من الأعلى للأقل</option>
+                <option value="rating">الأعلى تقييماً</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Apple Pill Category Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="homeCategoryPills">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Store Product Grid -->
+          <div id="homeProductGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Why FASEL Strip -->
+          <div class="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+            <div class="bg-white rounded-[24px] p-6 border border-black/5 space-y-2">
+              <div class="w-10 h-10 rounded-2xl bg-alabaster flex items-center justify-center text-ink">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+              </div>
+              <h4 class="font-bold text-sm text-ink">قطن مصري 100% مضمون</h4>
+              <p class="text-xs text-[#6E6E73] leading-relaxed">خامات ميلتون 450 GSM وجيرسي 280 GSM معالجة ضد الوبرة والانكماش.</p>
+            </div>
+            <div class="bg-white rounded-[24px] p-6 border border-black/5 space-y-2">
+              <div class="w-10 h-10 rounded-2xl bg-alabaster flex items-center justify-center text-ink">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+              </div>
+              <h4 class="font-bold text-sm text-ink">شحن لكل الـ 27 محافظة</h4>
+              <p class="text-xs text-[#6E6E73] leading-relaxed">توصيل سريع للقاهرة والجيزة خلال 24-48 ساعة، وشحن مجاني فوق 2500 ج.م.</p>
+            </div>
+            <div class="bg-white rounded-[24px] p-6 border border-black/5 space-y-2">
+              <div class="w-10 h-10 rounded-2xl bg-alabaster flex items-center justify-center text-ink">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              </div>
+              <h4 class="font-bold text-sm text-ink">الدفع عند الاستلام</h4>
+              <p class="text-xs text-[#6E6E73] leading-relaxed">ادفع كاش للمندوب عند استلام شحنتك أو عبر فودافون كاش / إنستاباي.</p>
+            </div>
+            <div class="bg-white rounded-[24px] p-6 border border-black/5 space-y-2">
+              <div class="w-10 h-10 rounded-2xl bg-alabaster flex items-center justify-center text-ink">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <h4 class="font-bold text-sm text-ink">استبدال مرن خلال 14 يوم</h4>
+              <p class="text-xs text-[#6E6E73] leading-relaxed">لو المقاس مش مناسب، تقدر تبدل القطعة بسهولة وسرعة تامة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: BRAND MANIFESTO (RETURN TO OBSIDIAN) -->
+      <section id="sec-story" class="bg-black py-20 sm:py-28 px-4 sm:px-6 border-t border-white/10">
+        <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-6 reveal">
+            <span class="text-xs font-mono text-[#86868B] uppercase tracking-widest">MANIFESTO // قصة فاصل</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
               مش بنحاول نبقى شبه حد.<br />
-              <span class="text-neutral-400 font-serif">إحنا بنفصل عن العادي.</span>
+              <span class="text-[#86868B]">إحنا بنفصل عن العادي.</span>
             </h2>
-            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
-              تأسست <strong>فاصل (FASEL)</strong> برؤية واضحة: تقديم مظهر الشارع المعاصر بروح مصرية حقيقية بعيداً عن القوالب الجاهزة والتقليد المبتذل. نعتمد على أفضل ألياف القطن المصري الغزير لإنتاج خامات ميلتون وسنجل جيرسي عالية الثقل (Heavyweight) تمنحك الثقة والراحة القصوى.
+            <p class="text-sm sm:text-base text-[#A1A1A6] leading-relaxed">
+              تأسست <strong class="text-white">فاصل (FASEL)</strong> في القاهرة برؤية واضحة: تقديم ستريت وير مصري بجودة تصنيع تضاهي البراندات العالمية، بعيداً عن القوالب المكررة. كل قطعة مصنوعة من أجود ألياف القطن المصري الثقيل بتشطيب هندسي دقيق.
             </p>
-            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-neutral-800 text-xs font-mono text-neutral-400">
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
               <div>
-                <strong className="block text-white text-xl font-mono font-bold">100%</strong>
-                <span>قطن مصري ثقيل</span>
+                <strong class="block text-2xl sm:text-3xl font-black font-mono text-white">100%</strong>
+                <span class="text-xs text-[#86868B]">قطن مصري</span>
               </div>
               <div>
-                <strong className="block text-white text-xl font-mono font-bold">27</strong>
-                <span>محافظة للتوصيل</span>
+                <strong class="block text-2xl sm:text-3xl font-black font-mono text-white">450+</strong>
+                <span class="text-xs text-[#86868B]">وزن GSM</span>
+              </div>
+              <div>
+                <strong class="block text-2xl sm:text-3xl font-black font-mono text-white">4.9★</strong>
+                <span class="text-xs text-[#86868B]">تقييم العملاء</span>
               </div>
             </div>
           </div>
-          <div class="h-80 sm:h-96 lg:h-full min-h-[400px] bg-[#121212] relative overflow-hidden">
-            <img src="public/img/hero_young_model.jpg" alt="FASEL Brand Lifestyle" class="w-full h-full object-cover object-top filter contrast-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#0a0a0a]"></div>
-          </div>
-        </div>
-      </section>
 
-      <!-- FINAL CTA -->
-      <section class="max-w-4xl mx-auto px-4 sm:px-6 text-center py-10 space-y-6">
-        <h2 class="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
-          جاهز للفصل عن العادي؟
-        </h2>
-        <p class="text-neutral-400 text-sm sm:text-base max-w-lg mx-auto">
-          استكشف تشكيلة FASEL كاملة واحصل على قطن مصري 100% بتوصيل سريع لجميع المحافظات والدفع عند الاستلام.
-        </p>
-        <div>
-          <button onclick="switchView('shop')" class="px-10 py-4 bg-white text-black font-bold text-sm tracking-wider uppercase rounded-lg hover:bg-neutral-200 transition-all shadow-xl">
-            اكتشف FASEL
-          </button>
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4 reveal">
+            <div class="aspect-[3/4] rounded-[24px] overflow-hidden border border-white/10 bg-elevated">
+              <img src="public/img/products/sitting_model.jpg" alt="FASEL Lifestyle" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-[3/4] rounded-[24px] overflow-hidden border border-white/10 bg-elevated mt-8">
+              <img src="public/img/products/label_tag.jpg" alt="FASEL Woven Label" class="w-full h-full object-cover" />
+            </div>
+          </div>
         </div>
       </section>
     </div>
 
-    <!-- 2. SHOP VIEW -->
-    <div id="view-shop" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div class="space-y-2 pb-6 border-b border-neutral-800">
-        <span class="text-xs font-mono text-neutral-400">FASEL STORE</span>
-        <h1 class="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">جميع المنتجات</h1>
-      </div>
-
-      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ابحث عن هودي، تيشيرت، كارجو..." class="bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 md:w-96 focus:outline-none focus:border-white transition-colors" />
-        
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-          <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 text-xs font-bold rounded-lg bg-white text-black border border-white">الكل</button>
-          <button onclick="filterCategory('hoodies')" class="cat-btn px-4 py-2 text-xs font-bold rounded-lg bg-[#121212] text-neutral-300 border border-neutral-800 hover:border-neutral-600">هوديز</button>
-          <button onclick="filterCategory('tees')" class="cat-btn px-4 py-2 text-xs font-bold rounded-lg bg-[#121212] text-neutral-300 border border-neutral-800 hover:border-neutral-600">تيشيرتات</button>
-          <button onclick="filterCategory('pants')" class="cat-btn px-4 py-2 text-xs font-bold rounded-lg bg-[#121212] text-neutral-300 border border-neutral-800 hover:border-neutral-600">بناطيل كارجو</button>
-          <button onclick="filterCategory('sweatshirts')" class="cat-btn px-4 py-2 text-xs font-bold rounded-lg bg-[#121212] text-neutral-300 border border-neutral-800 hover:border-neutral-600">سويت شيرت</button>
-        </div>
-      </div>
-
-      <div id="shopProductGrid" class="product-grid-layout">
-        <!-- Rendered dynamically -->
-      </div>
-    </div>
-
-    <!-- 3. CHECKOUT VIEW -->
-    <div id="view-checkout" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div class="space-y-2 pb-6 border-b border-neutral-800">
-        <span class="text-xs font-mono text-neutral-400">GUEST CHECKOUT</span>
-        <h1 class="text-3xl font-black text-white uppercase tracking-tight">إتمام الطلب (الدفع عند الاستلام)</h1>
-      </div>
-
-      <form onsubmit="handleCheckoutSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-7 bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 space-y-4">
-          <h3 class="text-base font-bold text-white mb-2">بيانات الشخصية والتوصيل</h3>
-          
+    <!-- ==================== 2. FULL SHOP VIEW ==================== -->
+    <div id="view-shop" class="hidden bg-alabaster text-ink min-h-screen py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-[1280px] mx-auto space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/10">
           <div>
-            <label class="block text-xs font-mono text-neutral-300 mb-1.5">الاسم بالكامل *</label>
-            <input type="text" id="custName" required placeholder="مثال: أحمد محمد علي" class="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-white" />
+            <span class="text-xs font-mono text-[#6E6E73] uppercase tracking-widest">FASEL STORE</span>
+            <h1 class="text-3xl sm:text-5xl font-black text-ink mt-1">جميع المنتجات</h1>
           </div>
 
-          <div>
-            <label class="block text-xs font-mono text-neutral-300 mb-1.5">رقم الهاتف (مصري) *</label>
-            <input type="tel" id="custPhone" required placeholder="010XXXXXXXX" class="w-full bg-[#121212] border border-neutral-800 text-white text-sm font-mono rounded-lg px-4 py-3 focus:outline-none focus:border-white" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-mono text-neutral-300 mb-1.5">المحافظة *</label>
-            <select id="custGov" onchange="updateGovShipping()" class="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-white">
-              <!-- Populated by JS -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <input
+              type="text"
+              id="shopSearchInput"
+              oninput="syncSearchAndRender(this.value)"
+              placeholder="ابحث بالاسم أو التصنيف..."
+              class="w-full sm:w-64 bg-white border border-black/10 rounded-full px-4 py-2.5 text-xs sm:text-sm text-ink placeholder-[#86868B] focus:outline-none focus:ring-2 focus:ring-black/20"
+            />
+            <select
+              id="shopSortSelect"
+              onchange="setSortOrder(this.value)"
+              class="bg-white border border-black/10 rounded-full px-4 py-2.5 text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+            >
+              <option value="featured">ترتيب: المختارات</option>
+              <option value="price-asc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc">السعر: من الأعلى للأقل</option>
+              <option value="rating">الأعلى تقييماً</option>
             </select>
           </div>
-
-          <div>
-            <label class="block text-xs font-mono text-neutral-300 mb-1.5">المدينة / المنطقة *</label>
-            <input type="text" id="custCity" required placeholder="مثال: المعادي / مدينة نصر" class="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-white" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-mono text-neutral-300 mb-1.5">العنوان بالتفصيل *</label>
-            <textarea id="custAddress" required rows="2" placeholder="اسم الشارع، رقم العمارة، رقم الشقة" class="w-full bg-[#121212] border border-neutral-800 text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:border-white"></textarea>
-          </div>
-
-          <div class="pt-2">
-            <div class="p-4 bg-[#121212] border-2 border-white rounded-xl flex items-center justify-between">
-              <div>
-                <strong class="text-sm text-white block">الدفع عند الاستلام (COD)</strong>
-                <span class="text-xs text-neutral-400">ادفع كاش للمندوب عند استلام الشحنة</span>
-              </div>
-              <span class="text-xs bg-white text-black font-bold px-2.5 py-1 rounded font-mono">كاش</span>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full bg-white text-black font-extrabold text-base py-4 rounded-xl hover:bg-neutral-200 transition-all mt-4 shadow-xl">
-            تأكيد الطلب الآن (كاش)
-          </button>
         </div>
 
-        <!-- Summary -->
-        <div class="lg:col-span-5 bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 space-y-4 h-fit sticky top-24">
-          <h3 class="font-bold text-white text-base border-b border-neutral-800 pb-3">ملخص الطلب</h3>
-          <div id="checkoutSummaryItems" class="space-y-2 max-h-60 overflow-y-auto text-xs pr-1">
-            <!-- JS populated -->
-          </div>
-          <div class="space-y-2 text-sm pt-4 border-t border-neutral-800">
-            <div class="flex justify-between text-neutral-400">
-              <span>المجموع الفرعي:</span>
-              <span id="checkoutSubtotal" class="font-mono text-white font-bold">0 ج.م</span>
-            </div>
-            <div class="flex justify-between text-neutral-400">
-              <span>مصاريف الشحن:</span>
-              <span id="checkoutShipping" class="font-mono text-white">0 ج.م</span>
-            </div>
-            <div class="flex justify-between text-lg font-black text-white pt-3 border-t border-neutral-800">
-              <span>الإجمالي الكلي:</span>
-              <span id="checkoutTotal" class="font-mono text-xl">0 ج.م</span>
-            </div>
-          </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="shopCategoryPills">
+          <!-- Populated by JS -->
         </div>
-      </form>
+
+        <div id="shopProductGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
     </div>
 
-    <!-- 4. ORDER SUCCESS VIEW -->
-    <div id="view-success" class="hidden max-w-xl mx-auto px-4 py-16 text-center space-y-6">
-      <div class="w-16 h-16 bg-white text-black rounded-full flex items-center justify-center mx-auto text-3xl font-bold shadow-2xl">✓</div>
-      <h1 class="text-3xl font-black text-white">طلبك وصل بنجاح! 🔥</h1>
-      <p class="text-neutral-400 text-xs">رقم المتابعة: <strong id="successOrderNum" class="text-white font-mono text-base">FSL-00000</strong></p>
-      
-      <div id="successOrderBox" class="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-6 text-start space-y-3 text-xs text-neutral-300">
-        <!-- Rendered by JS -->
+    <!-- ==================== 3. WISHLIST VIEW ==================== -->
+    <div id="view-wishlist" class="hidden bg-alabaster text-ink min-h-screen py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-[1280px] mx-auto space-y-8">
+        <div class="flex items-end justify-between pb-6 border-b border-black/10">
+          <div>
+            <span class="text-xs font-mono text-[#6E6E73] uppercase tracking-widest">SAVED ITEMS</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-ink mt-1">المفضلة</h1>
+          </div>
+          <button onclick="switchView('shop')" class="text-xs font-bold text-ink hover:underline">العودة للمتجر ←</button>
+        </div>
+        <div id="wishlistGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Populated by JS -->
+        </div>
       </div>
+    </div>
 
-      <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
-        <a id="whatsappLink" href="#" target="_blank" class="px-8 py-3.5 bg-white text-black font-bold text-xs rounded-lg hover:bg-neutral-200 transition-colors">
-          📱 متابعة الطلب عبر الواتساب
-        </a>
-        <button onclick="switchView('home')" class="px-8 py-3.5 border border-neutral-700 text-neutral-300 font-bold text-xs rounded-lg hover:border-white hover:text-white">
-          العودة للرئيسية
-        </button>
+    <!-- ==================== 4. CHECKOUT VIEW ==================== -->
+    <div id="view-checkout" class="hidden bg-alabaster text-ink min-h-screen py-10 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto space-y-8">
+        <div class="flex items-center justify-between pb-5 border-b border-black/10">
+          <div>
+            <span class="text-xs font-mono text-[#6E6E73] uppercase tracking-widest">EXPRESS CHECKOUT</span>
+            <h1 class="text-2xl sm:text-4xl font-black text-ink mt-1">إتمام الطلب</h1>
+          </div>
+          <button onclick="switchView('shop')" class="text-xs font-bold text-[#6E6E73] hover:text-ink">متابعة التسوق ←</button>
+        </div>
+
+        <form onsubmit="handleCheckoutSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 bg-white border border-black/5 rounded-[28px] p-6 sm:p-8 space-y-5 shadow-sm">
+            <h3 class="text-lg font-extrabold text-ink">بيانات المستلم والعنوان</h3>
+
+            <div>
+              <label class="block text-xs font-bold text-[#424245] mb-1.5">الاسم بالكامل *</label>
+              <input type="text" id="custName" required placeholder="مثال: أحمد محمد علي" class="w-full bg-alabaster border border-black/10 text-ink text-sm rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-[#424245] mb-1.5">رقم الهاتف (مصري) *</label>
+                <input type="tel" id="custPhone" required pattern="01[0125][0-9]{8}" placeholder="01012345678" class="w-full bg-alabaster border border-black/10 text-ink text-sm font-mono rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#424245] mb-1.5">المحافظة (27 محافظة) *</label>
+                <select id="custGov" onchange="updateCheckoutSummary()" class="w-full bg-alabaster border border-black/10 text-ink text-sm rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#424245] mb-1.5">المدينة / المنطقة *</label>
+              <input type="text" id="custCity" required placeholder="مثال: المعادي / مدينة نصر / سموحة" class="w-full bg-alabaster border border-black/10 text-ink text-sm rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#424245] mb-1.5">العنوان بالتفصيل *</label>
+              <textarea id="custAddress" required rows="2" placeholder="اسم الشارع، رقم العمارة، الدور، رقم الشقة" class="w-full bg-alabaster border border-black/10 text-ink text-sm rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20"></textarea>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="space-y-2.5 pt-2">
+              <label class="block text-xs font-bold text-[#424245]">طريقة الدفع</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="payMethod" value="cod" checked class="peer sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-black/10 peer-checked:border-black peer-checked:bg-alabaster transition-all">
+                    <div class="flex items-center justify-between mb-1">
+                      <strong class="text-sm text-ink">الدفع عند الاستلام</strong>
+                      <span class="text-[10px] font-mono font-bold bg-black text-white px-2 py-0.5 rounded-full">COD</span>
+                    </div>
+                    <span class="text-xs text-[#6E6E73]">ادفع كاش للمندوب بعد معاينة الطلب</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="payMethod" value="wallet" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-black/10 peer-checked:border-black peer-checked:bg-alabaster transition-all">
+                    <div class="flex items-center justify-between mb-1">
+                      <strong class="text-sm text-ink">فودافون كاش / إنستاباي</strong>
+                      <span class="text-[10px] font-mono font-bold bg-[#E5E5EA] text-ink px-2 py-0.5 rounded-full">INSTANT</span>
+                    </div>
+                    <span class="text-xs text-[#6E6E73]">تحويل فوري بعد تأكيد الطلب عبر واتساب</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-black text-white font-extrabold text-sm sm:text-base py-4 rounded-full hover:bg-[#1D1D1F] transition-all shadow-lg">
+              تأكيد الطلب الآن
+            </button>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="lg:col-span-5 bg-white border border-black/5 rounded-[28px] p-6 sm:p-8 space-y-5 h-fit sticky top-24 shadow-sm">
+            <h3 class="font-extrabold text-ink text-base border-b border-black/10 pb-3">ملخص الحقيبة</h3>
+            <div id="checkoutSummaryItems" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+              <!-- JS -->
+            </div>
+            <div class="space-y-2.5 text-sm pt-4 border-t border-black/10">
+              <div class="flex justify-between text-[#6E6E73]">
+                <span>المجموع الفرعي</span>
+                <span id="checkoutSubtotal" class="font-mono text-ink font-bold">0 ج.م</span>
+              </div>
+              <div class="flex justify-between text-[#6E6E73]">
+                <span>مصاريف الشحن</span>
+                <span id="checkoutShipping" class="font-mono text-ink font-semibold">0 ج.م</span>
+              </div>
+              <div class="flex justify-between text-xs text-[#6E6E73]">
+                <span>مدة التوصيل المتوقعة</span>
+                <span id="checkoutEta" class="font-semibold text-ink">٢٤ - ٤٨ ساعة</span>
+              </div>
+              <div class="flex justify-between text-lg font-black text-ink pt-3 border-t border-black/10">
+                <span>الإجمالي النهائي</span>
+                <span id="checkoutTotal" class="font-mono text-xl">0 ج.م</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== 5. ORDER SUCCESS VIEW ==================== -->
+    <div id="view-success" class="hidden bg-black text-white min-h-[80vh] py-16 px-4">
+      <div class="max-w-xl mx-auto text-center space-y-6">
+        <div class="w-16 h-16 bg-white text-black rounded-full flex items-center justify-center mx-auto text-3xl font-black shadow-2xl">✓</div>
+        <div class="space-y-2">
+          <span class="text-xs font-mono text-[#86868B] uppercase tracking-widest">ORDER CONFIRMED</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-white">طلبك وصل بنجاح!</h1>
+          <p class="text-[#A1A1A6] text-xs">رقم المتابعة: <strong id="successOrderNum" class="text-white font-mono text-base">FSL-00000</strong></p>
+        </div>
+
+        <div id="successOrderBox" class="bg-[#0E0E10] border border-white/10 rounded-[24px] p-6 text-right space-y-3 text-xs sm:text-sm text-[#D2D2D7]">
+          <!-- JS -->
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+          <a id="whatsappLink" href="#" target="_blank" class="px-8 py-3.5 bg-white text-black font-bold text-xs sm:text-sm rounded-full hover:bg-[#E5E5EA] transition-colors">
+            متابعة الطلب عبر واتساب
+          </a>
+          <button onclick="switchView('home')" class="px-8 py-3.5 border border-white/20 text-white font-bold text-xs sm:text-sm rounded-full hover:bg-white/10 transition-colors">
+            العودة للرئيسية
+          </button>
+        </div>
       </div>
     </div>
 
   </main>
 
-  <!-- QUICK VIEW MODAL -->
+  <!-- ==================== QUICK VIEW BUY SHEET MODAL ==================== -->
   <div id="quickViewModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
-    <!-- Backdrop -->
-    <div onclick="closeQuickViewModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
-    
-    <!-- Sheet / Modal Positioner: Bottom-sheet on mobile, centered modal on desktop -->
-    <div class="relative min-h-full flex items-end sm:items-center justify-center p-0 sm:p-4 text-right">
-      <div class="relative w-full max-w-2xl bg-[#0a0a0a] border-t sm:border border-neutral-800 rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-2xl z-10 text-white flex flex-col max-h-[92vh] sm:max-h-[90vh]">
-        
-        <!-- Mobile Drag Pill Indicator -->
-        <div class="w-12 h-1 bg-neutral-700 rounded-full mx-auto my-2.5 sm:hidden flex-shrink-0"></div>
+    <div onclick="closeQuickViewModal()" class="fixed inset-0 bg-black/75 backdrop-blur-md"></div>
+    <div class="relative min-h-full flex items-end sm:items-center justify-center p-0 sm:p-5 text-right">
+      <div class="relative w-full max-w-3xl bg-[#0E0E10] border border-white/15 rounded-t-[28px] sm:rounded-[32px] overflow-hidden shadow-2xl z-10 text-white flex flex-col max-h-[92vh]">
+        <div class="w-12 h-1 bg-white/20 rounded-full mx-auto my-2.5 sm:hidden flex-shrink-0"></div>
 
-        <!-- Close Button (Top-left in RTL) -->
-        <button onclick="closeQuickViewModal()" class="absolute top-3 left-3 sm:top-4 sm:left-4 z-30 p-2 bg-neutral-900/90 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-full transition-colors w-9 h-9 flex items-center justify-center border border-neutral-800 backdrop-blur-sm" aria-label="إغلاق">✕</button>
-        
-        <!-- Scrollable Modal Body -->
-        <div class="overflow-y-auto flex-1 overscroll-contain">
+        <button onclick="closeQuickViewModal()" aria-label="إغلاق" class="absolute top-4 left-4 z-30 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/10 backdrop-blur-md transition-colors">✕</button>
+
+        <div class="overflow-y-auto flex-1">
           <div class="grid grid-cols-1 md:grid-cols-2">
-            <!-- Product Image Column -->
-            <div class="bg-[#121212] p-4 flex flex-col items-center justify-center">
-              <div class="w-full max-w-[280px] sm:max-w-none aspect-[3/4] max-h-[250px] sm:max-h-[340px] md:max-h-none rounded-xl overflow-hidden bg-[#181818] relative flex items-center justify-center">
-                <img id="qvImage" src="" class="w-full h-full object-cover object-center" />
+            <!-- Gallery -->
+            <div class="bg-[#161618] p-5 flex flex-col items-center justify-center gap-3">
+              <div class="w-full max-w-[300px] sm:max-w-none aspect-[3/4] rounded-[20px] overflow-hidden bg-[#1D1D1F] relative">
+                <img id="qvImage" src="" alt="Product" class="w-full h-full object-cover" />
               </div>
-              <div id="qvThumbnails" class="flex gap-2 mt-3 overflow-x-auto justify-center pb-1 w-full max-w-[280px] sm:max-w-none">
-                <!-- JS thumbnails -->
+              <div id="qvThumbnails" class="flex gap-2 overflow-x-auto justify-center pb-1 w-full">
+                <!-- JS -->
               </div>
             </div>
 
-            <!-- Details Column -->
-            <div class="p-4 sm:p-6 flex flex-col justify-between space-y-4">
-              <div class="space-y-3">
-                <span id="qvCategory" class="text-xs font-mono text-neutral-400 uppercase tracking-widest block"></span>
-                <h2 id="qvTitle" class="text-lg sm:text-2xl font-bold text-white leading-snug"></h2>
-                <div class="text-xl sm:text-2xl font-extrabold font-mono text-white" id="qvPrice"></div>
-                <div class="bg-[#121212] border border-neutral-800 rounded-lg p-3 text-xs text-neutral-300 space-y-1">
-                  <p class="font-semibold text-white">🛡️ 100% Egyptian Cotton Heavyweight</p>
-                  <p class="text-neutral-400 text-[11px]" id="qvMaterial"></p>
+            <!-- Configurator Details -->
+            <div class="p-5 sm:p-7 flex flex-col justify-between space-y-5">
+              <div class="space-y-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="qvCategory" class="text-[11px] font-mono text-[#86868B] uppercase tracking-widest"></span>
+                    <span id="qvRating" class="text-xs font-mono text-[#FFD60A]"></span>
+                  </div>
+                  <h2 id="qvTitle" class="text-xl sm:text-2xl font-black text-white leading-snug mt-1"></h2>
+                  <div class="flex items-baseline gap-3 mt-2">
+                    <span id="qvPrice" class="text-2xl font-black font-mono text-white"></span>
+                    <span id="qvOriginalPrice" class="text-sm font-mono text-[#86868B] line-through"></span>
+                  </div>
+                </div>
+
+                <p id="qvDesc" class="text-xs sm:text-sm text-[#A1A1A6] leading-relaxed"></p>
+
+                <!-- Colors -->
+                <div id="qvColorsWrap" class="space-y-2">
+                  <div class="flex justify-between text-xs">
+                    <span class="text-[#86868B]">اللون:</span>
+                    <span id="qvColorName" class="font-bold text-white"></span>
+                  </div>
+                  <div id="qvColors" class="flex items-center gap-2.5"></div>
                 </div>
 
                 <!-- Sizes -->
-                <div class="space-y-2 pt-1">
-                  <div class="flex justify-between text-xs font-mono">
-                    <span class="text-neutral-400">المقاس:</span>
-                    <span class="font-bold text-white" id="qvSelectedSize">M</span>
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="text-[#86868B]">المقاس: <strong id="qvSelectedSize" class="text-white font-mono">M</strong></span>
+                    <button onclick="openSizeGuideModal()" class="text-[#2997FF] hover:underline font-semibold">دليل المقاسات</button>
                   </div>
-                  <div class="grid grid-cols-5 gap-2" id="qvSizesGrid">
-                    <!-- JS sizes -->
-                  </div>
+                  <div class="grid grid-cols-5 gap-2" id="qvSizesGrid"></div>
+                </div>
+
+                <!-- Specs Accordion-style Box -->
+                <div class="bg-[#161618] border border-white/10 rounded-2xl p-3.5 text-xs space-y-1.5">
+                  <div class="text-white font-bold" id="qvMaterial"></div>
+                  <div class="text-[#86868B]" id="qvCare"></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Sticky Bottom CTA on Mobile & Desktop -->
-        <div class="p-3 sm:p-4 bg-[#0a0a0a] border-t border-neutral-800 flex-shrink-0">
-          <button id="qvAddToCartBtn" class="w-full py-3.5 bg-white text-black font-extrabold text-sm rounded-lg hover:bg-neutral-200 active:scale-[0.99] transition-all shadow-lg flex items-center justify-center gap-2">
-            <span>أضف للسلة</span>
+        <div class="p-4 sm:p-5 bg-[#0E0E10] border-t border-white/10 flex items-center gap-3">
+          <button id="qvAddToCartBtn" class="flex-1 py-3.5 bg-white text-black font-extrabold text-sm rounded-full hover:bg-[#E5E5EA] transition-all">
+            أضف إلى الحقيبة
+          </button>
+          <button id="qvWishlistBtn" class="w-12 h-12 rounded-full border border-white/15 flex items-center justify-center text-white hover:bg-white/10 transition-colors" aria-label="إضافة للمفضلة">
+            ♡
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- CART DRAWER MODAL -->
+  <!-- ==================== SIZE GUIDE MODAL ==================== -->
+  <div id="sizeGuideModal" class="fixed inset-0 z-50 hidden overflow-y-auto flex items-center justify-center p-4">
+    <div onclick="closeSizeGuideModal()" class="fixed inset-0 bg-black/80 backdrop-blur-md"></div>
+    <div class="relative bg-[#0E0E10] border border-white/15 rounded-[28px] max-w-lg w-full p-6 text-white shadow-2xl z-10 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="text-base font-extrabold">جدول المقاسات (Oversized Fit)</h3>
+        <button onclick="closeSizeGuideModal()" class="p-1.5 text-[#86868B] hover:text-white">✕</button>
+      </div>
+      <p class="text-xs text-[#D2D2D7] bg-[#161618] p-3.5 rounded-2xl border border-white/10 leading-relaxed">
+        منتجات فاصل مصممة بقَصّة <strong>أوفرسايز واسعة (Oversized Streetwear)</strong>. إذا كنت تفضل مظهراً مضبوطاً تماماً، اختر مقاساً أصغر بدرجة واحدة.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-center border-collapse">
+          <thead>
+            <tr class="bg-[#161618] text-white font-mono border-b border-white/10">
+              <th class="py-2.5 px-3 text-right">المقاس</th>
+              <th class="py-2.5 px-3">عرض الصدر</th>
+              <th class="py-2.5 px-3">الطول</th>
+              <th class="py-2.5 px-3">طول الكم</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 font-mono text-[#D2D2D7]">
+            <tr><td class="py-2.5 px-3 font-bold text-white text-right">S</td><td>58 cm</td><td>72 cm</td><td>60 cm</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold text-white text-right">M</td><td>61 cm</td><td>74 cm</td><td>62 cm</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold text-white text-right">L</td><td>64 cm</td><td>76 cm</td><td>64 cm</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold text-white text-right">XL</td><td>67 cm</td><td>78 cm</td><td>66 cm</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold text-white text-right">XXL</td><td>70 cm</td><td>80 cm</td><td>68 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeSizeGuideModal()" class="px-6 py-2.5 bg-white text-black font-bold text-xs rounded-full hover:bg-[#E5E5EA]">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CART DRAWER ==================== -->
   <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div class="absolute inset-y-0 right-0 max-w-full flex">
-      <div class="w-screen max-w-md bg-[#0a0a0a] border-l border-neutral-800 text-white flex flex-col shadow-2xl">
-        <!-- Header -->
-        <div class="p-5 border-b border-neutral-800 flex items-center justify-between bg-[#121212]">
-          <div class="flex items-center gap-2.5">
-            <h3 class="font-bold text-lg">حقيبة التسوق</h3>
-          </div>
-          <button onclick="toggleCartDrawer()" class="p-2 text-neutral-400 hover:text-white">✕</button>
+    <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute inset-y-0 left-0 max-w-full flex">
+      <div class="w-screen max-w-md bg-[#0E0E10] border-r border-white/15 text-white flex flex-col shadow-2xl">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+          <h3 class="font-extrabold text-lg">حقيبة التسوق</h3>
+          <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
         </div>
 
         <!-- Free Shipping Progress -->
-        <div class="p-4 bg-[#121212] border-b border-neutral-800/80">
-          <div className="flex items-center gap-2 text-xs mb-2 text-neutral-300 font-sans" id="freeShippingBanner">
-            <!-- JS -->
-          </div>
-          <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+        <div class="p-4 bg-[#161618] border-b border-white/10 space-y-2">
+          <div id="freeShippingBanner" class="text-xs text-[#D2D2D7]"></div>
+          <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
             <div id="freeShippingProgressBar" class="bg-white h-full transition-all duration-500 rounded-full" style="width: 0%"></div>
           </div>
         </div>
 
         <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3">
-          <!-- Cart items by JS -->
+          <!-- JS -->
         </div>
 
-        <div class="p-5 border-t border-neutral-800 bg-[#121212] space-y-4">
-          <div class="space-y-2 text-sm">
-            <div class="flex justify-between text-neutral-400">
-              <span>المجموع الفرعي:</span>
-              <span id="cartSubtotal" class="font-mono font-bold text-white">0 ج.م</span>
-            </div>
-            <div class="flex justify-between text-lg font-bold text-white pt-2 border-t border-neutral-800">
-              <span>الإجمالي النهائي:</span>
-              <span id="cartTotal" class="font-mono text-xl">0 ج.م</span>
-            </div>
+        <div class="p-5 border-t border-white/10 bg-[#141416] space-y-4">
+          <div class="flex justify-between items-center text-base font-extrabold">
+            <span class="text-[#A1A1A6] font-normal text-sm">المجموع الفرعي</span>
+            <span id="cartSubtotal" class="font-mono text-xl text-white">0 ج.م</span>
           </div>
           <div class="space-y-2.5">
-            <button onclick="goToCheckout()" class="w-full py-3.5 bg-white text-black font-bold text-sm rounded-lg hover:bg-neutral-200">
+            <button onclick="goToCheckout()" class="w-full py-3.5 bg-white text-black font-extrabold text-sm rounded-full hover:bg-[#E5E5EA] transition-all">
               إتمام الطلب
             </button>
-            <button onclick="toggleCartDrawer()" class="w-full py-3.5 border border-neutral-700 text-neutral-300 font-bold text-sm rounded-lg hover:border-white hover:text-white">
+            <button onclick="toggleCartDrawer(false)" class="w-full py-3 border border-white/15 text-[#D2D2D7] font-bold text-xs rounded-full hover:bg-white/10 transition-all">
               متابعة التسوق
             </button>
           </div>
@@ -589,100 +897,60 @@
     </div>
   </div>
 
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-white text-black px-5 py-2.5 rounded-full shadow-2xl text-xs font-extrabold"></div>
+
   <!-- FOOTER -->
-  <footer class="bg-[#050505] border-t border-neutral-800 py-10 text-neutral-400 text-xs space-y-4 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <footer class="bg-[#0A0A0C] border-t border-white/10 py-10 px-4 sm:px-6 text-[#86868B] text-xs mt-auto">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="public/img/fasel_logo.jpg" alt="Logo" class="w-6 h-6 rounded-md border border-neutral-700" />
-        <span class="text-white font-bold text-sm">FASEL | فاصل عن العادي © 2026</span>
+        <img src="public/img/fasel_logo.jpg" alt="FASEL" class="w-7 h-7 rounded-lg border border-white/15 object-cover" />
+        <span class="text-white font-bold">FASEL | فاصل عن العادي © 2026</span>
       </div>
-      <p class="text-neutral-500 font-mono">مصمم ومصنوع بفخر في مصر 🇪🇬 • توصيل لجميع المحافظات الـ 27</p>
+      <div class="flex items-center gap-5">
+        <button onclick="openSizeGuideModal()" class="hover:text-white transition-colors">دليل المقاسات</button>
+        <button onclick="switchView('shop')" class="hover:text-white transition-colors">المتجر</button>
+        <button onclick="switchView('wishlist')" class="hover:text-white transition-colors">المفضلة</button>
+      </div>
+      <p class="font-mono text-[11px]">مصمم بفخر في مصر • توصيل لجميع المحافظات الـ 27</p>
     </div>
   </footer>
 
-  <!-- APPLICATION LOGIC JS -->
+  <!-- APPLICATION LOGIC -->
   <script>
     const FREE_SHIPPING_THRESHOLD = 2500;
 
     const GOVERNORATES = [
-      { id: 'cairo', nameAr: 'القاهرة', fee: 55 },
-      { id: 'giza', nameAr: 'الجيزة', fee: 55 },
-      { id: 'alexandria', nameAr: 'الإسكندرية', fee: 65 },
-      { id: 'qalyubia', nameAr: 'القليوبية', fee: 60 },
-      { id: 'sharqia', nameAr: 'الشرقية', fee: 70 },
-      { id: 'dakahlia', nameAr: 'الدقهلية', fee: 70 },
-      { id: 'gharbia', nameAr: 'الغربية', fee: 70 },
-      { id: 'monufia', nameAr: 'المنوفية', fee: 70 },
-      { id: 'beheira', nameAr: 'البحيرة', fee: 70 },
-      { id: 'ismailia', nameAr: 'الإسماعيلية', fee: 75 },
-      { id: 'suez', nameAr: 'السويس', fee: 75 },
-      { id: 'port_said', nameAr: 'بورسعيد', fee: 75 },
-      { id: 'fayoum', nameAr: 'الفيوم', fee: 80 },
-      { id: 'beni_suef', nameAr: 'بني سويف', fee: 80 },
-      { id: 'minya', nameAr: 'المنيا', fee: 85 },
-      { id: 'assiut', nameAr: 'أسيوط', fee: 85 },
-      { id: 'sohag', nameAr: 'سوهاج', fee: 90 },
-      { id: 'qena', nameAr: 'قنا', fee: 90 },
-      { id: 'luxor', nameAr: 'الأقصر', fee: 95 },
-      { id: 'aswan', nameAr: 'أسوان', fee: 95 },
-      { id: 'red_sea', nameAr: 'البحر الأحمر (الغردقة)', fee: 110 },
-      { id: 'south_sinai', nameAr: 'جنوب سيناء (شرم الشيخ)', fee: 120 },
-      { id: 'matrouh', nameAr: 'مطروح (الساحل)', fee: 100 }
+      { id: 'cairo', nameAr: 'القاهرة', fee: 55, eta: '٢٤ - ٤٨ ساعة عمل' },
+      { id: 'giza', nameAr: 'الجيزة', fee: 55, eta: '٢٤ - ٤٨ ساعة عمل' },
+      { id: 'alexandria', nameAr: 'الإسكندرية', fee: 65, eta: '٢ - ٣ أيام عمل' },
+      { id: 'qalyubia', nameAr: 'القليوبية', fee: 60, eta: '٢ - ٣ أيام عمل' },
+      { id: 'sharqia', nameAr: 'الشرقية', fee: 70, eta: '٢ - ٤ أيام عمل' },
+      { id: 'dakahlia', nameAr: 'الدقهلية', fee: 70, eta: '٢ - ٤ أيام عمل' },
+      { id: 'gharbia', nameAr: 'الغربية', fee: 70, eta: '٢ - ٤ أيام عمل' },
+      { id: 'monufia', nameAr: 'المنوفية', fee: 70, eta: '٢ - ٤ أيام عمل' },
+      { id: 'beheira', nameAr: 'البحيرة', fee: 70, eta: '٢ - ٤ أيام عمل' },
+      { id: 'kafr_el_sheikh', nameAr: 'كفر الشيخ', fee: 70, eta: '٢ - ٤ أيام عمل' },
+      { id: 'damietta', nameAr: 'دمياط', fee: 70, eta: '٢ - ٤ أيام عمل' },
+      { id: 'ismailia', nameAr: 'الإسماعيلية', fee: 75, eta: '٢ - ٤ أيام عمل' },
+      { id: 'suez', nameAr: 'السويس', fee: 75, eta: '٢ - ٤ أيام عمل' },
+      { id: 'port_said', nameAr: 'بورسعيد', fee: 75, eta: '٢ - ٤ أيام عمل' },
+      { id: 'fayoum', nameAr: 'الفيوم', fee: 80, eta: '٣ - ٥ أيام عمل' },
+      { id: 'beni_suef', nameAr: 'بني سويف', fee: 80, eta: '٣ - ٥ أيام عمل' },
+      { id: 'minya', nameAr: 'المنيا', fee: 85, eta: '٣ - ٥ أيام عمل' },
+      { id: 'assiut', nameAr: 'أسيوط', fee: 85, eta: '٣ - ٥ أيام عمل' },
+      { id: 'sohag', nameAr: 'سوهاج', fee: 90, eta: '٣ - ٥ أيام عمل' },
+      { id: 'qena', nameAr: 'قنا', fee: 90, eta: '٣ - ٥ أيام عمل' },
+      { id: 'luxor', nameAr: 'الأقصر', fee: 95, eta: '٤ - ٦ أيام عمل' },
+      { id: 'aswan', nameAr: 'أسوان', fee: 95, eta: '٤ - ٦ أيام عمل' },
+      { id: 'matrouh', nameAr: 'مطروح', fee: 100, eta: '٣ - ٥ أيام عمل' },
+      { id: 'red_sea', nameAr: 'البحر الأحمر', fee: 110, eta: '٤ - ٦ أيام عمل' },
+      { id: 'south_sinai', nameAr: 'جنوب سيناء', fee: 120, eta: '٤ - ٧ أيام عمل' },
+      { id: 'north_sinai', nameAr: 'شمال سيناء', fee: 120, eta: '٤ - ٧ أيام عمل' },
+      { id: 'new_valley', nameAr: 'الوادي الجديد', fee: 125, eta: '٥ - ٧ أيام عمل' }
     ];
 
     const PRODUCTS = [
-      {
-        id: 'fasel-tee-black',
-        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل DIFFERENT BY NATURE - أسود',
-        price: 850,
-        originalPrice: 1050,
-        category: 'tees',
-        categoryAr: 'تيشيرتات',
-        isNewArrival: true,
-        isBestSeller: true,
-        images: [
-          'public/img/products/black_tee_front.jpg',
-          'public/img/products/black_tee_back.jpg',
-          'public/img/products/tee_black_chest.jpg',
-          'public/img/products/tee_black_print.jpg'
-        ],
-        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: '100% قطن مصري 280 GSM سنجل جيرسي ثقيل'
-      },
-      {
-        id: 'fasel-tee-offwhite',
-        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل DIFFERENT BY NATURE - أوف وايت',
-        price: 850,
-        originalPrice: 1050,
-        category: 'tees',
-        categoryAr: 'تيشيرتات',
-        isNewArrival: true,
-        isBestSeller: true,
-        images: [
-          'public/img/products/white_tee_front.jpg',
-          'public/img/products/white_tee_back.jpg',
-          'public/img/products/tee_white_chest.jpg',
-          'public/img/products/tee_white_print.jpg'
-        ],
-        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: '100% قطن مصري 280 GSM سنجل جيرسي ثقيل'
-      },
-      {
-        id: 'fasel-tee-charcoal',
-        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل مينيمل - رمادي غامق',
-        price: 850,
-        originalPrice: 1050,
-        category: 'tees',
-        categoryAr: 'تيشيرتات',
-        isNewArrival: true,
-        isBestSeller: false,
-        images: [
-          'public/img/products/charcoal_tee_front.jpg',
-          'public/img/products/charcoal_tee_back.jpg'
-        ],
-        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: '100% قطن مصري 280 GSM رمادي شاركول'
-      },
       {
         id: 'fasel-hoodie-black',
         nameAr: 'هودي فاصل ميلتون ثقيل 450GSM أوفرسايز - أسود أسيد',
@@ -690,8 +958,12 @@
         originalPrice: 1750,
         category: 'hoodies',
         categoryAr: 'هوديز',
-        isNewArrival: true,
-        isBestSeller: true,
+        specBadge: '450 GSM MILTON',
+        colorName: 'أسود مغسول أسيد',
+        colorHex: '#18181c',
+        variants: ['fasel-hoodie-black', 'fasel-hoodie-cream', 'fasel-hoodie-grey'],
+        rating: 4.9,
+        reviewsCount: 68,
         images: [
           'public/img/products/black_hoodie_full.jpg',
           'public/img/products/black_hoodie_street_front.jpg',
@@ -699,7 +971,9 @@
           'public/img/products/hoodie_detail.jpg'
         ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: '100% قطن مصري 450 GSM ميلتون مشطوف دافئ'
+        description: 'هودي أوفرسايز بوزن 450 GSM من خامة الميلتون الثقيلة الممتازة. غسيل أسيد راقي مع غطاء رأس مزدوج الطبقات وشعار فاصل الدقيق على الصدر.',
+        material: '100% قطن مصري 450 GSM ميلتون مشطوف دافئ',
+        care: 'غسيل منفصل بمياه باردة، يُمنع استخدام المبيضات.'
       },
       {
         id: 'fasel-hoodie-cream',
@@ -708,14 +982,20 @@
         originalPrice: 1750,
         category: 'hoodies',
         categoryAr: 'هوديز',
-        isNewArrival: true,
-        isBestSeller: true,
+        specBadge: '450 GSM MILTON',
+        colorName: 'أوف وايت كريمي',
+        colorHex: '#f2f0eb',
+        variants: ['fasel-hoodie-black', 'fasel-hoodie-cream', 'fasel-hoodie-grey'],
+        rating: 5.0,
+        reviewsCount: 32,
         images: [
           'public/img/products/cream_hoodie_front.jpg',
           'public/img/products/cream_hoodie_back.jpg'
         ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: '100% قطن مصري 450 GSM أوف وايت كريمي'
+        description: 'هودي كريمي أوفرسايز بخامة ميلتون ثقيلة 450 GSM. مظهر فخم ودبوس فاصل المعدني مع بطانة ناعمة ومريحة.',
+        material: '100% قطن مصري 450 GSM ميلتون دافئ',
+        care: 'غسيل بماء بارد مع ألوان مماثلة.'
       },
       {
         id: 'fasel-hoodie-grey',
@@ -724,30 +1004,114 @@
         originalPrice: 1750,
         category: 'hoodies',
         categoryAr: 'هوديز',
-        isNewArrival: true,
-        isBestSeller: false,
+        specBadge: '450 GSM MILTON',
+        colorName: 'رمادي ميلانج',
+        colorHex: '#bbb9b5',
+        variants: ['fasel-hoodie-black', 'fasel-hoodie-cream', 'fasel-hoodie-grey'],
+        rating: 4.8,
+        reviewsCount: 15,
         images: [
-          'public/img/products/grey_hoodie_front.jpg'
+          'public/img/products/grey_hoodie_front.jpg',
+          'public/img/products/hoodie_detail.jpg'
         ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: '100% قطن مصري 450 GSM رمادي ميلانج'
+        description: 'هودي رمادي ميلانج بقَصّة الشارع المريحة، خامة 450 GSM قطن مصري دافئ.',
+        material: '100% قطن مصري 450 GSM',
+        care: 'غسيل بمياه باردة.'
+      },
+      {
+        id: 'fasel-tee-black',
+        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل DIFFERENT BY NATURE - أسود',
+        price: 850,
+        originalPrice: 1050,
+        category: 'tees',
+        categoryAr: 'تيشيرتات',
+        specBadge: '280 GSM JERSEY',
+        colorName: 'أسود فحمي',
+        colorHex: '#0a0a0c',
+        variants: ['fasel-tee-black', 'fasel-tee-offwhite', 'fasel-tee-charcoal'],
+        rating: 4.9,
+        reviewsCount: 54,
+        images: [
+          'public/img/products/black_tee_front.jpg',
+          'public/img/products/black_tee_back.jpg',
+          'public/img/products/tee_black_chest.jpg',
+          'public/img/products/tee_black_print.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: 'تيشيرت أوفرسايز بقطن مصري ثقيل 280 GSM. شعار فاصل مطبوع بحجم دقيق على الصدر وطباعة فوتوغرافية مع كتابة DIFFERENT BY NATURE على الظهر.',
+        material: '100% قطن مصري فاخر 280 GSM سنجل جيرسي ثقيل',
+        care: 'غسيل بمياه باردة مقلوب على الظهر، الكي من الداخل فقط.'
+      },
+      {
+        id: 'fasel-tee-offwhite',
+        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل DIFFERENT BY NATURE - أوف وايت',
+        price: 850,
+        originalPrice: 1050,
+        category: 'tees',
+        categoryAr: 'تيشيرتات',
+        specBadge: '280 GSM JERSEY',
+        colorName: 'أوف وايت',
+        colorHex: '#f0ede6',
+        variants: ['fasel-tee-black', 'fasel-tee-offwhite', 'fasel-tee-charcoal'],
+        rating: 5.0,
+        reviewsCount: 41,
+        images: [
+          'public/img/products/white_tee_front.jpg',
+          'public/img/products/white_tee_back.jpg',
+          'public/img/products/tee_white_chest.jpg',
+          'public/img/products/tee_white_print.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: 'تيشيرت أوفرسايز بلون أوف وايت فاخر وخامة قطن مصري ثقيلة 280 GSM. طباعة سيليكون عالية الجودة بشعار FASEL.',
+        material: '100% قطن مصري فاخر 280 GSM سنجل جيرسي ثقيل',
+        care: 'غسيل بماء بارد، يفضل الكي من الناحية الخلفية.'
+      },
+      {
+        id: 'fasel-tee-charcoal',
+        nameAr: 'تيشيرت فاصل أوفرسايز ثقيل مينيمل - رمادي غامق',
+        price: 850,
+        originalPrice: 1050,
+        category: 'tees',
+        categoryAr: 'تيشيرتات',
+        specBadge: '280 GSM JERSEY',
+        colorName: 'رمادي شاركول',
+        colorHex: '#3a3a40',
+        variants: ['fasel-tee-black', 'fasel-tee-offwhite', 'fasel-tee-charcoal'],
+        rating: 4.8,
+        reviewsCount: 19,
+        images: [
+          'public/img/products/charcoal_tee_front.jpg',
+          'public/img/products/charcoal_tee_back.jpg',
+          'public/img/products/collar_detail.jpg'
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        description: 'تيشيرت أوفرسايز بلون رمادي شاركول مميز. قطن مصري ثقيل 280 GSM وقَصّة أكتاف مائلة مريحة للمظهر الحضري.',
+        material: '100% قطن مصري فاخر 280 GSM',
+        care: 'غسيل بماء بارد، يمنع المبيضات.'
       },
       {
         id: 'fasel-jacket-zip',
         nameAr: 'جاكيت فاصل تاكتيكال هاي نِك بسوستة - أسود',
         price: 1750,
         originalPrice: 2100,
-        category: 'sweatshirts',
+        category: 'jackets',
         categoryAr: 'جواكت',
-        isNewArrival: true,
-        isBestSeller: true,
+        specBadge: 'WINDPROOF SHELL',
+        colorName: 'أسود مطلق',
+        colorHex: '#0a0a0c',
+        variants: ['fasel-jacket-zip'],
+        rating: 5.0,
+        reviewsCount: 29,
         images: [
           'public/img/products/black_jacket_front.jpg',
           'public/img/products/black_jacket_zip.jpg',
           'public/img/products/hem_tag.jpg'
         ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: 'جاكيت تاكتيكال هاي نك سوستة معدنية مع شريط فاصل'
+        description: 'جاكيت عالي الياقة (High-Neck) بسوستة معدنية ثقيلة وشعار FASEL الفضي المطرز. مقاوم للهواء ومناسب لأجواء الشارع.',
+        material: 'خامة مقاومة للرياح والأمطار مع بطانة قطنية ناعمة',
+        care: 'تنظيف جاف أو غسيل بارد خفيف.'
       },
       {
         id: 'fasel-cargo-black',
@@ -756,15 +1120,21 @@
         originalPrice: 1500,
         category: 'pants',
         categoryAr: 'بناطيل كارجو',
-        isNewArrival: true,
-        isBestSeller: true,
+        specBadge: 'TACTICAL BAGGY',
+        colorName: 'أسود مغسول',
+        colorHex: '#222226',
+        variants: ['fasel-cargo-black', 'fasel-cargo-olive', 'fasel-cargo-offwhite'],
+        rating: 4.9,
+        reviewsCount: 39,
         images: [
           'public/img/products/cargo_black_pocket.jpg',
           'public/img/products/cargo_black_waist.jpg',
           'public/img/products/black_tee_washed_front.jpg'
         ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: 'جبردين قطن مصري ثقيل تاكتيكال باجي'
+        description: 'بنطلون كارجو تاكتيكال بقَصّة باجي أوفرسايز. مزود بجيوب جانبية كبيرة مطرزة بشعار فاصل، وزر معدني مخصص وشريط FASEL على الخصر.',
+        material: 'جبردين قطن مصري ثقيل 98% قطن 2% ليكرا مرن',
+        care: 'غسيل مقلوب بالماء البارد، الكي عند الحاجة.'
       },
       {
         id: 'fasel-cargo-olive',
@@ -773,14 +1143,20 @@
         originalPrice: 1500,
         category: 'pants',
         categoryAr: 'بناطيل كارجو',
-        isNewArrival: true,
-        isBestSeller: true,
+        specBadge: 'TACTICAL BAGGY',
+        colorName: 'زيتي عسكري',
+        colorHex: '#3d4233',
+        variants: ['fasel-cargo-black', 'fasel-cargo-olive', 'fasel-cargo-offwhite'],
+        rating: 4.9,
+        reviewsCount: 24,
         images: [
           'public/img/products/white_tee_olive_front.jpg',
           'public/img/products/white_tee_olive_back.jpg'
         ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: 'جبردين قطن مصري ثقيل زيتي عسكري'
+        description: 'بنطلون كارجو تاكتيكال بلون زيتي عسكري فاخر. جيب كارجو جانبي مع شارة فاصل القماشية وقَصّة باجي مريحة.',
+        material: 'جبردين قطن مصري ثقيل 98% قطن 2% ليكرا',
+        care: 'غسيل بماء بارد مقلوب.'
       },
       {
         id: 'fasel-cargo-offwhite',
@@ -789,14 +1165,20 @@
         originalPrice: 1500,
         category: 'pants',
         categoryAr: 'بناطيل كارجو',
-        isNewArrival: true,
-        isBestSeller: false,
+        specBadge: 'TACTICAL BAGGY',
+        colorName: 'أوف وايت',
+        colorHex: '#e8e6df',
+        variants: ['fasel-cargo-black', 'fasel-cargo-olive', 'fasel-cargo-offwhite'],
+        rating: 4.8,
+        reviewsCount: 27,
         images: [
           'public/img/products/pocket_detail.jpg',
           'public/img/products/sitting_model.jpg'
         ],
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        description: 'جبردين قطن مصري ثقيل أوف وايت كريمي'
+        description: 'بنطلون كارجو أوف وايت بتفاصيل الجيوب التاكتيكال وقَصّة باجي أوفرسايز.',
+        material: 'جبردين قطن مصري ثقيل 98% قطن 2% ليكرا',
+        care: 'غسيل بماء بارد.'
       },
       {
         id: 'fasel-cap-black',
@@ -805,13 +1187,17 @@
         originalPrice: 600,
         category: 'accessories',
         categoryAr: 'إكسسوارات',
-        isNewArrival: true,
-        isBestSeller: true,
-        images: [
-          'public/img/products/cap_black.jpg'
-        ],
+        specBadge: 'HEAVY TWILL',
+        colorName: 'أسود ستيلث',
+        colorHex: '#0a0a0c',
+        variants: ['fasel-cap-black'],
+        rating: 5.0,
+        reviewsCount: 36,
+        images: ['public/img/products/cap_black.jpg'],
         sizes: ['M'],
-        description: '100% تويل قطن ثقيل مطرز بشعار فاصل 3D'
+        description: 'كاب قطني عالي الكثافة بشعار FASEL الأبيض المطرز بارزاً على الأمام، مع إبزيم معدني خلفي محفور قابل للتعديل.',
+        material: '100% تويل قطن ثقيل عالي التحمل',
+        care: 'تنظيف بقطعة قماش رطبة.'
       },
       {
         id: 'fasel-beanie-black',
@@ -820,185 +1206,400 @@
         originalPrice: 550,
         category: 'accessories',
         categoryAr: 'إكسسوارات',
-        isNewArrival: true,
-        isBestSeller: true,
-        images: [
-          'public/img/products/beanie_black.jpg'
-        ],
+        specBadge: 'RIBBED KNIT',
+        colorName: 'أسود فحمي',
+        colorHex: '#0a0a0c',
+        variants: ['fasel-beanie-black'],
+        rating: 4.9,
+        reviewsCount: 22,
+        images: ['public/img/products/beanie_black.jpg'],
         sizes: ['M'],
-        description: 'أكريليك مصوف ثقيل مضلع مع شارة فاصل'
+        description: 'آيس كاب (Beanie) خامة صوف مضلعة ثقيلة ودافئة مع شارة فاصل القماشية المطرزة.',
+        material: 'أكريليك مصوف ثقيل ناعم ودافئ 100%',
+        care: 'غسيل يدوي بمياه باردة.'
       }
     ];
 
-    let cart = [];
-    let currentCategory = 'all';
-    let currentQuickViewProduct = null;
-    let selectedQVSize = 'M';
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل' },
+      { id: 'hoodies', label: 'هوديز 450 GSM' },
+      { id: 'tees', label: 'تيشيرتات 280 GSM' },
+      { id: 'pants', label: 'بناطيل كارجو' },
+      { id: 'jackets', label: 'جواكت' },
+      { id: 'accessories', label: 'إكسسوارات' }
+    ];
 
-    function init() {
-      renderProducts();
-      populateGovernorates();
+    const STUDIO_FAMILIES = {
+      hoodies: 'fasel-hoodie-black',
+      tees: 'fasel-tee-black',
+      pants: 'fasel-cargo-black',
+      jackets: 'fasel-jacket-zip'
+    };
+
+    // State
+    let cart = JSON.parse(localStorage.getItem('fasel_cart_v2') || '[]');
+    let wishlist = JSON.parse(localStorage.getItem('fasel_wishlist_v2') || '[]');
+    let activeCategory = 'all';
+    let activeSort = 'featured';
+    let searchQuery = '';
+
+    let studioProductId = 'fasel-hoodie-black';
+    let studioSize = 'L';
+    let studioImgIndex = 0;
+
+    let qvProductId = null;
+    let qvSize = 'L';
+
+    function saveState() {
+      localStorage.setItem('fasel_cart_v2', JSON.stringify(cart));
+      localStorage.setItem('fasel_wishlist_v2', JSON.stringify(wishlist));
     }
 
-    function switchView(viewName) {
-      document.getElementById('view-home').classList.add('hidden');
-      document.getElementById('view-shop').classList.add('hidden');
-      document.getElementById('view-checkout').classList.add('hidden');
-      document.getElementById('view-success').classList.add('hidden');
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden', 'toast-enter');
+      void t.offsetWidth;
+      t.classList.add('toast-enter');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
 
+    // Navigation & Views
+    function switchView(viewName) {
+      ['home', 'shop', 'wishlist', 'checkout', 'success'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.add('hidden');
+      });
       const target = document.getElementById('view-' + viewName);
       if (target) target.classList.remove('hidden');
-      window.scrollTo(0, 0);
+
+      if (viewName === 'shop') renderCatalog();
+      if (viewName === 'wishlist') renderWishlist();
+      if (viewName === 'checkout') updateCheckoutSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function scrollToSection(secId) {
       switchView('home');
-      const el = document.getElementById('sec-' + secId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        const el = document.getElementById('sec-' + secId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
     }
 
-    function renderProductCardHTML(p) {
-      const mainImg = p.images ? p.images[0] : p.image;
+    function toggleMobileMenu(force) {
+      const m = document.getElementById('mobileMenu');
+      if (typeof force === 'boolean') {
+        m.classList.toggle('hidden', !force);
+      } else {
+        m.classList.toggle('hidden');
+      }
+    }
+
+    function focusStoreSearch() {
+      const homeView = document.getElementById('view-home');
+      if (!homeView.classList.contains('hidden')) {
+        document.getElementById('sec-lineup').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('homeSearchInput').focus(), 450);
+      } else {
+        switchView('shop');
+        setTimeout(() => document.getElementById('shopSearchInput').focus(), 300);
+      }
+    }
+
+    // Studio Configurator ("Take a Closer Look")
+    function selectStudioFamily(family) {
+      document.querySelectorAll('.studio-tab').forEach(btn => {
+        const isActive = btn.dataset.family === family;
+        btn.className = isActive
+          ? 'studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-black'
+          : 'studio-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-[#141416] text-[#D2D2D7] border border-white/10 hover:border-white/30';
+      });
+      studioProductId = STUDIO_FAMILIES[family];
+      studioImgIndex = 0;
+      renderStudio();
+    }
+
+    function selectStudioProduct(id) {
+      studioProductId = id;
+      studioImgIndex = 0;
+      renderStudio();
+    }
+
+    function selectStudioSize(s) {
+      studioSize = s;
+      renderStudio();
+    }
+
+    function renderStudio() {
+      const p = PRODUCTS.find(item => item.id === studioProductId) || PRODUCTS[0];
+      if (!p.sizes.includes(studioSize)) studioSize = p.sizes[0];
+
+      const imgEl = document.getElementById('studioMainImg');
+      imgEl.style.opacity = '0.35';
+      setTimeout(() => {
+        imgEl.src = p.images[studioImgIndex] || p.images[0];
+        imgEl.style.opacity = '1';
+      }, 90);
+
+      document.getElementById('studioBadge').textContent = p.specBadge;
+      document.getElementById('studioCategoryLabel').textContent = `${p.categoryAr} • ${p.specBadge}`;
+      document.getElementById('studioTitle').textContent = p.nameAr;
+      document.getElementById('studioPrice').textContent = `${p.price} ج.م`;
+      document.getElementById('studioOldPrice').textContent = p.originalPrice ? `${p.originalPrice} ج.م` : '';
+      document.getElementById('studioDesc').textContent = p.description;
+      document.getElementById('studioColorName').textContent = p.colorName;
+
+      // Angle thumbs
+      const thumbsEl = document.getElementById('studioThumbs');
+      thumbsEl.innerHTML = p.images.map((img, i) => `
+        <button onclick="studioImgIndex=${i}; renderStudio();" class="w-14 h-16 rounded-xl overflow-hidden border transition-all flex-shrink-0 ${i === studioImgIndex ? 'border-white ring-2 ring-white/40' : 'border-white/10 opacity-60 hover:opacity-100'}">
+          <img src="${img}" alt="" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      // Linked color variants
+      const variants = (p.variants || [p.id]).map(vid => PRODUCTS.find(x => x.id === vid)).filter(Boolean);
+      document.getElementById('studioColors').innerHTML = variants.map(v => `
+        <button onclick="selectStudioProduct('${v.id}')" title="${v.colorName}" class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs transition-all ${v.id === p.id ? 'border-white bg-white/10 text-white font-bold' : 'border-white/15 text-[#A1A1A6] hover:border-white/40'}">
+          <span class="w-4 h-4 rounded-full border border-white/30" style="background:${v.colorHex}"></span>
+          <span>${v.colorName}</span>
+        </button>
+      `).join('');
+
+      // Sizes
+      document.getElementById('studioSizes').innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(s => {
+        const avail = p.sizes.includes(s);
+        const sel = studioSize === s;
+        return `
+          <button ${!avail ? 'disabled' : ''} onclick="selectStudioSize('${s}')" class="py-2.5 rounded-xl font-mono text-xs font-bold border transition-all ${!avail ? 'opacity-25 cursor-not-allowed border-white/10' : sel ? 'bg-white text-black border-white' : 'bg-[#18181B] text-white border-white/15 hover:border-white/40'}">
+            ${s}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function addStudioToCart() {
+      addToCart(studioProductId, studioSize);
+    }
+
+    function openStudioQuickView() {
+      openQuickView(studioProductId);
+    }
+
+    // Category Pills, Search, Sort & Store Cards
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderCatalog();
+    }
+
+    function setSortOrder(val) {
+      activeSort = val;
+      const hs = document.getElementById('homeSortSelect');
+      const ss = document.getElementById('shopSortSelect');
+      if (hs) hs.value = val;
+      if (ss) ss.value = val;
+      renderCatalog();
+    }
+
+    function syncSearchAndRender(val) {
+      searchQuery = val.trim().toLowerCase();
+      const hi = document.getElementById('homeSearchInput');
+      const si = document.getElementById('shopSearchInput');
+      if (hi && hi.value !== val) hi.value = val;
+      if (si && si.value !== val) si.value = val;
+      renderCatalog();
+    }
+
+    function renderCategoryPills() {
+      const html = CATEGORIES.map(c => {
+        const active = activeCategory === c.id;
+        return `
+          <button onclick="setCategory('${c.id}')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${active ? 'bg-ink text-white shadow-sm' : 'bg-white text-[#424245] border border-black/10 hover:border-black/30'}">
+            ${c.label}
+          </button>
+        `;
+      }).join('');
+      const hPills = document.getElementById('homeCategoryPills');
+      const sPills = document.getElementById('shopCategoryPills');
+      if (hPills) hPills.innerHTML = html;
+      if (sPills) sPills.innerHTML = html;
+    }
+
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchQuery = !searchQuery || p.nameAr.toLowerCase().includes(searchQuery) || p.categoryAr.toLowerCase().includes(searchQuery) || p.colorName.toLowerCase().includes(searchQuery);
+        return matchCat && matchQuery;
+      });
+      if (activeSort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+      if (activeSort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+      if (activeSort === 'rating') list = [...list].sort((a, b) => b.rating - a.rating);
+      return list;
+    }
+
+    function renderStoreCardHTML(p) {
+      const primary = p.images[0];
+      const secondary = p.images[1] || p.images[0];
+      const isLiked = wishlist.includes(p.id);
+      const discount = p.originalPrice ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+      const variants = (p.variants || [p.id]).map(vid => PRODUCTS.find(x => x.id === vid)).filter(Boolean);
+
       return `
-        <div class="product-card-hover group relative bg-[#0a0a0a] border border-neutral-800 rounded-xl overflow-hidden flex flex-col">
-          <div class="product-img-box cursor-pointer" onclick="openQuickView('${p.id}')">
-            <img src="${mainImg}" alt="${p.nameAr}" class="product-primary-img" />
-            ${p.isNewArrival ? '<span class="absolute top-3 left-3 bg-white text-black font-bold text-[10px] uppercase px-2 py-0.5 rounded-sm">وصل حديثًا</span>' : ''}
+        <article class="store-card group bg-white rounded-[24px] overflow-hidden border border-black/5 hover:shadow-[0_20px_45px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col">
+          <div class="card-img-wrap cursor-pointer" onclick="openQuickView('${p.id}')">
+            <img src="${primary}" alt="${p.nameAr}" class="card-img-primary" loading="lazy" />
+            <img src="${secondary}" alt="${p.nameAr}" class="card-img-secondary" loading="lazy" />
+            ${discount > 0 ? `<span class="absolute top-3 right-3 z-10 bg-black text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-full">وفر ${discount}%</span>` : ''}
+            <button
+              onclick="event.stopPropagation(); toggleWishlist('${p.id}')"
+              aria-label="المفضلة"
+              class="absolute top-3 left-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm text-ink flex items-center justify-center shadow-sm hover:scale-110 transition-transform"
+            >
+              <span class="text-sm ${isLiked ? 'text-red-500' : 'text-[#6E6E73]'}">${isLiked ? '♥' : '♡'}</span>
+            </button>
           </div>
-          <div class="p-4 flex-1 flex flex-col justify-between bg-[#0a0a0a] space-y-3">
-            <div>
-              <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider block mb-1">${p.categoryAr}</span>
-              <h3 onclick="openQuickView('${p.id}')" class="text-xs sm:text-sm font-bold text-white hover:text-neutral-300 cursor-pointer line-clamp-1">${p.nameAr}</h3>
+
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] font-mono text-[#6E6E73]">
+                <span>${p.specBadge}</span>
+                <span>★ ${p.rating.toFixed(1)}</span>
+              </div>
+              <h3 onclick="openQuickView('${p.id}')" class="text-xs sm:text-sm font-extrabold text-ink line-clamp-2 cursor-pointer hover:text-[#6E6E73] transition-colors leading-snug">
+                ${p.nameAr}
+              </h3>
+              <div class="flex items-center gap-1.5 pt-1">
+                ${variants.map(v => `<span title="${v.colorName}" class="w-3 h-3 rounded-full border ${v.id === p.id ? 'border-black scale-110' : 'border-black/20'}" style="background:${v.colorHex}"></span>`).join('')}
+              </div>
             </div>
-            <div class="flex justify-between items-center pt-2 border-t border-neutral-900">
-              <button onclick="openQuickView('${p.id}')" class="text-[11px] font-bold text-neutral-400 hover:text-white underline font-mono">معاينة</button>
-              <span class="font-mono text-xs sm:text-sm font-bold text-white">${p.price} ج.م</span>
+
+            <div class="pt-2 border-t border-black/5 flex items-center justify-between gap-2">
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-mono font-black text-sm sm:text-base text-ink">${p.price} ج.م</span>
+                ${p.originalPrice ? `<span class="font-mono text-[11px] text-[#86868B] line-through hidden sm:inline">${p.originalPrice}</span>` : ''}
+              </div>
+              <button onclick="openQuickView('${p.id}')" class="px-3.5 py-1.5 rounded-full bg-ink text-white text-[11px] font-bold hover:bg-[#424245] transition-colors">
+                شراء
+              </button>
             </div>
           </div>
-        </div>
+        </article>
       `;
     }
 
-    function renderProducts() {
-      const newArrivalsGrid = document.getElementById('newArrivalsGrid');
-      const bestSellersGrid = document.getElementById('bestSellersGrid');
-      const shopGrid = document.getElementById('shopProductGrid');
+    function renderCatalog() {
+      const list = getFilteredProducts();
+      const emptyHTML = `
+        <div class="col-span-full py-16 text-center space-y-3">
+          <p class="text-base font-bold text-ink">لم نجد منتجات مطابقة لبحثك.</p>
+          <button onclick="setCategory('all'); syncSearchAndRender('');" class="px-5 py-2 rounded-full bg-ink text-white text-xs font-bold">عرض جميع المنتجات</button>
+        </div>
+      `;
+      const html = list.length ? list.map(renderStoreCardHTML).join('') : emptyHTML;
+      const hg = document.getElementById('homeProductGrid');
+      const sg = document.getElementById('shopProductGrid');
+      if (hg) hg.innerHTML = html;
+      if (sg) sg.innerHTML = html;
+    }
 
-      const newArr = PRODUCTS.filter(p => p.isNewArrival);
-      const bestSell = PRODUCTS.filter(p => p.isBestSeller);
-
-      if (newArrivalsGrid) newArrivalsGrid.innerHTML = newArr.map(renderProductCardHTML).join('');
-      if (bestSellersGrid) bestSellersGrid.innerHTML = bestSell.map(renderProductCardHTML).join('');
-
-      let filtered = PRODUCTS;
-      if (currentCategory !== 'all') {
-        filtered = PRODUCTS.filter(p => p.category === currentCategory);
+    // Wishlist
+    function toggleWishlist(id) {
+      const idx = wishlist.indexOf(id);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        wishlist.push(id);
+        showToast('تمت الإضافة للمفضلة ♥');
       }
-      if (shopGrid) shopGrid.innerHTML = filtered.map(renderProductCardHTML).join('');
+      saveState();
+      updateWishlistBadge();
+      renderCatalog();
+      if (!document.getElementById('view-wishlist').classList.contains('hidden')) renderWishlist();
+      if (qvProductId === id) updateQVWishlistBtn();
     }
 
-    function changeQVImage(imgUrl, btn) {
-      document.getElementById('qvImage').src = imgUrl;
-      const thumbs = document.querySelectorAll('#qvThumbnails button');
-      thumbs.forEach(t => t.classList.remove('border-white', 'ring-2', 'ring-white', 'opacity-100'));
-      if (btn) btn.classList.add('border-white', 'ring-2', 'ring-white', 'opacity-100');
+    function updateWishlistBadge() {
+      const b = document.getElementById('wishlistBadge');
+      if (!b) return;
+      b.textContent = wishlist.length;
+      b.classList.toggle('hidden', wishlist.length === 0);
     }
 
-    function openQuickView(productId) {
-      const p = PRODUCTS.find(prod => prod.id === productId);
+    function renderWishlist() {
+      const grid = document.getElementById('wishlistGrid');
+      const items = PRODUCTS.filter(p => wishlist.includes(p.id));
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center space-y-3 bg-white rounded-[28px] border border-black/5">
+            <p class="text-base font-bold text-ink">قائمة المفضلة فارغة حالياً.</p>
+            <button onclick="switchView('shop')" class="px-6 py-2.5 rounded-full bg-ink text-white text-xs font-bold">تصفح التشكيلة</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = items.map(renderStoreCardHTML).join('');
+      }
+    }
+
+    // Quick View Buy Sheet
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
+      qvProductId = id;
+      if (!p.sizes.includes(qvSize)) qvSize = p.sizes[0];
 
-      currentQuickViewProduct = p;
-      // Default to first available size
-      selectedQVSize = (p.sizes && p.sizes[0]) || 'M';
-
-      const productImages = p.images || [p.image];
-      document.getElementById('qvImage').src = productImages[0];
-
-      // Render Thumbnails
-      const thumbsContainer = document.getElementById('qvThumbnails');
-      if (thumbsContainer) {
-        if (productImages.length > 1) {
-          thumbsContainer.innerHTML = productImages.map((img, idx) => `
-            <button
-              onclick="changeQVImage('${img}', this)"
-              class="w-12 h-14 aspect-[3/4] rounded border border-neutral-800 overflow-hidden transition-all opacity-60 hover:opacity-100 ${idx === 0 ? 'border-white ring-2 ring-white opacity-100' : ''}"
-            >
-              <img src="${img}" class="w-full h-full object-cover" />
-            </button>
-          `).join('');
-        } else {
-          thumbsContainer.innerHTML = '';
-        }
-      }
-
-      document.getElementById('qvCategory').textContent = p.categoryAr;
+      document.getElementById('qvImage').src = p.images[0];
+      document.getElementById('qvCategory').textContent = `${p.categoryAr} • ${p.specBadge}`;
+      document.getElementById('qvRating').textContent = `★ ${p.rating.toFixed(1)} (${p.reviewsCount})`;
       document.getElementById('qvTitle').textContent = p.nameAr;
-      document.getElementById('qvPrice').textContent = p.price + ' ج.م';
-      document.getElementById('qvMaterial').textContent = p.description;
-      document.getElementById('qvSelectedSize').textContent = selectedQVSize;
+      document.getElementById('qvPrice').textContent = `${p.price} ج.م`;
+      document.getElementById('qvOriginalPrice').textContent = p.originalPrice ? `${p.originalPrice} ج.م` : '';
+      document.getElementById('qvDesc').textContent = p.description;
+      document.getElementById('qvMaterial').textContent = p.material;
+      document.getElementById('qvCare').textContent = p.care;
+      document.getElementById('qvColorName').textContent = p.colorName;
+      document.getElementById('qvSelectedSize').textContent = qvSize;
 
-      const allSizes = ['S', 'M', 'L', 'XL', 'XXL'];
-      const grid = document.getElementById('qvSizesGrid');
-      grid.innerHTML = allSizes.map(s => {
-        const isAvail = p.sizes && p.sizes.includes(s);
-        const isSel = selectedQVSize === s;
+      document.getElementById('qvThumbnails').innerHTML = p.images.map((img, i) => `
+        <button onclick="document.getElementById('qvImage').src='${img}'; document.querySelectorAll('#qvThumbnails button').forEach(b=>b.classList.remove('border-white','opacity-100')); this.classList.add('border-white','opacity-100');" class="w-12 h-14 rounded-xl border overflow-hidden transition-all flex-shrink-0 ${i === 0 ? 'border-white opacity-100' : 'border-white/10 opacity-60 hover:opacity-100'}">
+          <img src="${img}" alt="" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      const variants = (p.variants || [p.id]).map(vid => PRODUCTS.find(x => x.id === vid)).filter(Boolean);
+      document.getElementById('qvColors').innerHTML = variants.map(v => `
+        <button onclick="openQuickView('${v.id}')" title="${v.colorName}" class="w-7 h-7 rounded-full border-2 transition-transform ${v.id === p.id ? 'border-white scale-110' : 'border-white/25 hover:scale-105'}" style="background:${v.colorHex}"></button>
+      `).join('');
+
+      document.getElementById('qvSizesGrid').innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(s => {
+        const avail = p.sizes.includes(s);
+        const sel = qvSize === s;
         return `
-          <button
-            ${!isAvail ? 'disabled' : ''}
-            data-size="${s}"
-            onclick="selectQVSize('${s}')"
-            class="py-2.5 text-xs font-bold font-mono rounded border transition-all ${
-              !isAvail
-                ? 'opacity-30 cursor-not-allowed bg-neutral-900 border-neutral-800 line-through text-neutral-600'
-                : isSel
-                ? 'bg-white text-black border-white shadow-sm'
-                : 'bg-[#121212] text-white border-neutral-800 hover:border-neutral-600'
-            }"
-          >
+          <button ${!avail ? 'disabled' : ''} onclick="qvSize='${s}'; document.getElementById('qvSelectedSize').textContent='${s}'; openQuickView('${p.id}');" class="py-2.5 rounded-xl text-xs font-mono font-bold border transition-all ${!avail ? 'opacity-25 cursor-not-allowed border-white/10' : sel ? 'bg-white text-black border-white' : 'bg-[#18181B] text-white border-white/15 hover:border-white/40'}">
             ${s}
           </button>
         `;
       }).join('');
 
-      const addBtn = document.getElementById('qvAddToCartBtn');
-      addBtn.onclick = function() {
-        addToCart(p.id, selectedQVSize);
-        const origContent = addBtn.innerHTML;
-        addBtn.innerHTML = '<span>✓ تم إضافة المنتج للسلة</span>';
-        addBtn.classList.add('bg-neutral-800', 'text-white');
-        addBtn.classList.remove('bg-white', 'text-black');
-        setTimeout(() => {
-          addBtn.innerHTML = origContent;
-          addBtn.classList.remove('bg-neutral-800', 'text-white');
-          addBtn.classList.add('bg-white', 'text-black');
-          closeQuickViewModal();
-          toggleCartDrawer();
-        }, 500);
+      document.getElementById('qvAddToCartBtn').onclick = () => {
+        addToCart(p.id, qvSize);
+        closeQuickViewModal();
       };
 
-      const modalEl = document.getElementById('quickViewModal');
-      modalEl.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      updateQVWishlistBtn();
+      document.getElementById('qvWishlistBtn').onclick = () => toggleWishlist(p.id);
 
-      // Reset scroll position to top
-      const scrollBody = modalEl.querySelector('.overflow-y-auto');
-      if (scrollBody) scrollBody.scrollTop = 0;
+      document.getElementById('quickViewModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
-    function selectQVSize(size) {
-      selectedQVSize = size;
-      const sizeLabel = document.getElementById('qvSelectedSize');
-      if (sizeLabel) sizeLabel.textContent = size;
-
-      const allButtons = document.querySelectorAll('#qvSizesGrid button');
-      allButtons.forEach(btn => {
-        if (btn.getAttribute('data-size') === size) {
-          btn.className = 'py-2.5 text-xs font-bold font-mono rounded border transition-all bg-white text-black border-white shadow-sm';
-        } else if (!btn.disabled) {
-          btn.className = 'py-2.5 text-xs font-bold font-mono rounded border transition-all bg-[#121212] text-white border-neutral-800 hover:border-neutral-600';
-        }
-      });
+    function updateQVWishlistBtn() {
+      const btn = document.getElementById('qvWishlistBtn');
+      const liked = wishlist.includes(qvProductId);
+      btn.innerHTML = liked ? '<span class="text-red-500 text-lg">♥</span>' : '<span class="text-lg">♡</span>';
     }
 
     function closeQuickViewModal() {
@@ -1006,190 +1607,217 @@
       document.body.style.overflow = '';
     }
 
-    function filterCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        btn.classList.remove('bg-white', 'text-black', 'border-white');
-        btn.classList.add('bg-[#121212]', 'text-neutral-300', 'border-neutral-800');
-      });
-      renderProducts();
-      switchView('shop');
+    function openSizeGuideModal() {
+      document.getElementById('sizeGuideModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSizeGuideModal() {
+      document.getElementById('sizeGuideModal').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
-    function handleSearch() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const shopGrid = document.getElementById('shopProductGrid');
-      const filtered = PRODUCTS.filter(p => p.nameAr.toLowerCase().includes(q) || p.categoryAr.toLowerCase().includes(q));
-      shopGrid.innerHTML = filtered.map(renderProductCardHTML).join('');
-    }
-
+    // Cart Drawer & Actions
     function addToCart(productId, size = 'M') {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-
-      const existing = cart.find(item => item.product.id === productId && item.size === size);
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const existing = cart.find(item => item.id === productId && item.size === size);
       if (existing) {
         existing.quantity += 1;
       } else {
-        cart.push({ product, quantity: 1, size });
+        cart.push({ id: productId, size, quantity: 1 });
       }
-
+      saveState();
       updateCartUI();
       toggleCartDrawer(true);
+      showToast('تمت الإضافة إلى الحقيبة');
+    }
+
+    function changeCartQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].quantity += delta;
+      if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+      saveState();
+      updateCartUI();
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      saveState();
+      updateCartUI();
     }
 
     function updateCartUI() {
-      const badge = document.getElementById('cartBadge');
-      const list = document.getElementById('cartItemsList');
-      const subtotalEl = document.getElementById('cartSubtotal');
-      const totalEl = document.getElementById('cartTotal');
-      const banner = document.getElementById('freeShippingBanner');
-      const progressBar = document.getElementById('freeShippingProgressBar');
+      const totalItems = cart.reduce((sum, i) => sum + i.quantity, 0);
+      const subtotal = cart.reduce((sum, i) => {
+        const p = PRODUCTS.find(x => x.id === i.id);
+        return sum + (p ? p.price * i.quantity : 0);
+      }, 0);
 
-      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-      const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('cartSubtotal').textContent = `${subtotal} ج.م`;
+
       const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-      const progressPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById('freeShippingProgressBar').style.width = pct + '%';
+      document.getElementById('freeShippingBanner').innerHTML = remaining > 0
+        ? `باقي <strong class="text-white font-mono">${remaining} ج.م</strong> للحصول على شحن مجاني`
+        : `<strong class="text-white">مبروك! حصلت على شحن مجاني لكل محافظات مصر</strong>`;
 
-      badge.textContent = totalItems;
-      subtotalEl.textContent = subtotal + ' ج.م';
-      totalEl.textContent = subtotal + ' ج.م';
-
-      if (progressBar) progressBar.style.width = progressPct + '%';
-
-      if (banner) {
-        if (remaining > 0) {
-          banner.innerHTML = `🚚 باقي <strong class="text-white font-mono mx-1">${remaining} ج.م</strong> للحصول على شحن مجاني`;
-        } else {
-          banner.innerHTML = `🎉 <strong class="text-white">مبروك! حصلت على شحن مجاني</strong>`;
-        }
-      }
-
-      if (cart.length === 0) {
-        list.innerHTML = '<div class="text-center py-12 text-neutral-500 text-xs">حقيبة التسوق فارغة حالياً</div>';
+      const listEl = document.getElementById('cartItemsList');
+      if (!cart.length) {
+        listEl.innerHTML = `<div class="text-center py-14 text-[#86868B] text-xs">حقيبة التسوق فارغة حالياً.</div>`;
       } else {
-        list.innerHTML = cart.map((item, idx) => `
-          <div class="flex gap-3 p-3 bg-[#121212] border border-neutral-800 rounded-xl relative items-center">
-            <img src="${item.product.image}" class="w-16 aspect-[3/4] object-cover rounded bg-[#181818]" />
-            <div class="flex-1">
-              <h4 class="text-xs font-bold text-white line-clamp-1">${item.product.nameAr}</h4>
-              <span class="text-[11px] font-mono text-neutral-400">المقاس: ${item.size} × ${item.quantity}</span>
-              <div class="text-xs font-mono font-bold text-white mt-1">${item.product.price * item.quantity} ج.م</div>
+        listEl.innerHTML = cart.map((item, idx) => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          if (!p) return '';
+          return `
+            <div class="flex gap-3 p-3 bg-[#161618] border border-white/10 rounded-2xl items-center">
+              <img src="${p.images[0]}" alt="${p.nameAr}" class="w-16 aspect-[3/4] object-cover rounded-xl bg-black" />
+              <div class="flex-1 min-w-0 space-y-1">
+                <h4 class="text-xs font-bold text-white truncate">${p.nameAr}</h4>
+                <span class="text-[11px] font-mono text-[#86868B] block">المقاس: ${item.size}</span>
+                <div class="flex items-center justify-between pt-1">
+                  <div class="inline-flex items-center gap-2 bg-black/60 border border-white/10 rounded-full px-2 py-0.5 text-xs font-mono">
+                    <button onclick="changeCartQty(${idx}, -1)" class="px-1 text-[#A1A1A6] hover:text-white">−</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="changeCartQty(${idx}, 1)" class="px-1 text-[#A1A1A6] hover:text-white">+</button>
+                  </div>
+                  <span class="text-xs font-mono font-bold text-white">${p.price * item.quantity} ج.م</span>
+                </div>
+              </div>
+              <button onclick="removeFromCart(${idx})" aria-label="حذف" class="text-[#86868B] hover:text-red-400 text-xs p-1">✕</button>
             </div>
-            <button onclick="removeFromCart(${idx})" class="text-neutral-500 hover:text-red-400 text-xs p-1">✕</button>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
-
       updateCheckoutSummary();
     }
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCartUI();
-    }
-
-    function toggleCartDrawer(forceOpen = false) {
+    function toggleCartDrawer(force) {
       const drawer = document.getElementById('cartDrawer');
-      if (forceOpen) {
-        drawer.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      } else {
-        const isHidden = drawer.classList.toggle('hidden');
-        document.body.style.overflow = isHidden ? '' : 'hidden';
-      }
+      const open = typeof force === 'boolean' ? force : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
     }
-
-    // Close open modals on Escape key
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeQuickViewModal();
-        const drawer = document.getElementById('cartDrawer');
-        if (drawer && !drawer.classList.contains('hidden')) {
-          toggleCartDrawer(false);
-        }
-      }
-    });
 
     function goToCheckout() {
+      if (!cart.length) {
+        showToast('أضف منتجاً للحقيبة أولاً');
+        return;
+      }
       toggleCartDrawer(false);
       switchView('checkout');
     }
 
+    // Checkout & Governorates
     function populateGovernorates() {
-      const select = document.getElementById('custGov');
-      if (!select) return;
-      select.innerHTML = GOVERNORATES.map(g => `<option value="${g.id}">${g.nameAr} (${g.fee} ج.م شحن)</option>`).join('');
-    }
-
-    function updateGovShipping() {
-      updateCheckoutSummary();
+      const sel = document.getElementById('custGov');
+      if (!sel) return;
+      sel.innerHTML = GOVERNORATES.map(g => `<option value="${g.id}">${g.nameAr} (${g.fee} ج.م)</option>`).join('');
     }
 
     function updateCheckoutSummary() {
-      const summaryItems = document.getElementById('checkoutSummaryItems');
-      const subtotalEl = document.getElementById('checkoutSubtotal');
-      const shippingEl = document.getElementById('checkoutShipping');
-      const totalEl = document.getElementById('checkoutTotal');
+      const itemsEl = document.getElementById('checkoutSummaryItems');
+      if (!itemsEl) return;
 
-      if (!summaryItems) return;
+      const subtotal = cart.reduce((sum, i) => {
+        const p = PRODUCTS.find(x => x.id === i.id);
+        return sum + (p ? p.price * i.quantity : 0);
+      }, 0);
 
-      const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-      const govSelect = document.getElementById('custGov');
-      const selectedGovId = govSelect ? govSelect.value : 'cairo';
-      const gov = GOVERNORATES.find(g => g.id === selectedGovId) || GOVERNORATES[0];
+      const govId = document.getElementById('custGov')?.value || 'cairo';
+      const gov = GOVERNORATES.find(g => g.id === govId) || GOVERNORATES[0];
       const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : gov.fee;
-      const grandTotal = subtotal + shipping;
 
-      subtotalEl.textContent = subtotal + ' ج.م';
-      shippingEl.textContent = shipping === 0 ? 'مجاني 🎉' : shipping + ' ج.م';
-      totalEl.textContent = grandTotal + ' ج.م';
+      document.getElementById('checkoutSubtotal').textContent = `${subtotal} ج.م`;
+      document.getElementById('checkoutShipping').textContent = shipping === 0 ? 'مجاني' : `${shipping} ج.م`;
+      document.getElementById('checkoutEta').textContent = gov.eta;
+      document.getElementById('checkoutTotal').textContent = `${subtotal + shipping} ج.م`;
 
-      summaryItems.innerHTML = cart.map(item => `
-        <div class="flex justify-between text-xs py-1 border-b border-neutral-800">
-          <span class="text-white font-bold">${item.product.nameAr} (${item.size}) × ${item.quantity}</span>
-          <span class="font-mono text-neutral-400">${item.product.price * item.quantity} ج.م</span>
-        </div>
-      `).join('');
+      itemsEl.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="flex justify-between items-center text-xs py-1.5 border-b border-black/5">
+            <span class="text-ink font-semibold truncate max-w-[70%]">${p.nameAr} (${item.size}) × ${item.quantity}</span>
+            <span class="font-mono font-bold text-ink">${p.price * item.quantity} ج.م</span>
+          </div>
+        `;
+      }).join('');
     }
 
     function handleCheckoutSubmit(e) {
       e.preventDefault();
-      if (cart.length === 0) {
-        alert('حقيبة التسوق فارغة!');
-        return;
-      }
+      if (!cart.length) return;
 
       const orderNum = 'FSL-' + Math.floor(10000 + Math.random() * 90000);
-      const name = document.getElementById('custName').value;
-      const phone = document.getElementById('custPhone').value;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
       const govId = document.getElementById('custGov').value;
       const gov = GOVERNORATES.find(g => g.id === govId) || GOVERNORATES[0];
-      const city = document.getElementById('custCity').value;
-      const address = document.getElementById('custAddress').value;
+      const city = document.getElementById('custCity').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value === 'wallet'
+        ? 'فودافون كاش / إنستاباي'
+        : 'الدفع عند الاستلام (كاش للمندوب)';
 
-      const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      const subtotal = cart.reduce((sum, i) => {
+        const p = PRODUCTS.find(x => x.id === i.id);
+        return sum + (p ? p.price * i.quantity : 0);
+      }, 0);
       const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : gov.fee;
       const grandTotal = subtotal + shipping;
 
       document.getElementById('successOrderNum').textContent = orderNum;
       document.getElementById('successOrderBox').innerHTML = `
-        <p><strong>اسم العميل:</strong> ${name}</p>
-        <p><strong>رقم الهاتف:</strong> ${phone}</p>
-        <p><strong>عنوان التوصيل:</strong> ${gov.nameAr} - ${city} - ${address}</p>
-        <p><strong>طريقة الدفع:</strong> الدفع عند الاستلام (كاش للمندوب)</p>
-        <p><strong>الإجمالي المطلوب:</strong> <span class="text-white font-bold font-mono text-base">${grandTotal} ج.م</span></p>
+        <p><strong>العميل:</strong> ${name}</p>
+        <p><strong>الهاتف:</strong> <span class="font-mono">${phone}</span></p>
+        <p><strong>العنوان:</strong> ${gov.nameAr} - ${city} - ${address}</p>
+        <p><strong>التوصيل المتوقع:</strong> ${gov.eta}</p>
+        <p><strong>طريقة الدفع:</strong> ${payMethod}</p>
+        <p><strong>الإجمالي المطلوب:</strong> <span class="text-white font-black font-mono text-base">${grandTotal} ج.م</span></p>
       `;
 
-      document.getElementById('whatsappLink').href = `https://wa.me/201000000000?text=مرحباً%20فاصل،%20أرغب%20في%20متابعة%20الطلب%20رقم%20${orderNum}`;
+      document.getElementById('whatsappLink').href = `https://wa.me/201000000000?text=${encodeURIComponent(`مرحباً فاصل، أرغب في متابعة طلبي رقم ${orderNum} بإجمالي ${grandTotal} ج.م`)}`;
 
       cart = [];
+      saveState();
       updateCartUI();
       switchView('success');
     }
 
-    // Initialize app
-    window.onload = init;
+    // Keyboard Escape close
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeQuickViewModal();
+        closeSizeGuideModal();
+        toggleCartDrawer(false);
+      }
+    });
+
+    // Scroll Reveal Observer
+    function initRevealObserver() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      populateGovernorates();
+      renderCategoryPills();
+      renderCatalog();
+      renderStudio();
+      updateCartUI();
+      updateWishlistBadge();
+      initRevealObserver();
+    });
   </script>
 </body>
 </html>
